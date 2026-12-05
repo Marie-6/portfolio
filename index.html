@@ -386,7 +386,7 @@ footer.solid{padding:28px;font-family:var(--type);font-size:12px;color:var(--dim
   <div id="rows"></div>
   <div class="lfoot"><span>liuyuyue73@gmail.com</span></div></div></section>
 <section class="ui hidden" id="dossier" role="dialog" aria-modal="true" aria-label="Case file"></section>
-<div class="ui hint hidden" id="hint">Scroll to move through the cases · Open the full file to read each one</div>
+<div class="ui hint hidden" id="hint">Scroll to move through the cases · See the process for the full story</div>
 
 <div class="ui" id="chapter" aria-hidden="true"><div class="c1">Case files</div><div class="c2">Four cases, one pattern. Scroll to investigate.</div></div>
 <main id="page">
@@ -442,7 +442,7 @@ const W=4100,H=2850;
 const CASES=[
  {id:'paw',no:'#01',en:'PawSkin',alias:'The Itch Under the Fur',kicker:'Case 01 · AI pet healthcare',ox:100,oy:100,
   date:'Dec 2024 – Mar 2025',role:'UI/UX, space design',tools:'Figma, Photoshop, Azure Custom Vision, SketchUp',
-  text:'Skin disease is one of the most common health problems for city dogs, and owners usually notice too late. PawSkin lets owners snap a photo for AI screening, then connects them to care advice, nearby vets, and treatment reminders. The system extends offline into a pet clinic space.',
+  text:'An AI tool that helps dog owners catch skin disease early, from a photo to a vet visit.',
   items:[
    ['t','PAWSKIN','#01 · the itch under the fur',30,10],
    ['n','type','<b>Case summary</b><br>Victim: dogs with skin disease.<br>Problem: owners notice too late.<br>Tool: an AI that looks closer.',780,10,400,2],
@@ -463,13 +463,10 @@ const CASES=[
    ['p','paw_products',1420,800,300,2,'smart pet products','pin','ref'],
    ['p','paw_dataset',1400,1040,330,-2,'training data','tape','ref'],
    ['n','sticky','Snap a photo.<br>AI flags it in seconds.',380,560,230,5],
-   ['n','hand','61% of dogs get skin<br>disease. Most owners<br>wait too long.',1180,860,260,-4],
-   ['n','scrap','2 owners interviewed:<br>busy, guilty, no time',700,960,250,-3],
-   ['n','sticky','Azure model trained<br>on dog skin photos',1760,950,220,4]
   ]},
  {id:'dream',no:'#02',en:'The Dream',alias:'The Elevator Loop',kicker:'Case 02 · 3D animation',ox:2030,oy:170,
   date:'Jun 2025 – Sep 2025',role:'Director, 3D artist',tools:'Blender, Premiere, Photoshop, Procreate, Suno',
-  text:'Elevator, hallway, another elevator. A short film about a dream that repeats in a fixed sequence. The protagonist keeps waking up, only to find herself back at the start, drifting between reality and illusion.',
+  text:'A 3D short film about a dream that loops: elevator, hallway, elevator, and no way out.',
   items:[
    ['t','THE DREAM','#02 · same elevator, every night',30,10],
    ['n','type','<b>Case summary</b><br>Subject keeps waking up.<br>Subject never gets out.<br>Last seen: in the elevator.',800,10,400,-2],
@@ -485,14 +482,10 @@ const CASES=[
    ['p','dream_inception',1390,520,300,-3,'Inception','pin','ref'],
    ['p','dream_paprika',1720,500,220,4,'Paprika + collage','tape','ref'],
    ['n','sticky','Elevator → hallway<br>→ elevator.<br>It never ends.',580,410,230,5],
-   ['n','hand','I write my dreams<br>down the moment<br>I wake up.',1260,900,260,-3],
-   ['n','scrap','67.9% of dreams<br>felt negative',860,960,230,3],
-   ['n','sticky','Dreams can be built,<br>nested, looped.',1420,770,250,-4],
-   ['n','type','Interviewed 3 dreamers.<br>Common themes: falling,<br>being chased, teeth.',130,1080,360,2]
   ]},
  {id:'soft',no:'#03',en:'SoftMate',alias:'The Midnight Companion',kicker:'Case 03 · AI companion',ox:180,oy:1360,
   date:'Jul 2025 – Sep 2025',role:'Product design, UI/UX, hardware prototype',tools:'Figma, Photoshop, Procreate, ESP32, LLM',
-  text:'Loneliness hits hardest at night. SoftMate is a gentle AI plush companion that users can customize in look and personality. It tilts its head, bristles its tail, and guides you through a breath, with an app and a physical toy working together.',
+  text:'A soft AI companion, app and plush toy, for people who feel most alone late at night.',
   items:[
    ['t','SOFTMATE','#03 · who keeps you up at night',30,10],
    ['n','type','<b>Case summary</b><br>Witness: a young adult, 2 a.m.<br>Complaint: no one to talk to.<br>Lead: a squirrel that listens.',820,10,410,2],
@@ -507,14 +500,11 @@ const CASES=[
    ['p','soft_klara',1390,520,180,-3,'Klara and the Sun / Robot Dreams','pin','ref'],
    ['p','soft_case',1610,530,300,3,'LOVOT, Sophia','tape','ref'],
    ['p','soft_animism',1590,900,320,-2,'animism','pin','ref'],
-   ['n','sticky','Loneliness peaks<br>late at night.',300,600,220,5],
    ['n','hand','“It listens better<br>than most people.”<br>— test user',1170,880,280,-3],
-   ['n','sticky','Ears tilt 20°<br>when curious',430,1090,200,-4],
-   ['n','scrap','mic → ASR → LLM → TTS<br>→ speaker',860,1100,300,2]
   ]},
  {id:'last',no:'#04',en:'Last Stop',alias:'The Sandstorm Tavern',kicker:'Case 04 · narrative game',ox:1990,oy:1440,
   date:'Sep 2025 – Nov 2025',role:'Narrative and game design',tools:'Unreal Engine, Blender, Figma, Premiere',
-  text:'A sandstorm traps strangers in a roadside tavern on a desert highway. Everyone has a story, and everyone has a motive. Through branching dialogue and choices, the player must decide who to trust under pressure, and learns how fragile trust becomes when there is no way out.',
+  text:'A narrative game set in a desert tavern where strangers must decide who to trust.',
   items:[
    ['t','LAST STOP','#04 · nobody leaves until the storm does',30,10],
    ['n','type','<b>Case summary</b><br>Location: a tavern, mid-sandstorm.<br>Suspects: everyone.<br>Motive: survival.',920,10,420,-2],
@@ -534,8 +524,6 @@ const CASES=[
    ['p','last_mood',1710,760,180,-3,'mood board','pin','ref'],
    ['p','last_wd',1380,960,320,-1,'The Walking Dead','pin','ref'],
    ['n','sticky','4 suspects.<br>1 gun.<br>Who do you trust?',460,420,210,5],
-   ['n','hand','Not combat.<br>Relationships and<br>hard choices.',1050,900,260,-3],
-   ['n','scrap','Every choice changes<br>who survives',640,1040,270,3],
    ['s','UNSOLVED',1600,1150]
   ]}
 ];
@@ -548,12 +536,6 @@ let seed=7; function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^s
 const R=(a,b)=>a+rnd()*(b-a);
 function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function put(e,x,y,w,r,z){e.style.left=x+'px';e.style.top=y+'px';if(w)e.style.width=w+'px';e.style.transform=`rotate(${r||0}deg)`;if(z)e.style.zIndex=z;return e}
-const EXTRA={
- paw:{clues:['Why do owners<br>wait so long?','Itchy ≠ “fine”','Check the ears!'],scrib:['?','!!','LOOK CLOSER']},
- dream:{clues:['Same door<br>every time?','Is she awake<br>yet?','Water = fear'],scrib:['?','LOOP','WAKE UP']},
- soft:{clues:['Presence,<br>not productivity','Soft. Small.<br>Not too human.','2 a.m. again'],scrib:['?','!!','LONELY?']},
- last:{clues:['Who lied<br>first?','Check the<br>basement','Eli was<br>too quiet'],scrib:['?','LIAR?','WHO?']}
-};
 const groups={},shades={},clips={};
 // swap the still photo for the clip only once the clip has actually loaded
 function addClip(f,id){
@@ -584,9 +566,6 @@ CASES.forEach(c=>{
       if(key===c.items.find(i=>i[0]==='p')[1]&&CLIP[c.id])addClip(f,c.id);
     }
   });
-  // extra clutter
-  const ex=EXTRA[c.id];
-  ex.clues.slice(0,1).forEach(t=>g.append(put(el('div','item note '+(rnd()<.5?'sticky':'scrap'),t),c.ox+R(100,1700),c.oy+R(250,1150),R(170,220),R(-12,12),Math.floor(R(14,26)))));
   wall.append(g);
   const sh=put(el('div','shade'),c.ox-40,c.oy-20,2020,1360);shades[c.id]=sh;wall.append(sh);
 });
@@ -703,7 +682,7 @@ function select(i){
   Object.entries(shades).forEach(([id,s])=>s.classList.toggle('on',id!==c.id));Object.entries(groups).forEach(([id,g])=>g.classList.toggle('active',id===c.id));
   card.innerHTML=`<div class="kicker">${c.kicker}</div><h3>${c.en}</h3><div class="alias">${c.alias}</div>
    <dl><dt>Filed</dt><dd>${c.date}</dd><dt>Role</dt><dd>${c.role}</dd><dt>Tools</dt><dd>${c.tools}</dd></dl>
-   <p>${c.text}</p><button class="open-btn" id="openFile">Open the full file</button>`;
+   <p>${c.text}</p><button class="open-btn" id="openFile">See the process</button>`;
   card.classList.remove('hidden');document.getElementById('openFile').onclick=()=>openDossier(c);
   moveTo(c.ox+990,c.oy+650,fitCase());
 }
