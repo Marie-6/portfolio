@@ -95,7 +95,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .case-btn .alias{font-size:14px;color:var(--dim);font-style:italic}
 .case-btn[aria-current="true"]{background:rgba(217,106,43,.18);box-shadow:inset 3px 0 0 var(--accent)}
 .case-btn:hover{background:rgba(255,255,255,.05)}
-#overviewBtn{margin:10px 24px 0;font-size:14px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
 #card{right:28px;top:84px;width:340px;background:var(--panel);border:1px solid var(--line);padding:22px 24px}
 #card .kicker{font-size:14px;color:var(--dim);font-style:italic}
 #card h3{margin:4px 0 0;font-size:40px;line-height:1;font-weight:600}
@@ -105,25 +104,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #card p{font-size:17px;line-height:1.5;margin:0 0 18px;color:#dcd7c9}
 .open-btn{display:block;width:100%;background:var(--accent);color:#1a0f08;font-weight:600;padding:12px;font-size:17px}
 .open-btn:hover{background:#ec7c3b}
-#start{inset:0;display:flex;align-items:center;padding-left:8vw;background:linear-gradient(90deg,rgba(6,12,12,.95) 35%,rgba(6,12,12,.74))}
-#start .quick{display:inline-block;margin-top:22px;font-size:15px;color:var(--dim);font-style:italic;text-decoration:underline;text-underline-offset:4px}
-#start .quick:hover{color:var(--ink)}
-#start .wrap{max-width:480px}
-#start .who{font-size:15px;color:var(--dim);letter-spacing:.06em}
-#start .pre{font-size:clamp(18px,1.8vw,24px);font-style:italic;color:var(--dim)}
-#start h1{font-size:clamp(52px,7.4vw,96px);font-weight:500;margin:2px 0 10px;line-height:.95;white-space:nowrap}
-#start .who{margin-bottom:14px}
-#start .tag{color:var(--dim);margin:0 0 32px;font-size:19px;font-style:italic}
-.menu button{display:grid;grid-template-columns:36px 1fr;align-items:baseline;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line);font-size:23px;transition:padding .25s}
-.menu button span:first-child{font-size:13px;color:var(--dim)}
-.menu button:hover,.menu button:focus-visible{color:#fff;padding-left:8px}
-#tip{right:28px;bottom:calc(56px + env(safe-area-inset-bottom,0px));width:340px;background:var(--sticky);color:#2a2620;padding:22px 24px;transform:rotate(-1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.6)}
-#tip h4{font-family:var(--marker);font-size:30px;margin:0 0 8px}
-#tip p{font-family:var(--hand);font-size:28px;margin:0 0 6px;line-height:1.1;word-break:break-all}
-#tip .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-#tip .row button,#tip .row a{font-family:var(--type);font-size:15px;background:#2a2620;color:#f3ead0;padding:8px 12px;text-decoration:none}
-#tip .x{position:absolute;top:8px;right:12px;font-family:var(--type);font-size:14px;text-decoration:underline}
-#homeBtn,#listBtn{display:block;margin:6px 24px 0;font-size:14px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+#homeBtn{display:block;margin:6px 24px 0;font-size:14px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
 #dossier{inset:0;background:rgba(5,10,10,.88);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px}
 #dossier .closeD{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:26px;font-family:var(--type);font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;z-index:5}
 #dossier .bookhint{font-family:var(--type);font-size:14px;color:var(--dim);margin-top:18px;display:flex;gap:18px;align-items:center}
@@ -262,29 +243,9 @@ body:has(#dossier:not(.hidden)) #hint{opacity:0}
 #dossier .closeD:hover{color:var(--ink)}
 @media (max-width:820px){#dossier .bookhint{gap:14px}#dossier .closeD{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));right:14px}}
 
-#list{inset:0;background:rgba(9,15,14,.97);overflow:auto;z-index:11}
-#list .lwrap{max-width:980px;margin:0 auto;padding:64px 28px 48px}
-#list .lhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:8px}
-#list .lpre{font-style:italic;color:var(--dim);font-size:18px}
-#list h2{font-size:clamp(40px,5vw,60px);font-weight:500;margin:2px 0 0;line-height:1}
-#list #listClose{font-family:var(--type);font-size:13px;color:var(--dim)}
-#list #listClose:hover{color:var(--ink)}
-.lrow{display:grid;grid-template-columns:220px 1fr auto;gap:28px;align-items:center;width:100%;text-align:left;padding:22px 0;border-bottom:1px solid var(--line);transition:background .25s}
-.lrow:hover,.lrow:focus-visible{background:rgba(255,255,255,.035)}
-.lrow img{width:220px;aspect-ratio:16/10;object-fit:cover;display:block;filter:saturate(.85)}
-.lrow .no{font-family:var(--type);font-size:13px;color:var(--dim)}
-.lrow .nm{font-size:34px;font-weight:600;line-height:1.05;margin:4px 0 2px}
-.lrow .al{font-style:italic;color:var(--dim);font-size:17px}
-.lrow .ds{font-size:16px;color:#cfcabd;margin-top:10px;max-width:46ch;line-height:1.45}
-.lrow .meta{font-family:var(--type);font-size:13px;color:var(--dim);text-align:right;line-height:1.7;white-space:nowrap}
-.lrow .meta b{display:block;color:var(--ink);font-weight:normal;margin-top:8px}
-#list .lfoot{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;font-family:var(--type);font-size:13px;color:var(--dim)}
-@media (max-width:720px){.lrow{grid-template-columns:1fr;gap:12px}.lrow img{width:100%}.lrow .meta{text-align:left}#list .lwrap{padding:40px 16px}}
 #dossier{z-index:12}
 
 /* ---------- long scrolling page ---------- */
-#start{display:none!important}
-#overviewBtn{display:none}
 #page{position:relative;z-index:5}
 #page section{position:relative}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;box-sizing:border-box;
@@ -304,7 +265,6 @@ body:has(#dossier:not(.hidden)) #hint{opacity:0}
 .wrap2{max-width:980px;margin:0 auto;padding:96px 28px}
 .eyebrow{font-family:var(--type);font-size:13px;color:var(--dim);letter-spacing:.06em;margin-bottom:10px}
 .solid h2{font-size:clamp(36px,4.4vw,56px);font-weight:500;margin:0 0 28px;line-height:1.05}
-#allrows .lrow:first-child{border-top:1px solid var(--line)}
 .about{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}
 .about p{font-size:20px;line-height:1.6;margin:0 0 18px;color:#d9d4c6}
 .about .facts{font-family:var(--type);font-size:14px;line-height:1.9;color:var(--dim);border-top:1px solid var(--line);padding-top:18px}
@@ -367,33 +327,9 @@ footer.solid{padding:28px;font-family:var(--type);font-size:12px;color:var(--dim
 <nav class="ui hidden" id="index" aria-label="Case index">
   <h2>File Index</h2><p class="sub">Select a case to investigate</p>
   <div id="caseList"></div>
-  <button id="overviewBtn">Step back from the wall</button>
-  <button id="homeBtn">Back to the desk</button>
-  <button id="listBtn">List view</button>
+  <button id="homeBtn">Back to top</button>
 </nav>
 <aside class="ui hidden" id="card" aria-live="polite"></aside>
-<section class="ui" id="start">
-  <div class="wrap">
-    <div class="pre">The case files of</div>
-    <h1>Yuyue Liu</h1>
-    <div class="who">Interaction designer, New York</div>
-    <p class="tag">Four open cases. Every one of them is about the human mind.</p>
-    <div class="menu">
-      <button id="goCases"><span>I</span><span>Take a case</span></button>
-      <button id="goWall"><span>II</span><span>Survey the wall</span></button>
-      <button id="goAbout"><span>III</span><span>Meet the detective</span></button>
-    </div>
-    <button class="quick" id="goList">Just show me the work</button>
-  </div>
-</section>
-<section class="ui hidden" id="tip" aria-live="polite"><button class="x" id="tipClose">Close</button><h4>Get in touch</h4>
-  <p>liuyuyue73@gmail.com</p>
-  <div class="row"><button id="copyMail">Copy email</button><a href="mailto:liuyuyue73@gmail.com" target="_blank" rel="noopener">Open mail app</a></div>
-  <p id="copied" style="font-size:22px;margin-top:10px;min-height:24px"></p></section>
-<section class="ui hidden" id="list" role="dialog" aria-modal="true" aria-label="All work">
-  <div class="lwrap"><div class="lhead"><div><div class="lpre">The case files of</div><h2>Yuyue Liu</h2></div><button id="listClose">Close ✕</button></div>
-  <div id="rows"></div>
-  <div class="lfoot"><span>liuyuyue73@gmail.com</span></div></div></section>
 <section class="ui hidden" id="dossier" role="dialog" aria-modal="true" aria-label="Case file"></section>
 <div class="ui hint hidden" id="hint">Scroll to move through the cases · See the process for the full story</div>
 
@@ -799,55 +735,11 @@ function openDossier(c){
 let dossierTurn=null,dossierResize=null;
 addEventListener('resize',()=>{if(dossierResize&&!document.getElementById('dossier').classList.contains('hidden'))dossierResize()});
 function closeDossier(){document.getElementById('dossier').classList.add('hidden');dossierTurn=null;dossierResize=null}
-function enterWall(){started=true;document.getElementById('start').classList.add('hidden');['mast','index','hint'].forEach(id=>document.getElementById(id).classList.remove('hidden'));overview()}
-document.getElementById('goCases').onclick=()=>{enterWall();setTimeout(()=>select(0),1200)};
-document.getElementById('goWall').onclick=()=>enterWall();
-document.getElementById('goAbout').onclick=()=>{enterWall();setTimeout(()=>{const d=pins.detective;moveTo(d.offsetLeft+d.offsetWidth/2+60,d.offsetTop+340,Math.min(1,(innerHeight-120)/900,availW()/850));tip.classList.remove('hidden')},400)};
-const tip=document.getElementById('tip');
-const goContactOld=()=>{enterWall();setTimeout(()=>{const c=document.getElementById('contact');
-  moveTo(c.offsetLeft+c.offsetWidth/2,c.offsetTop+c.offsetHeight/2,Math.min(1.2,(innerHeight-160)/500,availW()/700));tip.classList.remove('hidden')},400)};
-document.getElementById('tipClose').onclick=()=>tip.classList.add('hidden');
-document.getElementById('copyMail').onclick=async()=>{const m='liuyuyue73@gmail.com',out=document.getElementById('copied');
-  try{await navigator.clipboard.writeText(m);out.textContent='Copied. Talk soon.'}
-  catch(e){const t=document.createElement('textarea');t.value=m;document.body.append(t);t.select();
-    let ok=false;try{ok=document.execCommand('copy')}catch(_){};t.remove();out.textContent=ok?'Copied. Talk soon.':'Select the address above to copy it.'}};
-function goHome(){started=false;current=-1;tip.classList.add('hidden');document.getElementById('dossier').classList.add('hidden');
-  ['mast','index','hint','card'].forEach(id=>document.getElementById(id).classList.add('hidden'));
-  Object.values(shades).forEach(s=>s.classList.remove('on'));Object.values(groups).forEach(g=>g.classList.remove('active'));
-  document.getElementById('start').classList.remove('hidden');moveTo(2000,1300,Math.max(.5,fitAll()*2.2));
-  setTimeout(()=>document.getElementById('goCases').focus(),300)}
-document.getElementById('homeBtn').onclick=goHome;
-document.getElementById('mast').style.cursor='pointer';document.getElementById('mast').onclick=goHome;
-document.getElementById('overviewBtn').onclick=overview;
 addEventListener('keydown',e=>{const d=document.getElementById('dossier');
   if(!d.classList.contains('hidden')&&dossierTurn){if(e.key==='ArrowRight'){dossierTurn(1);return}if(e.key==='ArrowLeft'){dossierTurn(-1);return}}
-  if(e.key==='Escape'){if(!d.classList.contains('hidden'))closeDossier();else if(!tip.classList.contains('hidden'))tip.classList.add('hidden');else if(started&&current>=0)overview();else if(started)goHome()}
-  if(started&&d.classList.contains('hidden')){
-    if(e.key==='ArrowDown'){e.preventDefault();select((current+1)%CASES.length)}
-    if(e.key==='ArrowUp'){e.preventDefault();select((current-1+CASES.length)%CASES.length)}}});
+  if(e.key==='Escape'&&!d.classList.contains('hidden'))closeDossier()});
 addEventListener('resize',()=>{const s=current>=0?fitCase():fitAll();tgt.z=Math.log(s)});
 cam.z=tgt.z=Math.log(Math.max(.5,fitAll()*2.2));
-
-/* ---------- list view ---------- */
-const BLURB={paw:'An AI tool that helps dog owners catch skin disease early, from a photo to a vet visit.',
- dream:'A 3D short film about a dream that loops: elevator, hallway, elevator, and no way out.',
- soft:'A soft AI companion, app and plush toy, for people who feel most alone late at night.',
- last:'A narrative game set in a desert tavern where strangers must decide who to trust.'};
-const rows=document.getElementById('rows'),listEl=document.getElementById('list');
-CASES.forEach(c=>{const hero=c.items.find(i=>i[0]==='p')[1];
-  const b=el('button','lrow',`<img alt="" src="${IMG[hero]}" loading="lazy"><div><div class="no">${c.no}</div><div class="nm">${c.en}</div><div class="al">${c.alias}</div><div class="ds">${BLURB[c.id]}</div></div>
-   <div class="meta">${c.date}<b>View file →</b></div>`);
-  b.onclick=()=>openDossier(c);rows.append(b)});
-function openList(){listEl.classList.remove('hidden');listEl.scrollTop=0;setTimeout(()=>rows.firstChild.focus(),50)}
-function closeList(){listEl.classList.add('hidden')}
-document.getElementById('goList').onclick=openList;
-document.getElementById('listBtn').onclick=openList;
-document.getElementById('listClose').onclick=closeList;
-addEventListener('keydown',e=>{
-  if(listEl.classList.contains('hidden')||!document.getElementById('dossier').classList.contains('hidden'))return;
-  if(e.key==='Escape'){closeList();e.stopImmediatePropagation();e.preventDefault()}
-  else if(['ArrowUp','ArrowDown'].includes(e.key)){e.stopImmediatePropagation()}
-},true);
 
 /* ---------- long page: scroll drives the wall ---------- */
 const work=document.getElementById('work'),N=CASES.length;
@@ -873,9 +765,8 @@ addEventListener('resize',()=>{sizeWork();mode='';onScroll()});
 const go=y=>scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 [...list.children].forEach((b,i)=>b.onclick=()=>go(segY(i)));
 document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.go);go(a.dataset.go==='work'?segY(-1):t.offsetTop)});
-document.getElementById('homeBtn').textContent='Back to top';document.getElementById('homeBtn').onclick=()=>go(0);
-document.getElementById('listBtn').style.display='none';
-document.getElementById('mast').onclick=()=>go(0);
+document.getElementById('homeBtn').onclick=()=>go(0);
+const mast=document.getElementById('mast');mast.style.cursor='pointer';mast.onclick=()=>go(0);
 // lock page scroll while a file is open
 const _open=openDossier;openDossier=function(c){_open(c);document.body.classList.add('lock')};
 const _close=closeDossier;closeDossier=function(){_close();document.body.classList.remove('lock')};
