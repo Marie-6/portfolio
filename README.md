@@ -18,14 +18,14 @@ Each case's main photo on the wall turns into a looping clip of the result as so
 | SoftMate | `video/softmate.mp4` |
 | Last Stop | `video/laststop.mp4` |
 
-Export as MP4 (H.264), 6–12 s loop, up to 1280 px wide, no audio, ideally under 3 MB. A `.gif` works too: change the path in `CLIP` at the top of the script. Until a file exists, the still photo stays.
+Export as MP4 (H.264), 6–12 s loop, 16:10 (e.g. 1440×900) so it fills the frame, no audio, ideally under 3 MB. A `.gif` works too: change the path in `CLIP` at the top of the script. Until a file exists, the still photo stays.
 
 ## Adding the résumé
 Put the PDF in the repo root (e.g. `resume.pdf`) and set `const RESUME='resume.pdf'` in the script. The Résumé links in the hero and contact section then appear.
 
 ## Sections
 1. Opening screen
-2. The cases — scroll through four projects on the evidence wall; "Open the full file" pulls out the portfolio pages
+2. The cases — scroll through four projects on the evidence wall. Each case shows its finished outcome big, with a small process column; "See the process" pulls out the portfolio pages. After case 4, a "Case closed" screen lines up all four outcomes
 3. Recent games — Off The Table and Pigeons in New York (from [fun-games](https://github.com/Marie-6/fun-games))
 4. About me
 5. Contact

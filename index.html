@@ -54,7 +54,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .photo figcaption{font-family:var(--hand);font-size:26px;color:#2b2722;line-height:1;padding:8px 2px 0}
 .photo.ref{background:#fbf8ef}
 .photo video{display:block;width:100%;height:auto;pointer-events:none}
-.photo .evtag.outcome{position:absolute;left:-14px;top:-16px;transform:rotate(-4deg);box-shadow:0 4px 8px rgba(0,0,0,.4);font-size:22px;z-index:3}
+.photo.outcome{padding:12px 12px 16px;box-shadow:0 16px 30px rgba(0,0,0,.6)}
+.photo.outcome .screen{aspect-ratio:16/10;background:#0b0f0e;overflow:hidden}
+.photo.outcome .screen img,.photo.outcome .screen video{width:100%;height:100%;object-fit:contain;filter:none}
+.photo.outcome figcaption{font-family:var(--type);font-size:24px;line-height:1.4;color:#2a2620;padding:14px 6px 2px}
+.photo.outcome .otag{font-family:var(--marker);color:var(--red);margin-right:14px}
 .tape{position:absolute;width:110px;height:32px;background:rgba(230,220,186,.62);top:-15px;left:50%;transform:translateX(-50%) rotate(-4deg)}
 .pin{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6b5e,#8d140d);box-shadow:0 4px 5px rgba(0,0,0,.6);top:-4px;left:50%;transform:translateX(-50%);z-index:2}
 .note{color:#2a2620;padding:18px 20px;line-height:1.25}
@@ -302,6 +306,22 @@ footer.solid{padding:28px;font-family:var(--type);font-size:12px;color:var(--dim
 @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}#card>*{animation:none}#chapter .c1,#chapter .c2{transition:none}}
 
+ #closed{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(ellipse at center,rgba(8,14,13,.72),rgba(8,14,13,.92))}
+.cc-stamp{font-family:var(--marker);color:#d9433a;border:6px solid #d9433a;padding:4px 26px;font-size:clamp(40px,6vw,84px);line-height:1.1;
+  transform:rotate(-6deg) scale(1.7);opacity:0;transition:transform .45s cubic-bezier(.3,1.5,.5,1) .1s,opacity .25s .1s}
+#closed:not(.hidden) .cc-stamp{transform:rotate(-6deg) scale(1);opacity:.95}
+.cc-sub{font-family:var(--type);color:var(--dim);font-size:14px;margin:26px 0 30px;text-align:center}
+.cc-row{display:grid;grid-template-columns:repeat(4,minmax(0,250px));gap:28px}
+.cc-pol{background:#f4efe3;padding:8px 8px 12px;color:#2a2620;text-align:left;box-shadow:0 14px 30px rgba(0,0,0,.55);transform:rotate(var(--r));transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.cc-pol:hover,.cc-pol:focus-visible{transform:rotate(0) translateY(-6px)}
+.cc-pol .m{aspect-ratio:16/10;background:#0b0f0e;overflow:hidden}
+.cc-pol .m img,.cc-pol .m video{display:block;width:100%;height:100%;object-fit:cover}
+.cc-pol b{display:block;font-family:var(--hand);font-size:28px;font-weight:700;padding:6px 2px 0;line-height:1}
+.cc-pol small{display:block;font-family:var(--type);font-size:12px;color:#5b5040;padding:4px 2px 0}
+.cc-next{font-family:var(--type);font-size:13px;color:var(--dim);margin-top:36px}
+@media (max-width:820px){.cc-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;max-width:440px}.cc-pol b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.cc-stamp{transition:none}}
 #games .lead{font-size:20px;line-height:1.55;color:#d9d4c6;margin:-10px 0 36px;max-width:none}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .game .shot2{display:block;overflow:hidden;border:1px solid var(--line)}
@@ -334,6 +354,12 @@ footer.solid{padding:28px;font-family:var(--type);font-size:12px;color:var(--dim
 <div class="ui hint hidden" id="hint">Scroll to move through the cases · See the process for the full story</div>
 
 <div class="ui" id="chapter" aria-hidden="true"><div class="c1">Case files</div><div class="c2">Four cases, one pattern. Scroll to investigate.</div></div>
+<section class="ui hidden" id="closed" aria-label="Case closed">
+  <div class="cc-stamp">CASE CLOSED</div>
+  <p class="cc-sub">Four cases, four finished projects. Pick one to look again.</p>
+  <div class="cc-row" id="ccRow"></div>
+  <div class="cc-next">Keep scrolling for side projects ↓</div>
+</section>
 <main id="page">
 <section class="hero" id="top">
   <div class="pre rv">The case files of</div>
@@ -388,91 +414,58 @@ const RESUME='';
 if(RESUME)document.querySelectorAll('[data-resume]').forEach(a=>{a.href=RESUME;a.hidden=false});
 const W=4100,H=2850;
 const CASES=[
- {id:'paw',no:'#01',en:'PawSkin',alias:'The Itch Under the Fur',kicker:'Case 01 · AI pet healthcare',ox:100,oy:100,
+ {id:'paw',no:'#01',en:'PawSkin',alias:'The Itch Under the Fur',kicker:'Case 01 · AI pet healthcare',ox:150,oy:150,
   date:'Dec 2024 – Mar 2025',role:'UI/UX, space design',tools:'Figma, Photoshop, Azure Custom Vision, SketchUp',
   text:'An AI tool that helps dog owners catch skin disease early, from a photo to a vet visit.',
   items:[
-   ['t','PAWSKIN','#01 · the itch under the fur',30,10],
-   ['n','type','<b>Case summary</b><br>Victim: dogs with skin disease.<br>Problem: owners notice too late.<br>Tool: an AI that looks closer.',780,10,400,2],
-   ['p','paw_hero',30,190,460,-2,'','pin'],
-   ['p','paw_ai',520,240,330,3,'AI scan screen','tape'],
-   ['p','paw_wire',890,250,210,-3,'','pin'],
-   ['p','paw_vet',1150,270,200,4,'clinic exam room','tape'],
-   ['p','paw_doctor',30,690,560,1,'online vet, map, store','pin'],
-   ['p','paw_persona',630,620,300,2,'','pin'],
-   ['p','paw_ia',960,640,250,3,'','tape'],
-   ['p','paw_survey',30,950,380,-1,'','pin'],
-   ['p','paw_space',440,1090,440,2,'clinic floor plan','tape'],
-   ['p','paw_brand',940,1080,330,-2,'','pin'],
-   ['p','paw_poster',1050,460,290,-3,'','tape'],
-   ['h','REFERENCES',1420,440],
-   ['p','paw_hist',1390,520,320,-3,'helpers → healers','pin','ref'],
-   ['p','paw_family',1730,540,210,4,'dogs = family','tape','ref'],
-   ['p','paw_products',1420,800,300,2,'smart pet products','pin','ref'],
-   ['p','paw_dataset',1400,1040,330,-2,'training data','tape','ref'],
-   ['n','sticky','Snap a photo.<br>AI flags it in seconds.',380,560,230,5],
+   ['t','PAWSKIN','#01 · the itch under the fur',20,0],
+   ['o','paw_hero','br'],
+   ['h','PROCESS',1080,110],
+   ['p','paw_doctor',1060,200,560,-1,'online vet, map, store','pin'],
+   ['p','paw_ai',1060,490,260,2,'AI scan screen','tape'],
+   ['p','paw_wire',1370,480,210,-2,'wireframes','pin'],
+   ['p','paw_space',1060,880,560,1,'clinic floor plan','tape'],
+   ['n','sticky','Snap a photo.<br>AI flags it in seconds.',60,910,250,3]
   ]},
- {id:'dream',no:'#02',en:'The Dream',alias:'The Elevator Loop',kicker:'Case 02 · 3D animation',ox:2030,oy:170,
+ {id:'dream',no:'#02',en:'The Dream',alias:'The Elevator Loop',kicker:'Case 02 · 3D animation',ox:2330,oy:150,
   date:'Jun 2025 – Sep 2025',role:'Director, 3D artist',tools:'Blender, Premiere, Photoshop, Procreate, Suno',
   text:'A 3D short film about a dream that loops: elevator, hallway, elevator, and no way out.',
   items:[
-   ['t','THE DREAM','#02 · same elevator, every night',30,10],
-   ['n','type','<b>Case summary</b><br>Subject keeps waking up.<br>Subject never gets out.<br>Last seen: in the elevator.',800,10,400,-2],
-   ['p','dream_hero',30,190,640,1,'','pin'],
-   ['p','dream_room',720,250,400,-3,'the living room','tape'],
-   ['p','dream_spiral',1150,260,260,4,'','pin'],
-   ['p','dream_twist',30,480,250,-2,'twisted corridor','tape'],
-   ['p','dream_board',310,490,440,2,'storyboard','pin'],
-   ['p','dream_corridor',790,480,420,-1,'','pin'],
-   ['p','dream_research',800,640,420,2,'dream survey','tape'],
-   ['p','dream_keys',30,900,740,-1,'keyframes: start → level 1 → level 2 → awake → loop','pin'],
-   ['h','REFERENCES',1420,440],
-   ['p','dream_inception',1390,520,300,-3,'Inception','pin','ref'],
-   ['p','dream_paprika',1720,500,220,4,'Paprika + collage','tape','ref'],
-   ['n','sticky','Elevator → hallway<br>→ elevator.<br>It never ends.',580,410,230,5],
+   ['t','THE DREAM','#02 · same elevator, every night',20,0],
+   ['o','dream_hero','bl'],
+   ['h','PROCESS',1080,110],
+   ['p','dream_board',1060,200,380,-1,'storyboard','pin'],
+   ['p','dream_spiral',1460,230,170,3,'','tape'],
+   ['p','dream_room',1060,580,560,1,'the living room','tape'],
+   ['p','dream_keys',1060,910,560,-1,'keyframes: start → loop','pin'],
+   ['n','sticky','Elevator → hallway<br>→ elevator.<br>It never ends.',60,910,250,3]
   ]},
- {id:'soft',no:'#03',en:'SoftMate',alias:'The Midnight Companion',kicker:'Case 03 · AI companion',ox:180,oy:1360,
+ {id:'soft',no:'#03',en:'SoftMate',alias:'The Midnight Companion',kicker:'Case 03 · AI companion',ox:150,oy:1650,
   date:'Jul 2025 – Sep 2025',role:'Product design, UI/UX, hardware prototype',tools:'Figma, Photoshop, Procreate, ESP32, LLM',
   text:'A soft AI companion, app and plush toy, for people who feel most alone late at night.',
   items:[
-   ['t','SOFTMATE','#03 · who keeps you up at night',30,10],
-   ['n','type','<b>Case summary</b><br>Witness: a young adult, 2 a.m.<br>Complaint: no one to talk to.<br>Lead: a squirrel that listens.',820,10,410,2],
-   ['p','soft_hero',30,190,320,-3,'','pin'],
-   ['p','soft_story',380,200,440,2,'storyboard','tape'],
-   ['p','soft_ui',870,260,500,-1,'app screens','pin'],
-   ['p','soft_lofi',880,520,290,3,'low fidelity','tape'],
-   ['p','soft_poses',30,660,360,1,'poses','pin'],
-   ['p','soft_board',30,860,340,-3,'ESP32 prototype','tape'],
-   ['p','soft_timeline',420,800,400,-2,'AI: tool → partner → companion','pin'],
-   ['h','REFERENCES',1420,440],
-   ['p','soft_klara',1390,520,180,-3,'Klara and the Sun / Robot Dreams','pin','ref'],
-   ['p','soft_case',1610,530,300,3,'LOVOT, Sophia','tape','ref'],
-   ['p','soft_animism',1590,900,320,-2,'animism','pin','ref'],
-   ['n','hand','“It listens better<br>than most people.”<br>— test user',1170,880,280,-3],
+   ['t','SOFTMATE','#03 · who keeps you up at night',20,0],
+   ['o','soft_hero','tr'],
+   ['h','PROCESS',1080,110],
+   ['p','soft_ui',1060,200,560,-1,'app screens','pin'],
+   ['p','soft_lofi',1060,500,250,2,'low fidelity','tape'],
+   ['p','soft_board',1340,520,280,-2,'ESP32 prototype','pin'],
+   ['p','soft_poses',1060,860,560,1,'poses','tape'],
+   ['n','hand','“It listens better<br>than most people.”<br>— test user',60,900,300,-2]
   ]},
- {id:'last',no:'#04',en:'Last Stop',alias:'The Sandstorm Tavern',kicker:'Case 04 · narrative game',ox:1990,oy:1440,
+ {id:'last',no:'#04',en:'Last Stop',alias:'The Sandstorm Tavern',kicker:'Case 04 · narrative game',ox:2330,oy:1650,
   date:'Sep 2025 – Nov 2025',role:'Narrative and game design',tools:'Unreal Engine, Blender, Figma, Premiere',
   text:'A narrative game set in a desert tavern where strangers must decide who to trust.',
   items:[
-   ['t','LAST STOP','#04 · nobody leaves until the storm does',30,10],
-   ['n','type','<b>Case summary</b><br>Location: a tavern, mid-sandstorm.<br>Suspects: everyone.<br>Motive: survival.',920,10,420,-2],
-   ['p','last_hero',30,190,600,-2,'','pin'],
-   ['p','last_g1',680,250,300,3,'','tape'],
-   ['p','last_g2',1010,240,300,-2,'','pin'],
-   ['p','last_g3',680,470,300,-1,'','pin'],
-   ['p','last_g4',1010,470,300,2,'endings','tape'],
-   ['p','last_chars',30,540,520,1,'Tom, Eli, June, Mariah','pin'],
-   ['p','last_mind',590,720,380,-3,'mind map: trust vs. morality','tape'],
-   ['p','last_story',30,890,560,2,'','pin'],
-   ['p','last_ue',1010,720,300,3,'Unreal blueprints','pin'],
-   ['h','REFERENCES',1420,440],
-   ['p','last_hateful',1390,520,260,-3,'The Hateful Eight','pin','ref'],
-   ['p','last_django',1670,510,260,3,'Django Unchained','tape','ref'],
-   ['p','last_rdr',1400,740,260,2,'Red Dead Redemption','tape','ref'],
-   ['p','last_mood',1710,760,180,-3,'mood board','pin','ref'],
-   ['p','last_wd',1380,960,320,-1,'The Walking Dead','pin','ref'],
-   ['n','sticky','4 suspects.<br>1 gun.<br>Who do you trust?',460,420,210,5],
-   ['s','UNSOLVED',1600,1150]
+   ['t','LAST STOP','#04 · nobody leaves until the storm does',20,0],
+   ['o','last_hero','tl'],
+   ['h','PROCESS',1080,110],
+   ['p','last_g1',1060,200,270,-1,'','pin'],
+   ['p','last_g4',1350,210,270,2,'endings','tape'],
+   ['p','last_chars',1060,450,560,1,'Tom, Eli, June, Mariah','pin'],
+   ['p','last_ue',1060,830,380,-2,'Unreal blueprints','tape'],
+   ['n','sticky','4 suspects.<br>1 gun.<br>Who do you trust?',60,910,230,3],
+   ['s','UNSOLVED',1450,880]
   ]}
 ];
 
@@ -488,13 +481,16 @@ const groups={},shades={},clips={};
 // swap the still photo for the clip only once the clip has actually loaded
 function addClip(f,id){
   const img=f.querySelector('img'),src=CLIP[id];
-  const show=m=>{img.replaceWith(m);f.classList.add('clip-on');f.style.zIndex=25;f.insertAdjacentHTML('beforeend','<div class="evtag outcome">▶ outcome</div>');drawStrings()};
+  const show=m=>{img.replaceWith(m);f.classList.add('clip-on');ccClip(id,src);drawStrings()};
   if(/\.gif$/i.test(src)){const g=new Image();g.alt=img.alt;g.onload=()=>show(g);g.src=src;return}
   const v=document.createElement('video');
   v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.poster=img.src;v.setAttribute('aria-label',img.alt);
   v.addEventListener('loadedmetadata',()=>{clips[id]=v;show(v);syncClips()},{once:true});
   v.src=src;
 }
+function ccClip(id,src){const m=document.querySelector(`.cc-pol[data-id="${id}"] .m`);if(!m)return;
+  m.innerHTML=/\.gif$/i.test(src)?`<img alt="" src="${src}">`:`<video muted loop playsinline preload="metadata" src="${src}"></video>`;
+  const v=m.querySelector('video');if(v){v.muted=true;if(!closedEl.classList.contains('hidden')&&!reduce)v.play().catch(()=>{})}}
 let activeClip=null;
 function syncClips(){Object.entries(clips).forEach(([id,v])=>{
   if(id===activeClip&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});else v.pause()})}
@@ -506,16 +502,22 @@ CASES.forEach(c=>{
     if(k==='h'){g.append(put(el('div','ref-head',it[1]),c.ox+it[2],c.oy+it[3],0,R(-7,2)))}
     if(k==='s'){g.append(put(el('div','stamp',it[1]),c.ox+it[2],c.oy+it[3],0,R(-18,-8),30))}
     if(k==='n'&&it[1]!=='scrap'){g.append(put(el('div','item note '+it[1],it[2]),c.ox+it[3]+R(-40,40),c.oy+it[4]+R(-30,30),it[5],it[6]*1.6+R(-4,4),Math.floor(R(12,24))))}
+    if(k==='o'){const [_,key,anchor]=it; // the finished project, big
+      const f=put(el('figure','item photo outcome'),c.ox+20,c.oy+170,1000,R(-1,1),20);f.style.margin=0;
+      const cp=(anchor[0]==='b'?'bottom:6px;top:auto;':'')+(anchor[1]==='r'?'left:auto;right:22px;':'left:22px;')+'transform:none';
+      f.innerHTML=`<div class="pin"></div><div class="pin" style="${cp}"></div><div class="screen"><img alt="${c.en}, the finished project" src="${IMG[key]}" decoding="async"></div><figcaption><span class="otag">▶ Outcome</span>${c.text}</figcaption>`;
+      f.dataset.key=key;f.dataset.anchor=anchor;g.append(f);pins[key]=f;
+      if(CLIP[c.id])addClip(f,c.id);
+    }
     if(k==='p'){const [_,key,x,y,w,r,cap,fix,ref]=it;
-      const f=put(el('figure','item photo'+(ref?' ref':'')),c.ox+x+R(-45,45),c.oy+y+R(-35,35),w*R(.95,1.08),r*2+R(-4,4),Math.floor(R(1,12)));
+      const f=put(el('figure','item photo'+(ref?' ref':'')),c.ox+x+R(-15,15),c.oy+y+R(-12,12),w,r*1.5+R(-1.5,1.5),Math.floor(R(1,12)));
       f.style.margin=0;
       f.innerHTML=`<div class="${fix}"></div><img alt="${cap||c.en}" src="${IMG[key]}" decoding="async">${cap?`<figcaption>${cap}</figcaption>`:''}`;
       f.dataset.key=key;g.append(f);pins[key]=f;
-      if(key===c.items.find(i=>i[0]==='p')[1]&&CLIP[c.id])addClip(f,c.id);
     }
   });
   wall.append(g);
-  const sh=put(el('div','shade'),c.ox-40,c.oy-20,2020,1360);shades[c.id]=sh;wall.append(sh);
+  const sh=put(el('div','shade'),c.ox-60,c.oy-40,1740,1140);shades[c.id]=sh;wall.append(sh);
 });
 // red rings drawn around a few photos
 [].forEach(k=>{
@@ -523,26 +525,27 @@ CASES.forEach(c=>{
   requestAnimationFrame(()=>{put(r,f.offsetLeft-30,f.offsetTop-25,f.offsetWidth+60,R(-8,8),29);r.style.height=(f.offsetHeight+50)+'px'});
   f.parentNode.append(r)});
 // detective file in the middle
-const det=put(el('div','item note type',`<b>Detective file</b><br>Name: Yuyue Liu<br>Now: MFA Interaction Design, SVA, New York<br>Before: Digital Media Arts, Shanghai University<br>Into: music, dreams, nature, film, mysteries<br><br>Pattern noted: in every case,<br>someone is trapped, or someone is alone.`),1480,1120,470,-3,60);
+const det=put(el('div','item note type',`<b>Detective file</b><br>Name: Yuyue Liu<br>Now: MFA Interaction Design, SVA, New York<br>Before: Digital Media Arts, Shanghai University<br>Into: music, dreams, nature, film, mysteries<br><br>Pattern noted: in every case,<br>someone is trapped, or someone is alone.`),1815,1130,470,-3,60);
 det.id='detective';det.innerHTML+='<div class="pin"></div>';wall.append(det);pins.detective=det;
-const ct=put(el('div','item note sticky','Contact<br><a href="mailto:liuyuyue73@gmail.com" target="_blank" rel="noopener">liuyuyue73@gmail.com</a>'),1640,1530,320,5,60);ct.id='contact';wall.append(ct);
+const ct=put(el('div','item note sticky','Contact<br><a href="mailto:liuyuyue73@gmail.com" target="_blank" rel="noopener">liuyuyue73@gmail.com</a>'),1900,1590,320,5,60);ct.id='contact';wall.append(ct);
 function circle(elm,pad,rot){requestAnimationFrame(()=>{const r=put(el('div','ring big'),elm.offsetLeft-pad,elm.offsetTop-pad*.8,elm.offsetWidth+pad*2,rot);r.style.height=(elm.offsetHeight+pad*1.6)+'px';wall.append(r)})}
 circle(det,70,-4);circle(ct,55,6);
-wall.append(put(el('div','scribble','WHO IS THIS?'),1540,1030,0,-6,47));
+wall.append(put(el('div','scribble','WHO IS THIS?'),1850,1030,0,-6,47));
 // clutter along the seams so the cases bleed into each other
-[['Same<br>person?',1950,700,8],['Trapped =<br>alone?',2450,1300,10]].forEach(([t,x,y,r],i)=>
+[['Same<br>person?',1880,560,8],['Trapped =<br>alone?',1000,1330,-6]].forEach(([t,x,y,r],i)=>
   wall.append(put(el('div','item note '+(i%2?'scrap':'sticky'),t),x,y,190,r,47)));
 [].forEach(([t,x,y])=>wall.append(put(el('div','scribble',t),x,y,0,R(-20,20),47)));
 
 
-function pinPos(key){const e=pins[key];return [e.offsetLeft+e.offsetWidth/2, e.offsetTop+4]}
+function pinPos(key){const e=pins[key],a=e.dataset.anchor;
+  if(a)return [a[1]==='r'?e.offsetLeft+e.offsetWidth-31:e.offsetLeft+31, a[0]==='b'?e.offsetTop+e.offsetHeight-15:e.offsetTop+4];
+  return [e.offsetLeft+e.offsetWidth/2, e.offsetTop+4]}
 const LINKS=[
  ['detective','paw_hero','CARE'],['detective','dream_hero','DREAMS'],['detective','soft_hero','ALONE'],['detective','last_hero','TRUST'],
- ['dream_corridor','last_story','TRAPPED'],['soft_timeline','dream_board','AT NIGHT'],['paw_doctor','soft_poses','COMPANIONSHIP'],
- ['paw_hero','paw_hist',''],['paw_survey','paw_persona',''],['paw_doctor','paw_brand',''],['paw_ai','paw_dataset',''],['paw_wire','paw_ia',''],
- ['dream_hero','dream_inception',''],['dream_board','dream_keys',''],['dream_spiral','dream_corridor',''],['dream_room','dream_paprika',''],['dream_twist','dream_research',''],
- ['soft_hero','soft_klara',''],['soft_poses','soft_board',''],['soft_ui','soft_animism',''],['soft_story','soft_case',''],['soft_lofi','soft_timeline',''],
- ['last_hero','last_hateful',''],['last_chars','last_mind',''],['last_g2','last_mood',''],['last_story','last_wd',''],['last_g1','last_django',''],['last_g3','last_ue',''],['last_chars','last_rdr','']
+ ['paw_doctor','paw_ai',''],['paw_ai','paw_wire',''],['paw_ai','paw_space',''],
+ ['dream_board','dream_spiral',''],['dream_board','dream_room',''],['dream_room','dream_keys',''],
+ ['soft_ui','soft_lofi',''],['soft_lofi','soft_board',''],['soft_lofi','soft_poses',''],
+ ['last_g1','last_g4',''],['last_g1','last_chars',''],['last_chars','last_ue','']
 ];
 function drawStrings(){
   let s='',labels='';
@@ -567,11 +570,11 @@ drawStrings();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let current=-1;
 const isNarrow=()=>innerWidth<=820;
-function vcx(){ if(isNarrow())return innerWidth/2; return current<0?(330+innerWidth)/2:(330+innerWidth-200)/2 }
+function vcx(){ if(isNarrow())return innerWidth/2; return current<0?(330+innerWidth)/2:(340+innerWidth-390)/2 }
 function vcy(){ return isNarrow()?innerHeight*.45:innerHeight/2+20 }
-function availW(){ return isNarrow()?innerWidth:innerWidth-(current<0?360:540) }
+function availW(){ return isNarrow()?innerWidth:innerWidth-(current<0?360:770) }
 function fitAll(){ return Math.min(availW()/4200,(innerHeight-60)/2950) }
-function fitCase(){ return Math.min(availW()/2000,(innerHeight-90)/1330) }
+function fitCase(){ return Math.min(availW()/1720,(innerHeight-90)/1130) }
 
 // position + zoom (zoom kept in log space so zooming feels even)
 const cam={x:2000,y:1300,z:Math.log(.6),vx:0,vy:0,vz:0};
@@ -630,9 +633,9 @@ function select(i){
   Object.entries(shades).forEach(([id,s])=>s.classList.toggle('on',id!==c.id));Object.entries(groups).forEach(([id,g])=>g.classList.toggle('active',id===c.id));
   card.innerHTML=`<div class="kicker">${c.kicker}</div><h3>${c.en}</h3><div class="alias">${c.alias}</div>
    <dl><dt>Filed</dt><dd>${c.date}</dd><dt>Role</dt><dd>${c.role}</dd><dt>Tools</dt><dd>${c.tools}</dd></dl>
-   <p>${c.text}</p><button class="open-btn" id="openFile">See the process</button>`;
+   <button class="open-btn" id="openFile">See the process</button>`;
   card.classList.remove('hidden');document.getElementById('openFile').onclick=()=>openDossier(c);
-  moveTo(c.ox+990,c.oy+650,fitCase());
+  moveTo(c.ox+810,c.oy+525,fitCase());
 }
 function overview(){current=-1;activeClip=null;syncClips();[...list.children].forEach(b=>b.setAttribute('aria-current',false));
   Object.values(shades).forEach(s=>s.classList.remove('on'));Object.values(groups).forEach(g=>g.classList.remove('active'));card.classList.add('hidden');moveTo(W/2,H/2,fitAll())}
@@ -641,7 +644,7 @@ const CASE_PAGES={paw:[1,9],dream:[10,15],soft:[16,24],last:[25,31]};
 const ROT=0;
 function openDossier(c){
   const [a,b]=CASE_PAGES[c.id];const pages=[];for(let i=a;i<=b;i++)pages.push('pg'+String(i).padStart(2,'0'));
-  const n=pages.length, hero=c.items.find(i=>i[0]==='p')[1];
+  const n=pages.length, hero=c.items.find(i=>i[0]==='o')[1];
   const d=document.getElementById('dossier');
   d.innerHTML=`<button class="closeD" id="closeD">Close ✕</button><div id="desk"></div>
    <div class="bookhint"><button id="prevP" aria-label="Previous sheet">← Prev</button><span id="pinfo"></span><button id="nextP" aria-label="Pull out the next sheet">Next →</button></div>`;
@@ -743,9 +746,9 @@ cam.z=tgt.z=Math.log(Math.max(.5,fitAll()*2.2));
 
 /* ---------- long page: scroll drives the wall ---------- */
 const work=document.getElementById('work'),N=CASES.length;
-function sizeWork(){work.style.height=((N+2)*innerHeight)+'px'}
+function sizeWork(){work.style.height=((N+3)*innerHeight)+'px'}
 sizeWork();
-const segY=s=>work.offsetTop+(s+1+.5)/(N+1)*(work.offsetHeight-innerHeight);
+const segY=s=>work.offsetTop+(s+1+.5)/(N+2)*(work.offsetHeight-innerHeight);
 let mode='',seg=-9;
 function heroCam(){current=-1;activeClip=null;syncClips();Object.values(shades).forEach(s=>s.classList.remove('on'));Object.values(groups).forEach(g=>g.classList.remove('active'));
   [...list.children].forEach(b=>b.setAttribute('aria-current',false));card.classList.add('hidden');moveTo(2000,1300,Math.max(.5,fitAll()*2.2))}
@@ -754,12 +757,20 @@ function onScroll(){
   const m=y<top-vh*.4?'hero':(y>top+h-vh*.97?'after':'work');
   if(m!==mode){mode=m;const show=m==='work';
     ['mast','index','hint'].forEach(id=>document.getElementById(id).classList.toggle('hidden',!show));
-    if(!show)card.classList.add('hidden');
+    if(!show){card.classList.add('hidden');showClosed(false)}
     if(m==='hero'){seg=-9;heroCam()}
     if(m==='work')seg=-9;}
-  if(m==='work'){const p=Math.min(.9999,Math.max(0,(y-top)/(h-vh)));const s=Math.floor(p*(N+1))-1;
-    if(s!==seg){seg=s;s<0?overview():select(s)}}
+  if(m==='work'){const p=Math.min(.9999,Math.max(0,(y-top)/(h-vh)));const s=Math.floor(p*(N+2))-1;
+    if(s!==seg){seg=s;const fin=s>=N;s<0||fin?overview():select(s);showClosed(fin);
+      ['index','hint'].forEach(id=>document.getElementById(id).classList.toggle('hidden',fin))}}
 }
+// the finale: four outcomes in a row, each jumps back to its case
+const ccRow=document.getElementById('ccRow'),closedEl=document.getElementById('closed');
+CASES.forEach((c,i)=>{const hero=c.items.find(x=>x[0]==='o')[1];
+  const b=el('button','cc-pol',`<div class="m"><img alt="" src="${IMG[hero]}" loading="lazy"></div><b>${c.en}</b><small>${c.kicker.split('· ')[1]}</small>`);
+  b.dataset.id=c.id;b.style.setProperty('--r',[-3,2,-1.5,3][i]+'deg');b.onclick=()=>go(segY(i));ccRow.append(b)});
+function showClosed(on){closedEl.classList.toggle('hidden',!on);
+  closedEl.querySelectorAll('video').forEach(v=>on&&!reduce?v.play().catch(()=>{}):v.pause())}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{sizeWork();mode='';onScroll()});
 const go=y=>scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
@@ -774,7 +785,7 @@ const _close=closeDossier;closeDossier=function(){_close();document.body.classLi
 addEventListener('keydown',e=>{
   if(!document.getElementById('dossier').classList.contains('hidden')||mode!=='work')return;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopImmediatePropagation();
-    const s=Math.max(-1,Math.min(N-1,seg+(e.key==='ArrowDown'?1:-1)));go(segY(s))}
+    const s=Math.max(-1,Math.min(N,seg+(e.key==='ArrowDown'?1:-1)));go(segY(s))}
 },true);
 
 onScroll();
