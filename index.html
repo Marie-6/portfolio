@@ -44,6 +44,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .photo img{display:block;width:100%;height:auto;filter:saturate(.8) contrast(1.04);pointer-events:none}
 .photo figcaption{font-family:var(--hand);font-size:26px;color:#2b2722;line-height:1;padding:8px 2px 0}
 .photo.ref{background:#fbf8ef}
+.photo video{display:block;width:100%;height:auto;pointer-events:none}
+.photo .evtag.outcome{position:absolute;left:-14px;top:-16px;transform:rotate(-4deg);box-shadow:0 4px 8px rgba(0,0,0,.4);font-size:22px;z-index:3}
 .tape{position:absolute;width:110px;height:32px;background:rgba(230,220,186,.62);top:-15px;left:50%;transform:translateX(-50%) rotate(-4deg)}
 .pin{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6b5e,#8d140d);box-shadow:0 4px 5px rgba(0,0,0,.6);top:-4px;left:50%;transform:translateX(-50%);z-index:2}
 .note{color:#2a2620;padding:18px 20px;line-height:1.25}
@@ -433,6 +435,9 @@ footer.solid{padding:28px;font-family:var(--type);font-size:12px;color:var(--dim
 </main>
 <script>
 const IMG = {"paw_products": "img/paw_products.jpg", "last_ue": "img/last_ue.jpg", "soft_board": "img/soft_board.jpg", "paw_dataset": "img/paw_dataset.jpg", "soft_lofi": "img/soft_lofi.jpg", "paw_hero": "img/paw_hero.jpg", "soft_timeline": "img/soft_timeline.jpg", "paw_brand": "img/paw_brand.jpg", "paw_vet": "img/paw_vet.jpg", "paw_doctor": "img/paw_doctor.jpg", "paw_space": "img/paw_space.jpg", "last_rdr": "img/last_rdr.jpg", "paw_poster": "img/paw_poster.jpg", "last_chars": "img/last_chars.jpg", "last_g3": "img/last_g3.jpg", "paw_ia": "img/paw_ia.jpg", "paw_hist": "img/paw_hist.jpg", "dream_board": "img/dream_board.jpg", "dream_inception": "img/dream_inception.jpg", "last_mind": "img/last_mind.jpg", "last_g4": "img/last_g4.jpg", "paw_family": "img/paw_family.jpg", "last_mood": "img/last_mood.jpg", "last_hero": "img/last_hero.jpg", "last_g1": "img/last_g1.jpg", "dream_twist": "img/dream_twist.jpg", "soft_story": "img/soft_story.jpg", "last_wd": "img/last_wd.jpg", "last_hateful": "img/last_hateful.jpg", "dream_research": "img/dream_research.jpg", "paw_wire": "img/paw_wire.jpg", "dream_hero": "img/dream_hero.jpg", "paw_survey": "img/paw_survey.jpg", "soft_ui": "img/soft_ui.jpg", "dream_spiral": "img/dream_spiral.jpg", "soft_poses": "img/soft_poses.jpg", "paw_persona": "img/paw_persona.jpg", "dream_room": "img/dream_room.jpg", "last_story": "img/last_story.jpg", "dream_keys": "img/dream_keys.jpg", "soft_hero": "img/soft_hero.jpg", "dream_corridor": "img/dream_corridor.jpg", "soft_animism": "img/soft_animism.jpg", "last_g2": "img/last_g2.jpg", "soft_klara": "img/soft_klara.jpg", "last_django": "img/last_django.jpg", "dream_paprika": "img/dream_paprika.jpg", "soft_case": "img/soft_case.jpg", "paw_ai": "img/paw_ai.jpg", "pg01": "img/pg01.webp", "pg02": "img/pg02.webp", "pg03": "img/pg03.webp", "pg04": "img/pg04.webp", "pg05": "img/pg05.webp", "pg06": "img/pg06.webp", "pg07": "img/pg07.webp", "pg08": "img/pg08.webp", "pg09": "img/pg09.webp", "pg10": "img/pg10.webp", "pg11": "img/pg11.webp", "pg12": "img/pg12.webp", "pg13": "img/pg13.webp", "pg14": "img/pg14.webp", "pg15": "img/pg15.webp", "pg16": "img/pg16.webp", "pg17": "img/pg17.webp", "pg18": "img/pg18.webp", "pg19": "img/pg19.webp", "pg20": "img/pg20.webp", "pg21": "img/pg21.webp", "pg22": "img/pg22.webp", "pg23": "img/pg23.webp", "pg24": "img/pg24.webp", "pg25": "img/pg25.webp", "pg26": "img/pg26.webp", "pg27": "img/pg27.webp", "pg28": "img/pg28.webp", "pg29": "img/pg29.webp", "pg30": "img/pg30.webp", "pg31": "img/pg31.webp"};
+// Outcome clips: each case's main photo on the wall plays this clip once the file exists.
+// Until then the still photo stays. MP4 (muted, looping) or GIF both work.
+const CLIP={paw:'video/pawskin.mp4',dream:'video/dream.mp4',soft:'video/softmate.mp4',last:'video/laststop.mp4'};
 const W=4100,H=2850;
 const CASES=[
  {id:'paw',no:'#01',en:'PawSkin',alias:'The Itch Under the Fur',kicker:'Case 01 · AI pet healthcare',ox:100,oy:100,
@@ -549,7 +554,20 @@ const EXTRA={
  soft:{clues:['Presence,<br>not productivity','Soft. Small.<br>Not too human.','2 a.m. again'],scrib:['?','!!','LONELY?']},
  last:{clues:['Who lied<br>first?','Check the<br>basement','Eli was<br>too quiet'],scrib:['?','LIAR?','WHO?']}
 };
-const groups={},shades={};
+const groups={},shades={},clips={};
+// swap the still photo for the clip only once the clip has actually loaded
+function addClip(f,id){
+  const img=f.querySelector('img'),src=CLIP[id];
+  const show=m=>{img.replaceWith(m);f.classList.add('clip-on');f.style.zIndex=25;f.insertAdjacentHTML('beforeend','<div class="evtag outcome">▶ outcome</div>');drawStrings()};
+  if(/\.gif$/i.test(src)){const g=new Image();g.alt=img.alt;g.onload=()=>show(g);g.src=src;return}
+  const v=document.createElement('video');
+  v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.poster=img.src;v.setAttribute('aria-label',img.alt);
+  v.addEventListener('loadedmetadata',()=>{clips[id]=v;show(v);syncClips()},{once:true});
+  v.src=src;
+}
+let activeClip=null;
+function syncClips(){Object.entries(clips).forEach(([id,v])=>{
+  if(id===activeClip&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});else v.pause()})}
 CASES.forEach(c=>{
   const g=el('div','case');groups[c.id]=g;
   c.items.forEach(it=>{
@@ -563,6 +581,7 @@ CASES.forEach(c=>{
       f.style.margin=0;
       f.innerHTML=`<div class="${fix}"></div><img alt="${cap||c.en}" src="${IMG[key]}" decoding="async">${cap?`<figcaption>${cap}</figcaption>`:''}`;
       f.dataset.key=key;g.append(f);pins[key]=f;
+      if(key===c.items.find(i=>i[0]==='p')[1]&&CLIP[c.id])addClip(f,c.id);
     }
   });
   // extra clutter
@@ -679,7 +698,7 @@ stage.addEventListener('wheel',e=>{if(!started)return;e.preventDefault();
 const list=document.getElementById('caseList'),card=document.getElementById('card');let started=false;
 CASES.forEach((c,i)=>{const b=el('button','case-btn',`<span class="no">${c.no}</span><span><span class="en">${c.en}</span><span class="alias">${c.alias}</span></span>`);b.onclick=()=>select(i);list.append(b)});
 function select(i){
-  current=i;const c=CASES[i];
+  current=i;const c=CASES[i];activeClip=c.id;syncClips();
   [...list.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));
   Object.entries(shades).forEach(([id,s])=>s.classList.toggle('on',id!==c.id));Object.entries(groups).forEach(([id,g])=>g.classList.toggle('active',id===c.id));
   card.innerHTML=`<div class="kicker">${c.kicker}</div><h3>${c.en}</h3><div class="alias">${c.alias}</div>
@@ -688,7 +707,7 @@ function select(i){
   card.classList.remove('hidden');document.getElementById('openFile').onclick=()=>openDossier(c);
   moveTo(c.ox+990,c.oy+650,fitCase());
 }
-function overview(){current=-1;[...list.children].forEach(b=>b.setAttribute('aria-current',false));
+function overview(){current=-1;activeClip=null;syncClips();[...list.children].forEach(b=>b.setAttribute('aria-current',false));
   Object.values(shades).forEach(s=>s.classList.remove('on'));Object.values(groups).forEach(g=>g.classList.remove('active'));card.classList.add('hidden');moveTo(W/2,H/2,fitAll())}
 const PAGE_BG={"pg00": "#030303", "pg01": "#fdf5e1", "pg02": "#fef9e8", "pg03": "#fdf8e9", "pg04": "#fff8e8", "pg05": "#fffcf7", "pg06": "#fff7ea", "pg07": "#fff4e8", "pg08": "#ffecc4", "pg09": "#fff4df", "pg10": "#313d45", "pg11": "#2c3c4b", "pg12": "#203052", "pg13": "#1e2841", "pg14": "#4b4541", "pg15": "#556982", "pg16": "#f6e6d6", "pg17": "#fce9e2", "pg18": "#ccdfea", "pg19": "#fdf0f2", "pg20": "#fef4f2", "pg21": "#fef4f2", "pg22": "#fcf3f1", "pg23": "#fceee2", "pg24": "#fdf0ec", "pg25": "#5b2a2b", "pg26": "#69292d", "pg27": "#c9c5c6", "pg28": "#c9c4c6", "pg29": "#cac5c8", "pg30": "#cbc6c8", "pg31": "#ccc6c8"};
 const CASE_PAGES={paw:[1,9],dream:[10,15],soft:[16,24],last:[25,31]};
@@ -845,7 +864,7 @@ function sizeWork(){work.style.height=((N+2)*innerHeight)+'px'}
 sizeWork();
 const segY=s=>work.offsetTop+(s+1+.5)/(N+1)*(work.offsetHeight-innerHeight);
 let mode='',seg=-9;
-function heroCam(){current=-1;Object.values(shades).forEach(s=>s.classList.remove('on'));Object.values(groups).forEach(g=>g.classList.remove('active'));
+function heroCam(){current=-1;activeClip=null;syncClips();Object.values(shades).forEach(s=>s.classList.remove('on'));Object.values(groups).forEach(g=>g.classList.remove('active'));
   [...list.children].forEach(b=>b.setAttribute('aria-current',false));card.classList.add('hidden');moveTo(2000,1300,Math.max(.5,fitAll()*2.2))}
 function onScroll(){
   const y=scrollY,top=work.offsetTop,h=work.offsetHeight,vh=innerHeight;
