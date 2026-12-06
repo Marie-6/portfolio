@@ -14,7 +14,7 @@ The whole page is the sea, drawn live behind everything (WebGL): deep water with
 
 1. Title — your name, huge, in the deep water. Dragging the mouse pulls the water along and smears the name with it (like the first screen of propagande.studio); clicking makes a splash
 2. /01 Intro — one line about the work; the words come into focus as you scroll
-3. /02 Selected work — one tall card per project with a rolling wave along its top edge, a huge title, the outcome picture or clip behind it, four process images, and the pitch, role, tools, "Watch" and "See the process" at the bottom. Each card stops while you scroll and the next one rolls in over it. A small wave timeline at the bottom shows which project you are on; click a number to jump there
+3. /02 Selected work — a dive. Scrolling takes you deeper into the sea (it gets darker as you go), with a depth meter on the left: PawSkin at −10 m, The Dream at −20 m, SoftMate at −30 m, Last Stop at −40 m. At each depth the project rises out of the dark: a huge title, the outcome picture (its clip plays when you reach it), the pitch, role, tools, "Watch" and "See the process", and the four process images floating up past you as bubbles. Click a depth on the meter to dive straight there
 4. /03 Side projects — Off The Table and Pigeons in New York (from [fun-games](https://github.com/Marie-6/fun-games)) as big titles; the screenshot follows the cursor
 5. /04 About — bio, education, focus, tools, languages
 6. /05 Contact — a huge "Let's talk" in the shallows
