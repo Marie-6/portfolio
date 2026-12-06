@@ -28,7 +28,7 @@ Full screen, night sky, no boxes or bars, and as few words as possible. One canv
 The cursor is a little moon (in place of the arrow, mouse only). Its phase follows the mouse like the big moon: dark on the left, full on the right. Over anything clickable it grows into a full moon.
 
 ## Style
-Night `#06070b`, ice `#ecebe6`, greys; orange `#ff5b1f` and blue `#6280ff` only on hover. Fonts: Geist (titles, semi-bold) and Geist Mono for small labels.
+Night `#06070b`, ice `#ecebe6`, greys; orange `#ff5b1f` and blue `#6280ff` only on hover. One font, Geist: semi-bold for titles, regular for everything else. Menu and links are plain words in soft grey that turn white on hover (no capitals, no underlines).
 
 ## Editing
 Everything you would change is at the top of the script in `index.html`:
