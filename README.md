@@ -10,9 +10,9 @@ Live site: https://marie-6.github.io/portfolio/
 - `video/` — short silent outcome loops, one per project
 
 ## Sections
-1. Hero — interactive opening: a flowing, grainy background that bends and glows around the cursor; the four projects as cloth-like cards that ripple, tilt with the mouse and lift on hover (click one to fly to it on the board); drifting words that dodge the cursor; a handwritten note and a "Hi, I'm Marie" sticker; the name across the bottom. With reduced motion it stays still
-2. Statement — one line about the work; the words light up as you scroll
-3. Selected work — the evidence board. As you scroll, the camera glides to each project; a clean panel beside it shows the title, one line on what it does, tags, "Watch" (full video with sound) and "See the process" (the portfolio pages). Each project's big frame on the board plays its outcome clip. After the fourth project, a "Case closed" screen lines up all four
+1. Hero — the evidence board in the dark. The cursor is a flashlight (it wanders by itself until you move it); pointing it at a case shows its name, and clicking flies the camera there. Your name is on a pinned case-file label. Scrolling flickers the lights on and the camera moves into the board
+2. Selected work — the evidence board. As you scroll, the camera glides to each project; a clean panel beside it shows the title, one line on what it does, tags, "Watch" (full video with sound) and "See the process" (the portfolio pages). Each project's big frame on the board plays its outcome clip. After the fourth project, a "Case closed" screen lines up all four
+3. Statement — one line about the work, after the board; the words light up as you scroll
 4. Recent games — Off The Table and Pigeons in New York (from [fun-games](https://github.com/Marie-6/fun-games))
 5. About
 6. Contact — "Let's talk", email and links

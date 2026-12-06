@@ -48,40 +48,50 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .top nav a.cta:hover{background:#fff}
 @media (max-width:640px){.top nav a[href="#games"],.top nav a[href="#about"]{display:none}}
 
-/* ---------- hero: flowing background, cloth cards, drifting words ---------- */
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#0e1615;cursor:default}
-.hero .flow{position:absolute;inset:0;width:100%;height:100%;display:block;
-  background:radial-gradient(ellipse at 70% 30%,#3a4a44,transparent 60%),radial-gradient(ellipse at 20% 80%,#26322e,transparent 55%),#0e1615}
-.hero .hgrid{position:absolute;z-index:4;top:calc(26px + env(safe-area-inset-top,0px));left:var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:32px;
-  font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.45;color:var(--ink2)}
-.hero .hgrid p{margin:0}
-.hero .hgrid b{color:var(--ink);font-weight:600}
-.hero .stack{position:absolute;z-index:2;left:0;top:0;width:100%;height:100%;perspective:1300px;pointer-events:none}
-.card{position:absolute;left:0;top:0;transform-style:preserve-3d;pointer-events:auto;cursor:pointer;padding:0;transform-origin:50% 50%}
-.card .strip{position:absolute;top:0;height:100%;transform-origin:0 50%;background-repeat:no-repeat;backface-visibility:visible;will-change:transform}
-.card .strip i{position:absolute;inset:0;pointer-events:none}
-.card .lbl{position:absolute;left:0;bottom:-34px;white-space:nowrap;font-size:13px;color:var(--ink);background:rgba(14,22,21,.72);padding:5px 12px;border-radius:999px;
-  opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;backdrop-filter:blur(6px)}
-.card:hover .lbl,.card:focus-visible .lbl{opacity:1;transform:none}
-.hero .tags{position:absolute;inset:0;z-index:1;pointer-events:none}
-.hero .tag{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--type);font-size:13px;color:var(--dim);opacity:.75;will-change:transform}
-.hero .tag.h{font-family:var(--hand);font-size:24px;color:var(--ink2)}
-.hero .name{position:absolute;z-index:5;left:var(--pad);right:var(--pad);bottom:calc(clamp(30px,6vh,60px) + 3.4vw);margin:0;pointer-events:none;
-  font-family:var(--serif);font-weight:500;font-size:clamp(84px,17.5vw,330px);line-height:.8;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
-.hero .note{position:absolute;z-index:5;font-family:var(--hand);font-size:clamp(22px,1.9vw,32px);line-height:1.05;color:#e9b48f;transform:rotate(-6deg);pointer-events:none}
-.hero .note svg{display:block;width:90px;height:60px;margin:4px 0 0 40px;stroke:#e9b48f;fill:none;stroke-width:2.2;stroke-linecap:round}
-.hero .hi{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#14201e;background:var(--ink);
-  border:2px solid #14201e;border-radius:12px;padding:8px 14px;box-shadow:4px 4px 0 #14201e;transform:rotate(4deg);pointer-events:none}
-.hero .hi span{display:inline-block;transform-origin:70% 80%;animation:wave 2.4s ease-in-out infinite}
-@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
-.hero .corner{position:absolute;z-index:5;bottom:14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-.hero .corner.l{left:var(--pad)}.hero .corner.r{right:var(--pad)}
-.hero .name,.hero .hgrid,.hero .note,.hero .hi,.hero .corner{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.hero.on .name,.hero.on .hgrid,.hero.on .corner{opacity:1;transform:none}
-.hero.on .note{opacity:1;transform:rotate(-6deg)}.hero.on .hi{opacity:1;transform:rotate(4deg)}
-.hero.on .hgrid{transition-delay:.15s}.hero.on .note{transition-delay:.9s}.hero.on .hi{transition-delay:1.1s}.hero.on .corner{transition-delay:.5s}
-@media (max-width:900px){.hero .hgrid{grid-template-columns:1fr 1fr;gap:16px;font-size:11px}.hero .hgrid p:nth-child(3){display:none}.hero .note{display:none}}
-@media (prefers-reduced-motion:reduce){.hero .hi span{animation:none}}
+/* ---------- hero: the board in the dark, your cursor is the flashlight ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;cursor:crosshair}
+.hero.over-case{cursor:pointer}
+#dark{position:fixed;inset:0;z-index:1;pointer-events:none;background:rgba(3,6,6,.95);
+  -webkit-mask-image:radial-gradient(circle var(--r,220px) at var(--mx,62%) var(--my,42%),transparent 0,transparent 38%,rgba(0,0,0,.6) 72%,#000 100%);
+          mask-image:radial-gradient(circle var(--r,220px) at var(--mx,62%) var(--my,42%),transparent 0,transparent 38%,rgba(0,0,0,.6) 72%,#000 100%);
+  transition:opacity 1s ease,visibility 0s}
+#torch{position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(circle calc(var(--r,220px)*1.15) at var(--mx,62%) var(--my,42%),rgba(255,210,140,.75),rgba(255,190,120,.18) 55%,transparent 75%);
+  transition:opacity 1s ease,visibility 0s}
+body.lit #dark,body.lit #torch{opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s 1s}
+body.lit.flick #dark{animation:flick .75s steps(1,end)}
+@keyframes flick{0%{opacity:1}14%{opacity:.3}22%{opacity:.95}36%{opacity:.12}46%{opacity:.75}62%{opacity:0}}
+.hero .fade{position:absolute;inset:0;pointer-events:none}
+.hero .file{position:absolute;left:var(--pad);bottom:clamp(28px,8vh,80px);width:min(640px,calc(100% - 2 * var(--pad)));pointer-events:auto;cursor:default;
+  background:var(--paper) linear-gradient(rgba(120,90,40,.06),rgba(120,90,40,0) 40%,rgba(120,90,40,.08));color:#2a2620;font-family:var(--type);
+  padding:30px 32px 26px;box-shadow:0 22px 50px rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.2);transform:rotate(-1.6deg);
+  animation:pinIn 1s cubic-bezier(.2,.8,.25,1.15) .35s both}
+@keyframes pinIn{from{opacity:0;transform:translateY(-60px) rotate(-7deg)}to{opacity:1;transform:rotate(-1.6deg)}}
+.hero .file .tab{position:absolute;left:-1px;top:-27px;background:#d8c9a2;color:#4a3f2c;font-size:12px;letter-spacing:.22em;padding:7px 18px 6px;
+  clip-path:polygon(0 100%,0 18%,6% 0,94% 0,100% 18%,100% 100%)}
+.hero .file .pin{position:absolute;left:50%;top:-9px;width:20px;height:20px;margin-left:-10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff8a7a,#b3241b 55%,#5e0f0a);box-shadow:2px 5px 6px rgba(0,0,0,.45)}
+.hero .file h1{margin:0 0 12px;font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.4vw,64px);line-height:.95;letter-spacing:-.01em;color:#1f1b16}
+.hero .file .role{margin:0 0 18px;font-size:15px;line-height:1.5}
+.hero .file dl{margin:0;display:grid;gap:6px;font-size:14px;border-top:1px dashed rgba(42,38,32,.35);padding-top:14px}
+.hero .file dl div{display:flex;gap:14px}
+.hero .file dt{width:70px;flex:none;color:#7a6c55;text-transform:uppercase;font-size:12px;letter-spacing:.14em;padding-top:2px}
+.hero .file dd{margin:0}
+.hero .file .open{position:absolute;right:22px;top:20px;font-family:var(--marker);color:var(--red);border:3px solid var(--red);
+  padding:2px 12px;font-size:22px;transform:rotate(-11deg);opacity:.8}
+.hero .hint{position:absolute;right:var(--pad);bottom:clamp(28px,8vh,80px);margin:0;text-align:right;font-family:var(--hand);
+  font-size:clamp(22px,1.9vw,30px);line-height:1.15;color:var(--ink2);animation:hintIn 1s ease 1.4s both}
+.hero .hint .k{color:#f0b483}
+@keyframes hintIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero .hint .t{display:none}
+@media (hover:none){.hero .hint .m{display:none}.hero .hint .t{display:inline}}
+#peek{position:fixed;left:0;top:0;z-index:25;pointer-events:none;font-family:var(--type);font-size:13px;white-space:nowrap;
+  background:var(--paper);color:#2a2620;padding:7px 11px;box-shadow:0 8px 20px rgba(0,0,0,.45);opacity:0;transition:opacity .2s}
+#peek.on{opacity:1}
+#peek b{font-family:var(--marker);font-weight:400;color:var(--red);margin-right:6px}
+@media (max-width:900px){.hero .hint{left:var(--pad);right:auto;bottom:auto;top:96px;text-align:left}
+  .hero .file{padding:24px 22px 20px}.hero .file .open{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.hero .file,.hero .hint{animation:none}body.lit.flick #dark{animation:none}}
 
 /* ---------- statement ---------- */
 .statement{padding:22vh var(--pad) 18vh}
@@ -144,7 +154,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 /* ---------- the board ---------- */
 #stage,.grade,.grain{z-index:0}
 main{position:relative;z-index:2}
-main>section:not(#work){background:var(--bg)}
+main>section:not(#work):not(.hero){background:var(--bg)}
 #work{pointer-events:none}
 .ui{position:fixed;z-index:10;transition:opacity .6s}
 .hidden{opacity:0;pointer-events:none}
@@ -269,6 +279,7 @@ main>section:not(#work){background:var(--bg)}
 <body>
 <div id="stage" aria-hidden="true"><div id="wall"><svg id="strings" viewBox="0 0 4100 2850"></svg></div></div>
 <div class="grade"></div><div class="grain"></div>
+<div id="dark" aria-hidden="true"></div><div id="torch" aria-hidden="true"></div><div id="peek" aria-hidden="true"></div>
 <header class="top" id="top">
   <a class="mark" href="#home">Yuyue Liu</a>
   <nav aria-label="Main"><a href="#work">Work</a><a href="#games">Games</a><a href="#about">About</a><a data-resume hidden target="_blank" rel="noopener">Résumé</a><a class="cta" href="#contact">Contact</a></nav>
@@ -276,25 +287,26 @@ main>section:not(#work){background:var(--bg)}
 
 <main>
 <section class="hero" id="home" aria-label="Intro">
-  <canvas class="flow" aria-hidden="true"></canvas>
-  <div class="hgrid">
-    <p><b>Yuyue (Marie) Liu</b><br>Interaction designer</p>
-    <p>MFA Interaction Design, SVA<br>New York · open to work</p>
-    <p>Four projects about the human mind:<br>care, dreams, loneliness, trust</p>
+  <div class="fade" id="heroFade">
+    <div class="file">
+      <span class="pin" aria-hidden="true"></span><div class="tab" aria-hidden="true">CASE FILES OF</div>
+      <span class="open" aria-hidden="true">OPEN</span>
+      <h1>Yuyue (Marie) Liu</h1>
+      <p class="role">Interaction designer · MFA Interaction Design, SVA · New York</p>
+      <dl>
+        <div><dt>Cases</dt><dd>04: care, dreams, loneliness, trust</dd></div>
+        <div><dt>Status</dt><dd>Open to work</dd></div>
+      </dl>
+    </div>
+    <p class="hint" aria-hidden="true"><span class="m">Move your light across the board.</span><span class="t">Drag to move your light.</span><br><span class="k">Scroll to turn the lights on ↓</span></p>
   </div>
-  <div class="tags" id="tags" aria-hidden="true"></div>
-  <div class="stack" id="stack"></div>
-  <div class="note" id="note" aria-hidden="true">Yuyue Liu, or Marie<br>if we’re friends<svg viewBox="0 0 90 60"><path d="M14 4c-6 18 0 36 22 50"/><path d="M22 50l15 5 1-16"/></svg></div>
-  <div class="hi" id="hi" aria-hidden="true">Hi, I’m Marie <span>👋</span></div>
-  <h1 class="name"><span class="sr">Yuyue Liu, interaction designer</span><span aria-hidden="true">Yuyue Liu</span></h1>
-  <div class="corner l">(Scroll)</div><div class="corner r">04 projects · 2024–2026</div>
 </section>
+
+<section id="work" aria-label="Selected work"></section>
 
 <section class="statement" aria-label="What I do">
   <p id="statement">I design for the things that are hard to say out loud: an itch a dog can’t explain, a dream you can’t wake up from, a lonely night, and a choice about who to trust.</p>
 </section>
-
-<section id="work" aria-label="Selected work"></section>
 
 <section class="sec" id="games"><div class="in">
   <div class="eyebrow rv">Side projects</div><h2 class="rv">Recent games</h2>
@@ -397,107 +409,6 @@ if(RESUME)document.querySelectorAll('[data-resume]').forEach(a=>{a.href=RESUME;a
 const topbar=$('#top');
 const onTop=()=>topbar.classList.toggle('solid',scrollY>innerHeight*.6);
 addEventListener('scroll',onTop,{passive:true});onTop();
-
-/* ----- hero ----- */
-(()=>{const hero=$('.hero');requestAnimationFrame(()=>hero.classList.add('on'));
-  // pointer, smoothed, -1..1 from the centre of the hero; energy rises with mouse speed
-  const ptr={x:0,y:0,tx:0,ty:0,px:innerWidth*.6,py:innerHeight*.4,e:0,inside:false};
-  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();
-    const nx=(e.clientX-r.left)/r.width*2-1,ny=(e.clientY-r.top)/r.height*2-1;
-    ptr.e=Math.min(1,ptr.e+Math.hypot(nx-ptr.tx,ny-ptr.ty)*2.2);ptr.tx=nx;ptr.ty=ny;ptr.px=e.clientX-r.left;ptr.py=e.clientY-r.top;ptr.inside=true});
-  hero.addEventListener('pointerleave',()=>{ptr.tx=0;ptr.ty=0;ptr.inside=false});
-
-  /* flowing grainy background (WebGL), bends and glows around the cursor */
-  const cv=$('.hero .flow'),gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});
-  let draw=()=>{};
-  if(gl){
-    const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
-    const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float e;
-      float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-        return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-      float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
-      void main(){vec2 uv=gl_FragCoord.xy/r;float k=r.x/r.y;vec2 p=uv*vec2(k,1.);vec2 q=m*vec2(k,1.);
-        float d=length(p-q);p+=(p-q)*(.22+.25*e)*exp(-d*2.6);
-        float w=fb(p*1.3+vec2(t*.035,-t*.025));
-        float v=fb(p*1.6+w*1.8+vec2(-t*.02,t*.03));
-        vec3 c=mix(vec3(.047,.078,.074),vec3(.13,.18,.165),smoothstep(.25,.55,v));
-        c=mix(c,vec3(.26,.33,.30),smoothstep(.5,.72,v));
-        c=mix(c,vec3(.62,.62,.56),smoothstep(.7,.93,v)*.75);
-        c+=vec3(.85,.42,.17)*.16*exp(-d*3.2);
-        c*=1.-.45*pow(length(uv-vec2(.5,.45)),1.6);
-        c+=(h(gl_FragCoord.xy+fract(t*7.)*91.)-.5)*.10;
-        gl_FragColor=vec4(c,1.);}`;
-    const sh=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o};
-    const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
-    if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);
-      const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-      const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-      const U={r:gl.getUniformLocation(pr,'r'),t:gl.getUniformLocation(pr,'t'),m:gl.getUniformLocation(pr,'m'),e:gl.getUniformLocation(pr,'e')};
-      const size=()=>{const q=Math.min(1,devicePixelRatio||1)*.6;cv.width=Math.round(hero.clientWidth*q);cv.height=Math.round(hero.clientHeight*q);gl.viewport(0,0,cv.width,cv.height)};
-      size();addEventListener('resize',size);
-      draw=(t)=>{gl.uniform2f(U.r,cv.width,cv.height);gl.uniform1f(U.t,t);gl.uniform2f(U.m,(ptr.x+1)/2,1-(ptr.y+1)/2);gl.uniform1f(U.e,ptr.e);gl.drawArrays(gl.TRIANGLES,0,3)};
-    }
-  }
-
-  /* the four projects as cloth cards */
-  const CARD_IMG={paw:'paw_hero',dream:'card_dream',soft:'soft_hero',last:'card_last'};
-  const stack=$('#stack'),S=18,cards=[];
-  PROJECTS.forEach((p,i)=>{const c=document.createElement('button');c.className='card';c.setAttribute('aria-label',`${p.title}: go to the project`);
-    c.innerHTML=Array.from({length:S},()=>'<div class="strip"><i></i></div>').join('')+`<span class="lbl">${p.no} · ${p.title} →</span>`;
-    c.onclick=()=>go(segY(i));stack.append(c);
-    const img=new Image();img.src=`img/${CARD_IMG[p.id]}.jpg`;
-    cards.push({el:c,strips:[...c.querySelectorAll('.strip')],img,hover:0,h:0,i});
-    c.addEventListener('pointerenter',()=>cards[i].hover=1);c.addEventListener('pointerleave',()=>cards[i].hover=0);
-    c.addEventListener('focus',()=>cards[i].hover=1);c.addEventListener('blur',()=>cards[i].hover=0)});
-  let CW=0,CH=0;
-  function layoutCards(){const W=hero.clientWidth,H=hero.clientHeight,narrow=W<900;
-    CW=Math.round(Math.max(150,Math.min(narrow?W*.36:W*.17,300)));CH=Math.round(CW*1.25);const sw=CW/S;
-    cards.forEach(c=>{c.el.style.width=CW+'px';c.el.style.height=CH+'px';
-      const go=()=>{const iw=c.img.naturalWidth||CW,ih=c.img.naturalHeight||CH,sc=Math.max(CW/iw,CH/ih),bw=iw*sc,bh=ih*sc,ox=(CW-bw)/2,oy=(CH-bh)/2;
-        c.strips.forEach((s,j)=>{s.style.width=(sw+.8)+'px';s.style.backgroundImage=`url(${c.img.src})`;s.style.backgroundSize=`${bw}px ${bh}px`;s.style.backgroundPosition=`${ox-j*sw}px ${oy}px`})};
-      c.img.complete?go():c.img.onload=go;
-      // fanned stack, upper left to lower right
-      c.bx=(narrow?W*.5-CW*.75:W*.47)+c.i*(narrow?CW*.18:W*.075);c.by=(narrow?H*.3:H*.17)+c.i*(narrow?CH*.1:H*.075)});
-  }
-  layoutCards();addEventListener('resize',layoutCards);
-
-  /* words that drift and get out of the cursor's way */
-  const WORDS=[['care',0],['dreams',0],['loneliness',0],['trust',0],['Figma',1],['Blender',1],['Unreal Engine',1],['ESP32',1],['LLM',1],['UX research',1],
-    ['prototyping',1],['3D',1],['narrative',1],['Premiere',1],['Suno',1],['what if?',2],['why?',2],['loop →',2]];
-  const tagBox=$('#tags');let sd=11;const rr=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
-  const tags=WORDS.map(([w,k],i)=>{const e=document.createElement('span');e.className='tag'+(k===2?' h':'');e.textContent=w;
-    if(k===0){e.style.color='var(--ink2)';e.style.fontSize='15px'}tagBox.append(e);
-    return {e,fx:.06+rr()*.88,fy:.16+rr()*.62,d:.4+rr()*1.1,ph:rr()*6.28,ox:0,oy:0}});
-  const note=$('#note'),hi=$('#hi');
-  function place(){const W=hero.clientWidth,H=hero.clientHeight;
-    note.style.left=(W*.06)+'px';note.style.bottom=(Math.min(W*.175,330)*.8+Math.max(30,H*.06)+W*.034+10)+'px';
-    hi.style.left=(cards.length?cards[3].bx+CW*.78:W*.8)+'px';hi.style.top=(cards.length?cards[3].by+CH*.12:H*.4)+'px'}
-  place();addEventListener('resize',place);
-
-  /* one loop drives everything; it sleeps when the hero is off screen */
-  let on=true,t0=performance.now();
-  new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!reduce)requestAnimationFrame(tick)}).observe(hero);
-  function tick(now){const t=(now-t0)/1000,W=hero.clientWidth,H=hero.clientHeight;
-    ptr.x+=(ptr.tx-ptr.x)*.06;ptr.y+=(ptr.ty-ptr.y)*.06;ptr.e*=.95;
-    draw(t);
-    const sw=CW/S;
-    cards.forEach(c=>{c.h+=(c.hover-c.h)*.12;
-      const A=(.34+ptr.e*.5)*(1-c.h*.75),ph=c.i*1.4;let x=0,z=0;
-      c.strips.forEach((s,j)=>{const u=j/S,a=A*Math.sin(u*7.2-t*1.7+ph)*(.25+u*.75)+.06*Math.sin(t*.9+u*3+ph);
-        const y=Math.sin(u*3.1-t*1.2+ph)*6*(.3+u)*(1-c.h*.7);
-        s.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateY(${(a*57.3).toFixed(2)}deg)`;
-        const sh=Math.sin(a)*.55;s.firstChild.style.background=sh>0?`rgba(0,0,0,${sh.toFixed(3)})`:`rgba(255,250,235,${(-sh*.5).toFixed(3)})`;
-        x+=sw*Math.cos(a);z-=sw*Math.sin(a)});
-      const rx=-ptr.y*9,ry=-16+ptr.x*14;
-      c.el.style.transform=`translate3d(${(c.bx+ptr.x*c.i*6).toFixed(1)}px,${(c.by+ptr.y*c.i*5-c.h*16).toFixed(1)}px,${(c.i*40+c.h*120).toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${(-4+c.i*2.5).toFixed(2)}deg)`;
-      c.el.style.zIndex=c.h>.5?10:c.i});
-    tags.forEach(g=>{let x=g.fx*W+Math.sin(t*.25+g.ph)*14+ptr.x*28*g.d,y=g.fy*H+Math.cos(t*.2+g.ph)*10+ptr.y*18*g.d;
-      if(ptr.inside){const dx=x-ptr.px,dy=y-ptr.py,d=Math.hypot(dx,dy);if(d<150){const f=(150-d)/150*46;g.ox+=((dx/(d||1))*f-g.ox)*.15;g.oy+=((dy/(d||1))*f-g.oy)*.15}else{g.ox*=.92;g.oy*=.92}}else{g.ox*=.92;g.oy*=.92}
-      g.e.style.transform=`translate3d(${(x+g.ox).toFixed(1)}px,${(y+g.oy).toFixed(1)}px,0)`});
-    if(on&&!reduce)requestAnimationFrame(tick)}
-  requestAnimationFrame(tick); // with reduced motion this draws one still frame
-})();
 
 /* ----- statement: words light up as you scroll ----- */
 (()=>{const p=$('#statement');p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
@@ -685,6 +596,7 @@ function moveTo(x,y,s){
   const dx=x-cam.x,dy=y-cam.y,d=Math.hypot(dx,dy)||1;
   bump.vx+=-dx/d*260+R(-60,60); bump.vy+=-dy/d*260+R(-60,60); bump.vr+=R(-14,14);
 }
+const vc={x:innerWidth/2,y:innerHeight/2},view={tx:0,ty:0,s:1};
 let last=performance.now();
 function frame(now){
   const dt=Math.min(.033,(now-last)/1000);last=now;
@@ -699,7 +611,8 @@ function frame(now){
   const s=Math.exp(cam.z)*(1-Math.min(.07,speed*.00004));
   let ox=bump.x,oy=bump.y,rot=bump.r*.06;
   if(!reduce){ox+=Math.sin(now/1700)*5+Math.sin(now/3100)*4;oy+=Math.cos(now/2100)*4+Math.sin(now/3700)*3;rot+=Math.sin(now/2900)*.12}
-  const tx=vcx()-cam.x*s+ox, ty=vcy()-cam.y*s+oy;
+  const hm=mode==='before',k=Math.min(1,dt*5);vc.x+=((hm?innerWidth/2:vcx())-vc.x)*k;vc.y+=((hm?innerHeight/2:vcy())-vc.y)*k;
+  const tx=vc.x-cam.x*s+ox, ty=vc.y-cam.y*s+oy;view.tx=tx;view.ty=ty;view.s=s;
   wall.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) rotate(${rot.toFixed(3)}deg) scale(${s.toFixed(4)})`;
   requestAnimationFrame(frame);
 }
@@ -759,6 +672,46 @@ function overview(){current=-1;activeClip=null;syncClips();
 addEventListener('resize',()=>{tgt.z=Math.log(current>=0?fitCase():fitAll())});
 cam.z=tgt.z=Math.log(fitAll());cam.x=tgt.x=W/2;cam.y=tgt.y=H/2;
 
+/* ---------- hero: the board in the dark, the cursor is a flashlight ---------- */
+const hero=$('.hero'),heroFade=$('#heroFade'),peek=$('#peek'),root=document.documentElement;
+const look={x:0,y:0};                       // where the visitor is looking, -1..1
+const light={x:innerWidth*.62,y:innerHeight*.42,tx:innerWidth*.62,ty:innerHeight*.42,idle:0,user:false};
+function fitHero(){return Math.min(innerWidth/W,innerHeight/H)*(isNarrow()?2.3:1.55)}
+function heroPan(){tgt.x=W/2+look.x*520;tgt.y=H/2+look.y*380;tgt.z=Math.log(fitHero())}
+function heroView(){current=-1;activeClip=null;syncClips();
+  Object.values(shades).forEach(s=>s.classList.remove('on'));Object.values(groups).forEach(g=>g.classList.remove('active'));heroPan()}
+// which case is under a point on screen (the wall is only ever rotated a fraction of a degree)
+function caseAt(sx,sy){const wx=(sx-view.tx)/view.s,wy=(sy-view.ty)/view.s;
+  return CASES.findIndex(c=>wx>c.ox-40&&wx<c.ox+1660&&wy>c.oy-40&&wy<c.oy+1090)}
+function aim(x,y){light.tx=x;light.ty=y;light.user=true;light.idle=performance.now();
+  look.x=x/innerWidth*2-1;look.y=y/innerHeight*2-1;if(mode==='before'&&!reduce)heroPan()}
+let hoverCase=-1;
+function updatePeek(x,y){const i=mode==='before'&&!document.body.classList.contains('lit')?caseAt(x,y):-1;
+  if(i!==hoverCase){hoverCase=i;hero.classList.toggle('over-case',i>=0);
+    if(i>=0){const p=PROJECTS[i];peek.innerHTML=`<b>Case ${p.no}</b>${p.title} · open →`}}
+  peek.classList.toggle('on',i>=0);if(i>=0)peek.style.transform=`translate(${x+18}px,${y+20}px)`}
+hero.addEventListener('pointermove',e=>{aim(e.clientX,e.clientY);updatePeek(e.clientX,e.clientY)});
+hero.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')aim(e.clientX,e.clientY)});
+hero.addEventListener('pointerleave',()=>{hoverCase=-1;peek.classList.remove('on');hero.classList.remove('over-case')});
+hero.addEventListener('click',e=>{if(e.target.closest('a,button,.file'))return;const i=caseAt(e.clientX,e.clientY);if(i>=0)go(segY(i))});
+// lights on / off with a fluorescent flicker
+let lit=false;
+function setLit(on){if(on===lit)return;lit=on;document.body.classList.toggle('lit',on);document.body.classList.toggle('flick',on&&!reduce);
+  if(on){peek.classList.remove('on');hoverCase=-1;hero.classList.remove('over-case')}}
+function heroScroll(){const y=scrollY,vh=innerHeight;setLit(y>vh*.28);
+  const f=Math.max(0,1-y/(vh*.5));heroFade.style.opacity=f;heroFade.style.transform=`translateY(${(-y*.25).toFixed(1)}px)`;
+  heroFade.style.visibility=f<=0?'hidden':''}
+addEventListener('scroll',heroScroll,{passive:true});
+// the light follows with a little lag; when nobody moves it, it wanders across the cases
+(function torch(now){
+  if(!lit){const r=Math.max(150,Math.min(innerWidth,innerHeight)*.27);
+    if(!reduce&&(!light.user||now-light.idle>3500)){const t=now/1000;
+      light.tx=innerWidth*(.55+.3*Math.sin(t*.37))+innerWidth*.05*Math.sin(t*1.3);light.ty=innerHeight*(.42+.26*Math.sin(t*.53+1))}
+    const k=reduce?1:.16;light.x+=(light.tx-light.x)*k;light.y+=(light.ty-light.y)*k;
+    root.style.setProperty('--mx',light.x.toFixed(1)+'px');root.style.setProperty('--my',light.y.toFixed(1)+'px');root.style.setProperty('--r',r.toFixed(0)+'px')}
+  requestAnimationFrame(torch)})(performance.now());
+heroScroll();
+
 /* ---------- scroll drives the camera ---------- */
 const work=$('#work');
 function sizeWork(){work.style.height=((N+3)*innerHeight)+'px'}
@@ -777,7 +730,7 @@ function onScroll(){
   const y=scrollY,top=work.offsetTop,h=work.offsetHeight,vh=innerHeight;
   const m=y<top-vh*.5?'before':(y>top+h-vh*.97?'after':'work');
   if(m!==mode){mode=m;seg=-9;
-    if(m!=='work'){panel.classList.add('hidden');showClosed(false);activeClip=null;syncClips();if(m==='before')overview()}}
+    if(m!=='work'){panel.classList.add('hidden');showClosed(false);activeClip=null;syncClips();if(m==='before')heroView()}}
   if(m==='work'){const p=Math.min(.9999,Math.max(0,(y-top)/(h-vh)));const s=Math.floor(p*(N+2))-1;
     if(s!==seg){seg=s;const fin=s>=N;s<0||fin?overview():select(s);showClosed(fin);panel.classList.toggle('hidden',fin)}}
 }
