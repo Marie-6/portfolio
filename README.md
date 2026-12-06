@@ -12,10 +12,10 @@ Live site: https://marie-6.github.io/portfolio/
 ## Sections
 The whole page is the sea, drawn live behind everything (WebGL): deep water with soft moving light and a fine grain at the top, getting shallower and brighter as you scroll, until it washes up on the sand at the footer. The layout follows propagande.studio: no lines, four invisible columns, small numbered labels (/01, /02…).
 
-1. Title — your name, huge, in the deep water. Dragging the mouse pulls the water along and smears the name with it (like the first screen of propagande.studio); clicking makes a splash
+1. Title — your name, huge, in the deep water. Dragging the mouse pulls the water along and smears the name with it (like the first screen of propagande.studio); the cursor is a small ripple that leaves rings behind it, and clicking makes a splash
 2. /01 Intro — one line about the work; the words come into focus as you scroll
-3. /02 Selected work — a dive through 3D water. Scrolling moves the camera forward along the depth axis; the mouse leans it a little. Each project waits at its own depth (PawSkin −10 m, The Dream −20 m, SoftMate −30 m, Last Stop −40 m): far away it is small and faint in the murk, it grows as you approach, and when you pass it, it parts to the sides so you swim through. At each stop: a huge title, the outcome picture (its clip plays when you arrive), the pitch, role, tools, "Watch" and "See the process"; the four process images are bubbles you swim past, and specks in the water rush by to show the speed. A depth meter on the left shows where you are; click a depth to dive straight there
-4. /03 Side projects — Off The Table and Pigeons in New York (from [fun-games](https://github.com/Marie-6/fun-games)) as big titles; the screenshot follows the cursor
+3. /02 Selected work — a dive through 3D water. Scrolling moves the camera forward; each project waits at its own depth (PawSkin −10 m, The Dream −20 m, SoftMate −30 m, Last Stop −40 m). Far away it is small and faint, it grows as you approach, and when you pass it, it parts to the sides. At each stop: a huge title, the outcome picture (its clip plays when you arrive), the pitch, role, tools, "Watch" and "See the process". A few specks drift by, and a depth meter on the left shows where you are; click a depth to dive there
+4. /03 Side projects — Off The Table and Pigeons in New York (from [fun-games](https://github.com/Marie-6/fun-games)) side by side, each with its screenshot, a short description, "Play" and "Code"
 5. /04 About — bio, education, focus, tools, languages
 6. /05 Contact — a huge "Let's talk" in the shallows
 7. Footer — on the sand, below the foam line: email, links, live New York and Shanghai clocks

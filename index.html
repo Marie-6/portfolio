@@ -52,7 +52,16 @@ main,header,.over,.beach{position:relative;z-index:1}
 @media (max-width:860px){.top{grid-template-columns:1fr auto}.top .hide-s{display:none}}
 
 /* hero: your name in deep water; drag the mouse to stir it */
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;cursor:crosshair}
+.hero{position:relative;height:100vh;height:100svh;min-height:600px}
+/* the cursor over the water is a little ripple */
+@media (pointer:fine){.hero,.hero *{cursor:none}}
+.rip{position:fixed;left:0;top:0;transform:translate(-100px,-100px);z-index:40;pointer-events:none;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);opacity:0;transition:opacity .25s}
+.rip.on{opacity:1}
+.ring{position:fixed;z-index:39;pointer-events:none;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:1px solid rgba(255,255,255,.7);animation:ring 1.1s cubic-bezier(.2,.6,.3,1) forwards}
+.ring.splash{border-width:1.5px;animation-duration:1.5s}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(4.5);opacity:0}}
+.ring.splash{animation-name:ringb}
+@keyframes ringb{from{transform:scale(1);opacity:1}to{transform:scale(9);opacity:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero .layer{position:absolute;left:var(--pad);right:var(--pad);z-index:2;pointer-events:none}
 .hero .up{top:70px}
@@ -92,14 +101,8 @@ main,header,.over,.beach{position:relative;z-index:1}
 .dv-info dt{opacity:.55}.dv-info dd{margin:0}
 .dv-info .acts{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .dv-info .acts button{text-transform:uppercase;font-weight:600;letter-spacing:.01em}
-/* the process images are bubbles you swim past */
-.bub{width:clamp(90px,10vw,170px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 12px 30px rgba(0,10,15,.35)}
-.bub img{width:100%;height:100%;object-fit:cover}
-.bub::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.6),rgba(255,255,255,0) 22%),radial-gradient(circle,rgba(0,0,0,0) 62%,rgba(190,245,245,.45) 70%,rgba(0,0,0,0) 72%)}
 /* specks drifting in the water: they rush past and make the depth visible */
 .sn{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,rgba(220,250,250,.9),rgba(220,250,250,0) 70%);pointer-events:none}
-.sn.big{width:60px;height:60px;background:radial-gradient(circle,rgba(160,230,235,.22),rgba(160,230,235,0) 70%)}
 /* the depth meter */
 .meter{position:absolute;z-index:2;left:var(--pad);top:18vh;bottom:24vh;width:110px}
 .meter .ln{position:absolute;left:6px;top:0;bottom:0;width:1px;background:rgba(242,247,246,.25)}
@@ -110,26 +113,23 @@ main,header,.over,.beach{position:relative;z-index:1}
 .meter .tick.on i{background:var(--acc);border-color:var(--acc)}
 .meter .tick.on span{opacity:1}
 .meter .dot{position:absolute;left:3px;width:7px;height:7px;border-radius:50%;background:#fff;transform:translateY(-50%);box-shadow:0 0 12px #fff}
-.depth{position:absolute;z-index:2;left:var(--pad);bottom:8vh;font-weight:800;font-size:clamp(26px,2.6vw,40px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.depth small{display:block;font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;opacity:.55}
 @media (max-width:860px){
   .meter{width:20px;top:22vh;bottom:30vh}.meter .tick span{display:none}
   .dv-head h3{font-size:14vw}.dv-pic{width:84vw}
   .dv-info{width:84vw}.dv-info .pitch{font-size:17px;margin-bottom:10px}.dv-info dl{margin-bottom:10px}.dv-info .tools{display:none}
   .dv-info .acts{flex-direction:row;gap:18px}
-  .bub{width:76px}.depth{display:none}
 }
 
-/* side projects: big titles, the picture follows the cursor */
-.g{padding:14px 0;align-items:start}
-.g .gt{grid-column:1/4;font-weight:800;font-size:clamp(40px,8vw,140px);line-height:.85;letter-spacing:-.055em;text-transform:uppercase;transition:color .25s}
+/* side projects: the two games side by side */
+.glist{display:grid;grid-template-columns:1fr 1fr;gap:40px var(--gap)}
+.g .gshot{display:block;border-radius:8px;overflow:hidden}
+.g .gshot img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s}
+.g .gshot:hover img{transform:scale(1.03)}
+.g .gt{display:block;margin:20px 0 10px;font-weight:800;font-size:clamp(32px,4.2vw,72px);line-height:.88;letter-spacing:-.05em;text-transform:uppercase;transition:color .25s}
 .g .gt:hover{color:var(--acc)}
-.g .gd p{margin:0 0 12px;color:var(--mute)}
+.g .gd p{margin:0 0 12px;color:var(--mute);max-width:46ch}
 .g .gd .meta{display:flex;gap:16px}
-.g .gimg{display:none}
-@media (max-width:860px){.g .gt{grid-column:1/3}.g .gd{grid-column:1/3;margin-top:12px}.g .gimg{display:block;grid-column:1/3;margin-top:14px;border-radius:6px;aspect-ratio:16/10;object-fit:cover;width:100%}}
-.peek{position:fixed;left:0;top:0;z-index:20;width:min(320px,26vw);pointer-events:none;opacity:0;transition:opacity .25s}
-.peek img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+@media (max-width:860px){.glist{grid-template-columns:1fr}}
 
 /* about */
 .bio p{margin:0 0 18px;font-size:clamp(20px,1.8vw,26px);line-height:1.25;font-weight:500;letter-spacing:-.02em}
@@ -172,6 +172,7 @@ main,header,.over,.beach{position:relative;z-index:1}
 </head>
 <body>
 <canvas id="sea" aria-hidden="true"></canvas>
+<div class="rip" id="rip" aria-hidden="true"></div>
 
 <header class="top meta cols" id="top">
   <a class="logo" href="#home">Yuyue Liu</a>
@@ -199,23 +200,25 @@ main,header,.over,.beach{position:relative;z-index:1}
 
 <section id="work" aria-label="Selected work">
   <div class="sec"><div class="lab cols meta rv"><span>/02</span><span>Selected work</span><span>(2024 — 2025)</span><span>04 projects</span></div></div>
-  <div id="dive"><div class="stage" id="stage"><div class="murk" id="murk"></div><div class="world" id="world"></div><div class="meter meta" id="meter"><div class="ln"></div><div class="fill" id="mfill"></div><div class="dot" id="mdot"></div></div><div class="depth" id="depth">−5.0 m<small>Depth</small></div></div></div>
+  <div id="dive"><div class="stage" id="stage"><div class="murk" id="murk"></div><div class="world" id="world"></div><div class="meter meta" id="meter"><div class="ln"></div><div class="fill" id="mfill"></div><div class="dot" id="mdot"></div></div></div></div>
 </section>
 
 <section class="sec" id="games">
   <div class="lab cols meta rv"><span>/03</span><span>Side projects</span><span>Browser games, no download</span><span>(02)</span></div>
-  <article class="g cols rv" data-peek="game_ott">
+  <div class="glist">
+  <article class="g rv">
+    <a class="gshot" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener" tabindex="-1"><img src="img/game_ott.jpg" alt="Off The Table: a cat's paw reaching across a table in a dark blue room" loading="lazy"></a>
     <a class="gt" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener">Off The Table</a>
-    <img class="gimg" src="img/game_ott.jpg" alt="Off The Table: a cat's paw reaching across a table in a dark blue room" loading="lazy">
     <div class="gd"><p>You are a cat. Knock the humans’ nice things off the table, but freeze before anyone opens the door. Mouse, phone as controller, or webcam hand tracking.</p>
       <div class="meta"><a class="lk" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener">Play ↗</a><a class="lk" href="https://github.com/Marie-6/fun-games/tree/main/off-the-table" target="_blank" rel="noopener">Code ↗</a></div></div>
   </article>
-  <article class="g cols rv" data-peek="game_pigeons">
+  <article class="g rv">
+    <a class="gshot" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener" tabindex="-1"><img src="img/game_pigeons.jpg" alt="Pigeons in New York: a pigeon crossing streets full of taxis and buses, seen from above" loading="lazy"></a>
     <a class="gt" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener">Pigeons in New York</a>
-    <img class="gimg" src="img/game_pigeons.jpg" alt="Pigeons in New York: a pigeon crossing streets full of taxis and buses, seen from above" loading="lazy">
     <div class="gd"><p>You are a city pigeon. Cross New York’s streets, from Midtown to Coney Island, without getting squashed. One button, 12 neighborhoods.</p>
       <div class="meta"><a class="lk" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener">Play ↗</a><a class="lk" href="https://github.com/Marie-6/fun-games/tree/main/pigeons-in-new-york" target="_blank" rel="noopener">Code ↗</a></div></div>
   </article>
+  </div>
 </section>
 
 <section class="sec" id="about">
@@ -251,7 +254,6 @@ main,header,.over,.beach{position:relative;z-index:1}
 
 
 
-<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 <div class="over" id="proc" role="dialog" aria-modal="true" aria-labelledby="procTitle" hidden>
   <div class="bar"><div><b id="procTitle"></b><span class="meta" id="procCount"></span></div><button class="btn" id="procClose">Close ✕</button></div>
   <div class="pages" id="procPages"></div>
@@ -428,7 +430,6 @@ tick();setInterval(tick,20000);
   // where things sit around each project, as fractions of the screen (x of width, y of height); z is extra depth
   const mob=!fine||innerWidth<860;
   const LAY=mob?{head:[0,-.33,0],pic:[0,-.04,80],info:[0,.29,-40]}:{head:[0,-.31,0],pic:[-.13,.07,90],info:[.32,.2,-40]};
-  const BUB=mob?[[-.36,-.12,-500],[.38,.06,-260],[-.3,.3,300],[.34,-.36,600]]:[[.36,-.22,-520],[-.42,.3,-300],[.46,-.06,300],[-.38,-.34,620]];
   const scenes=PROJECTS.map((p,i)=>{const w=WATCH[p.id],Z=(i+.5)*G;
     const mk=(tag,cls,html)=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e};
     const head=add(mk('div','dv-head',`<div class="meta">${p.no}/04 · ${p.kind} · ${p.year}</div><h3>${p.title}</h3>`),...LAY.head.slice(0,2),Z+LAY.head[2],'head',i);
@@ -438,37 +439,34 @@ tick();setInterval(tick,20000);
     const info=add(mk('div','dv-info',`<p class="pitch">${p.pitch}</p>
         <dl class="meta"><dt>Role</dt><dd>${p.role}</dd><dt class="tools">Tools</dt><dd class="tools">${p.tools.join(', ')}</dd></dl>
         <div class="acts meta">${w?`<button class="lk" data-watch="${p.id}">${w.label} ▶</button>`:''}<button class="lk" data-proc="${p.id}">See the process →</button></div>`),...LAY.info.slice(0,2),Z+LAY.info[2],'info',i);
-    p.ads.forEach(([k,cap],j)=>{const b=mk('button','bub',`<img src="${img(k)}" alt="" loading="lazy">`);b.dataset.proc=p.id;b.setAttribute('aria-label',`${p.title}: ${cap}, open the process`);b.title=cap;
-      add(b,BUB[j][0],BUB[j][1],Z+BUB[j][2],'bub',i)});
     const tk=document.createElement('button');tk.className='tick meta';tk.style.top=((i+.5)/N*100)+'%';tk.innerHTML=`<i></i><span>−${(i+1)*10} m<br>${p.title}</span>`;
     tk.setAttribute('aria-label',`Dive to ${p.title}`);tk.onclick=()=>go(i);meter.append(tk);
     return {p,tk,pic};});
   // specks in the water, spread through the whole dive
-  const RANGE=N*G+2400,SN=mob?55:110;
-  for(let k=0;k<SN;k++){const e=document.createElement('div');e.className='sn'+(k%7===0?' big':'');
+  const RANGE=N*G+2400,SN=mob?28:50;
+  for(let k=0;k<SN;k++){const e=document.createElement('div');e.className='sn';
     add(e,(Math.random()-.5)*2.2,(Math.random()-.5)*2.2,Math.random()*RANGE,'sn',-1)}
   world.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('dv-pic')){e.preventDefault();openProc(e.target.dataset.proc)}});
   const total=()=>dive.offsetHeight-innerHeight;
   function go(i){scrollTo({top:dive.offsetTop+(i+.5)/N*total(),behavior:reduce?'auto':'smooth'})}
-  const mfill=$('#mfill'),mdot=$('#mdot'),depth=$('#depth'),murk=$('#murk');
+  const mfill=$('#mfill'),mdot=$('#mdot'),murk=$('#murk');
   function clip(o,on){const m=o.pic.el;let v=m.querySelector('video');const src=CLIP[o.p.id];
     if(on&&!v&&src&&!reduce&&!o.asked){o.asked=1;v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('aria-hidden','true');
       v.addEventListener('loadeddata',()=>{m.append(v);if(o.playing)v.play().catch(()=>{})},{once:true});v.src=src}
     o.playing=on;if(v&&v.parentNode){on?v.play().catch(()=>{}):v.pause()}}
   // the camera: glides toward where the scroll says, and leans a little with the mouse
-  let cam=0,cx=0,cy=0,mx=0,my=0;
-  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  let cam=0;const cx=0,cy=0;
   (function frame(){requestAnimationFrame(frame);
     const r=dive.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
     const W=innerWidth,H=innerHeight,P=clamp(-r.top/total(),0,1)*N,target=P*G;
-    cam=reduce?target:cam+(target-cam)*.12;cx+=(mx*70-cx)*.05;cy+=(my*50-cy)*.05;
+    cam=reduce?target:cam+(target-cam)*.12;
     const F=Math.max(700,H*1.05),camZ=cam-F;  // the camera sits F in front of what it looks at
     for(const o of objs){let z=o.z;
       if(o.kind==='sn'){while(z-camZ<20)z+=RANGE;while(z-camZ>RANGE)z-=RANGE;o.z=z}
       const d=z-camZ;
       if(d<25||d>F+2600){o.el.classList.remove('on');continue}
       // as you pass something big, it parts to the sides so you swim between it
-      const side=o.kind==='bub'||o.kind==='sn',near=side?0:clamp((F*.93-d)/F,0,1);
+      const side=o.kind==='sn',near=side?0:clamp((F*.93-d)/F,0,1);
       const ox=o.x*W+Math.sign(o.x)*near*W*.9,oy=o.y*H+Math.sign(o.y||-1)*near*H*.7;
       const k=F/d,sx=W/2+(ox-cx)*k,sy=H/2+(oy-cy)*k;
       // far away: fades into the murk. Passing: the big pieces dissolve quickly, bubbles and specks fly right past you
@@ -480,18 +478,17 @@ tick();setInterval(tick,20000);
       o.el.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-50%) scale(${k.toFixed(4)})`;
       o.el.style.opacity=a.toFixed(3);o.el.style.zIndex=Math.round(100000-d);
       o.el.style.pointerEvents=(o.kind!=='sn'&&a>.6&&k<1.6)?'auto':'none'}
-    depth.innerHTML=`−${((P+.5)*10).toFixed(1)} m<small>Depth</small>`;
     mdot.style.top=(P/N*100)+'%';mfill.style.height=(P/N*100)+'%';murk.style.opacity=(P/N*.5).toFixed(3);
     scenes.forEach((o,i)=>{o.tk.classList.toggle('on',P>=i+.25);clip(o,Math.abs(P-i-.5)<.4)})})();
 })();
 
-/* ----- side projects: the picture follows the cursor over a title ----- */
-const peek=$('#peek'),peekImg=peek.querySelector('img');
-document.querySelectorAll('.g').forEach(g=>{const t=g.querySelector('.gt');
-  t.addEventListener('pointerenter',()=>{if(fine){peekImg.src=img(g.dataset.peek);peek.style.opacity=1}});
-  t.addEventListener('pointerleave',()=>peek.style.opacity=0)});
-let pkx=0,pky=0,tkx=0,tky=0;addEventListener('pointermove',e=>{tkx=e.clientX;tky=e.clientY},{passive:true});
-(function pk(){pkx+=(tkx-pkx)*.18;pky+=(tky-pky)*.18;peek.style.transform=`translate(${pkx+28}px,${pky-120}px) rotate(${clamp((tkx-pkx)*.05,-8,8)}deg)`;requestAnimationFrame(pk)})();
+/* ----- the ripple cursor over the water ----- */
+(()=>{if(!fine)return;const hero=heroEl,rip=$('#rip');let lx=0,ly=0,lastRing=0;
+  const ring=(x,y,big)=>{if(reduce&&!big)return;const r=document.createElement('div');r.className='ring'+(big?' splash':'');r.style.left=x+'px';r.style.top=y+'px';document.body.append(r);r.addEventListener('animationend',()=>r.remove())};
+  hero.addEventListener('pointermove',e=>{const x=e.clientX,y=e.clientY;rip.style.transform=`translate(${x}px,${y}px)`;rip.classList.add('on');
+    const now=performance.now();if(now-lastRing>140&&Math.hypot(x-lx,y-ly)>6){ring(x,y);lastRing=now;lx=x;ly=y}});
+  hero.addEventListener('pointerleave',()=>rip.classList.remove('on'));
+  hero.addEventListener('pointerdown',e=>{if(!e.target.closest('a,button'))ring(e.clientX,e.clientY,true)})})();
 
 /* ----- statement: words come into focus as you scroll ----- */
 (()=>{const p=$('#statement');
