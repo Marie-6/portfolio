@@ -1,0 +1,35 @@
+{
+  "project": "https://marie-6.github.io/fun-games/off-the-table/",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "input": "Fullscreen request stubbed (headless); mouse mode (hold, sweep, release) and M key; reads the page-level game state S to decide when to swipe or freeze",
+  "checks": [
+    {
+      "name": "\"Be a cat\" starts play",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "log": [],
+  "canvas": {
+    "x": 154,
+    "y": 73.59375,
+    "width": 972,
+    "height": 604.796875
+  },
+  "final": {
+    "phase": "play",
+    "owner": "coming",
+    "score": 28255,
+    "level": 16,
+    "strikes": 1,
+    "objs": [
+      268.9483767475489,
+      522.392251665803
+    ],
+    "falling": 0
+  },
+  "seconds": 62.921
+}

@@ -81,8 +81,8 @@ body.spinning{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);margin-top:30px}
 @media (max-width:760px){.games{grid-template-columns:1fr}}
 .game .pic{aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#111}
-.game .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.game:hover .pic img{transform:scale(1.03)}
+.game .pic img,.game .pic video{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.game:hover .pic img,.game:hover .pic video{transform:scale(1.03)}
 .game .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px}
 .game h3{font-size:clamp(30px,3.4vw,50px);font-weight:600;letter-spacing:-.03em;line-height:1}
 .game p{margin-top:8px;color:var(--grey);max-width:520px}
@@ -186,12 +186,12 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
     <h2 class="h2">Side projects</h2>
     <div class="games">
       <a class="game" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener" data-cur="Play">
-        <div class="pic"><img src="img/game_ott.jpg" alt="Off The Table screenshot" loading="lazy"></div>
+        <div class="pic" data-clip="video/offthetable.mp4"><img src="img/game_ott.jpg" alt="Off The Table screenshot" loading="lazy"></div>
         <div class="t"><h3>Off The Table</h3><span class="code mono up grey" data-href="https://github.com/Marie-6/fun-games/tree/main/off-the-table">Code</span></div>
         <p>You are a cat. Knock the humans’ nice things off the table, but freeze before anyone opens the door.</p>
       </a>
       <a class="game" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener" data-cur="Play">
-        <div class="pic"><img src="img/game_pigeons.jpg" alt="Pigeons in New York screenshot" loading="lazy"></div>
+        <div class="pic" data-clip="video/pigeons.mp4"><img src="img/game_pigeons.jpg" alt="Pigeons in New York screenshot" loading="lazy"></div>
         <div class="t"><h3>Pigeons in New York</h3><span class="code mono up grey" data-href="https://github.com/Marie-6/fun-games/tree/main/pigeons-in-new-york">Code</span></div>
         <p>You are a city pigeon. Cross New York’s streets, from Midtown to Coney Island, without getting squashed.</p>
       </a>
@@ -275,6 +275,8 @@ PROJECTS.forEach((p,i)=>{
 });
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
 work.querySelectorAll('video').forEach(v=>vio.observe(v));
+if(!reduce)document.querySelectorAll('.game .pic[data-clip]').forEach(p=>{const i=p.querySelector('img'),v=document.createElement('video');
+  Object.assign(v,{src:p.dataset.clip,poster:i.getAttribute('src'),muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('aria-label',i.alt);i.replaceWith(v);vio.observe(v)});
 document.querySelectorAll('.code').forEach(s=>s.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(s.dataset.href,'_blank','noopener')}));
 if(location.hash==='#work')requestAnimationFrame(()=>work.scrollIntoView());
 
