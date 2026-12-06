@@ -7,484 +7,376 @@
 <meta name="description" content="Yuyue (Marie) Liu, interaction designer in New York. Apps, objects, films and games about how people feel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
+@property --R{syntax:'<length>';inherits:true;initial-value:0px}
 :root{
-  --paper:#f5efe4; --ink:#1d1a17; --soft:#6f675d; --line:#e3d9c8;
-  --red:#ff5b3a; --blue:#4a6cff; --yellow:#ffc93c; --green:#2fb57e; --pink:#ff8fb8;
-  --r:18px;
+  --night:#05080d; --deep:#0b1622; --steel:#5f7a92; --mist:#9fb5c8; --ice:#e4edf3;
+  --pad:clamp(16px,3vw,40px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--night)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-/* a faint dotted grid, like a cutting mat */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:radial-gradient(circle,#d8ccb8 1.1px,transparent 1.3px);background-size:26px 26px;opacity:.7}
-a{color:inherit}
+body{background:var(--night);color:var(--ice);font:300 16px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.serif{font-family:Fraunces,Georgia,serif}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
-.tag{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--soft)}
+.lab{font-size:11.5px;font-weight:400;letter-spacing:.22em;text-transform:uppercase}
+.dim{color:var(--mist)}
 
-/* ---------- header ---------- */
-header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;align-items:center;
-  background:rgba(255,252,246,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid var(--line);border-radius:99px;padding:6px;box-shadow:0 6px 24px rgba(60,40,20,.06)}
-header a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:99px;transition:background .2s}
-header a:hover{background:#efe6d6}
-header a.hi{background:var(--ink);color:var(--paper)}
-header a.hi:hover{background:var(--red)}
-header .me{font-family:Fraunces,serif;font-weight:700;font-size:16px}
-@media (max-width:560px){header a.opt{display:none}}
+/* film grain over everything */
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .9s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}}
 
-/* ---------- hero ---------- */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:80px;position:relative}
-.hi-line{font-size:clamp(18px,2vw,22px);color:var(--soft);margin-bottom:8px}
-.hi-line .wave{display:inline-block;transform-origin:70% 80%;animation:wave 2.4s ease-in-out infinite}
-@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
-.name{font-family:Fraunces,serif;font-weight:800;font-size:clamp(64px,15.5vw,230px);line-height:.92;letter-spacing:-.035em;
-  user-select:none;-webkit-user-select:none;touch-action:none;white-space:nowrap}
-.name .row{display:block}
-.name .l{display:inline-block;cursor:grab;will-change:transform;position:relative}
-.name .l:active{cursor:grabbing}
-.name .sp{display:inline-block;width:.24em}
-.intro{max-width:620px;font-size:clamp(19px,2.1vw,24px);line-height:1.45;margin-top:28px}
-.chip{display:inline-block;padding:0 .4em;border-radius:.4em;font-weight:600;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.chip:hover{transform:rotate(-4deg) scale(1.08)}
-.c1{background:#ffd9cf}.c2{background:#dce3ff}.c3{background:#ffefc2}.c4{background:#cff1e1}
-.hint{position:absolute;right:clamp(18px,4vw,48px);top:120px;font-family:Fraunces,serif;font-style:italic;font-size:17px;color:var(--soft);
-  transform:rotate(6deg);display:flex;align-items:flex-end;gap:6px}
-.hint svg{width:54px;height:40px}
-@media (max-width:760px){.hint{display:none}}
-.scroll{margin-top:44px;display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;font-size:15px}
-.scroll i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);font-style:normal;animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(5px)}}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);mix-blend-mode:difference;color:#fff}
+header nav{display:flex;gap:clamp(16px,3vw,40px)}
+header a{opacity:.85;transition:opacity .3s}
+header a:hover{opacity:1}
 
-/* ---------- section titles ---------- */
-section{padding:110px 0 40px}
-.h2{font-family:Fraunces,serif;font-weight:700;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.025em}
-.h2 em{font-weight:500;color:var(--red)}
-.sub{color:var(--soft);margin-top:12px;max-width:540px}
-.top-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+/* cursor: a soft lens */
+.cur{position:fixed;left:0;top:0;z-index:95;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(228,237,243,.7);transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s;display:none}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;border-color:rgba(228,237,243,.25);background:rgba(228,237,243,.06)}
+.cur span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .3s}
+.cur.big span{opacity:1}
+@media (hover:hover) and (pointer:fine){.cur{display:block}body,a,button{cursor:none}}
 
-/* ---------- the desk (work) ---------- */
-.btn{appearance:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;
-  padding:10px 18px;border-radius:99px;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
-.btn:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px) rotate(-1.5deg)}
-.btn.solid{background:var(--ink);color:var(--paper)}
-.btn.solid:hover{background:var(--red);border-color:var(--red)}
-.desk{position:relative;height:min(820px,max(640px,88vh));margin-top:34px;border-radius:28px;
-  background:#efe5d3;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 0 0 1px var(--line);overflow:hidden;touch-action:pan-y}
-.card{position:absolute;left:0;top:0;width:clamp(240px,24vw,310px);background:#fffdf8;padding:12px 12px 16px;border-radius:6px;
-  box-shadow:0 1px 2px rgba(40,25,10,.12),0 10px 26px rgba(40,25,10,.12);cursor:grab;user-select:none;-webkit-user-select:none;
-  touch-action:none;will-change:transform;transition:box-shadow .25s}
-.card.up{cursor:grabbing;box-shadow:0 2px 4px rgba(40,25,10,.12),0 30px 60px rgba(40,25,10,.22)}
-.card .ph{aspect-ratio:4/3.3;border-radius:3px;overflow:hidden;background:#e9e0cf}
-.card .ph img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .5s}
-.card:hover .ph img{transform:scale(1.04)}
-.card h3{font-family:Fraunces,serif;font-weight:700;font-size:26px;letter-spacing:-.01em;margin-top:12px;line-height:1.05}
-.card p{font-size:13.5px;color:var(--soft);margin-top:3px}
-.card .tape{position:absolute;top:-12px;left:50%;width:92px;height:26px;transform:translateX(-50%) rotate(-3deg);
-  background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.06);backdrop-filter:blur(1px)}
-.card .num{position:absolute;top:22px;right:22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
-  font:700 15px Fraunces,serif;color:#fff;transform:rotate(12deg);box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.card .open{position:absolute;bottom:16px;right:14px;font-size:12.5px;font-weight:600;opacity:0;transform:translateX(-4px);transition:.25s}
-.card:hover .open{opacity:1;transform:none}
-.note{position:absolute;width:170px;padding:16px 16px 18px;background:var(--yellow);font-family:Fraunces,serif;font-style:italic;font-size:17px;line-height:1.3;
-  box-shadow:0 8px 18px rgba(60,40,10,.15);transform:rotate(-4deg);left:28px;bottom:28px;pointer-events:none}
-.desk.mobile{height:auto;padding:28px 18px;display:grid;gap:34px;background:transparent;box-shadow:none;overflow:visible}
-.desk.mobile .card{position:relative;width:100%;transform:none!important;cursor:pointer}
-.desk.mobile .note{display:none}
+/* ---------- hero: a fogged window you can wipe ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--deep)}
+.hero img.clear{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%;filter:saturate(.8) contrast(1.05)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,13,.35),transparent 30%,transparent 55%,rgba(5,8,13,.85))}
+.hero .txt{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(26px,5vh,54px);pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.name{font-weight:200;font-size:clamp(54px,12.5vw,200px);line-height:.85;letter-spacing:-.035em}
+.name span{display:inline-block;filter:blur(var(--b,0px));transition:filter .5s}
+.hero .side{max-width:300px;padding-bottom:10px}
+.hero .side p{font-size:15px;line-height:1.5;margin-top:10px;color:var(--ice)}
+.wipe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;transition:opacity 1.2s}
+.wipe i{display:block;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;border:1px solid rgba(228,237,243,.6);animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.25);opacity:.35}}
+.wipe.gone{opacity:0}
 
-/* ---------- games ---------- */
-.games{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
-@media (max-width:820px){.games{grid-template-columns:1fr}}
-.game{display:block;text-decoration:none;background:#fffdf8;border-radius:var(--r);padding:14px;border:1px solid var(--line);
-  transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
-.game:hover{transform:translateY(-6px) rotate(-.8deg);box-shadow:0 22px 40px rgba(60,40,20,.12)}
-.game:nth-child(2):hover{transform:translateY(-6px) rotate(.8deg)}
-.game .ph{border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#e9e0cf;position:relative}
-.game .ph img{width:100%;height:100%;object-fit:cover}
-.game .play{position:absolute;inset:auto 14px 14px auto;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;padding:9px 16px;border-radius:99px;
-  transform:scale(.8);opacity:0;transition:.3s cubic-bezier(.3,1.6,.5,1)}
-.game:hover .play{transform:none;opacity:1}
-.game .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:16px 6px 4px}
-.game h3{font-family:Fraunces,serif;font-size:28px;font-weight:700;letter-spacing:-.01em}
-.game p{padding:0 6px 6px;color:var(--soft);font-size:15px}
-.game .code{font-size:13px;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
-.game .code:hover{color:var(--red)}
+/* ---------- statement: words come into focus as you scroll ---------- */
+.statement{padding:clamp(120px,22vh,220px) var(--pad);max-width:1180px}
+.statement p{font-size:clamp(28px,4.4vw,62px);line-height:1.12;letter-spacing:-.02em;font-weight:300}
+.statement .w{display:inline-block;transition:filter .6s,opacity .6s;filter:blur(10px);opacity:.15}
+.statement .w.in{filter:none;opacity:1}
+.statement .w.em{color:var(--mist);font-style:italic}
 
-/* ---------- about ---------- */
-.about{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,6vw,90px);align-items:start;margin-top:30px}
+/* ---------- the grid of film stills ---------- */
+.rowhead{display:flex;justify-content:space-between;align-items:baseline;padding:0 var(--pad) 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--night)}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.tile{position:relative;display:block;aspect-ratio:16/10.5;overflow:hidden;background:#7d97ad;isolation:isolate;--x:50%;--y:50%;
+  transition:--R .7s cubic-bezier(.2,.8,.2,1)}
+/* frosted: blurred, cold monochrome */
+.tile .soft{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:grayscale(1) blur(22px) contrast(1.35) brightness(.95);mix-blend-mode:luminosity;transition:filter 1s}
+.tile::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 90% at 50% 50%,transparent 40%,rgba(5,8,13,.55));pointer-events:none}
+/* clear: shown through a lens around the cursor */
+.tile .sharp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;filter:saturate(.75);
+  -webkit-mask:radial-gradient(circle var(--R) at var(--x) var(--y),#000 55%,transparent 100%);mask:radial-gradient(circle var(--R) at var(--x) var(--y),#000 55%,transparent 100%)}
+.tile:hover{--R:190px}
+.tile:hover .soft{filter:grayscale(1) blur(14px) contrast(1.35) brightness(1)}
+.tile .cap{position:absolute;z-index:3;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
+.tile .t{font-size:clamp(26px,3vw,44px);font-weight:300;letter-spacing:-.02em;line-height:1}
+.tile .no{position:absolute;z-index:3;top:16px;left:18px}
+@media (hover:none){
+  .tile .sharp{-webkit-mask:none;mask:none;opacity:0;transition:opacity 1.2s}
+  .tile.focus .sharp{opacity:1}
+}
+
+/* ---------- about + contact ---------- */
+.about{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(30px,6vw,100px);padding:clamp(120px,20vh,200px) var(--pad) 40px}
 @media (max-width:820px){.about{grid-template-columns:1fr}}
-.about p{font-size:clamp(18px,1.7vw,21px);margin-bottom:18px}
-.stickers{display:flex;flex-wrap:wrap;gap:12px;padding-top:6px}
-.st{padding:10px 18px;border-radius:99px;font-weight:600;font-size:15px;cursor:default;user-select:none;
-  transition:transform .3s cubic-bezier(.3,1.8,.5,1);transform:rotate(var(--rot,0deg))}
-.st:hover{transform:rotate(calc(var(--rot,0deg) * -1)) scale(1.12)}
-
-/* ---------- contact ---------- */
-.contact{padding:140px 0 60px;text-align:center}
-.say{font-family:Fraunces,serif;font-weight:800;font-size:clamp(70px,16vw,220px);line-height:.9;letter-spacing:-.04em;
-  display:inline-block;cursor:pointer;background:none;border:0;color:var(--ink);transition:color .2s}
-.say:hover{color:var(--red)}
-.say span{display:inline-block;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
-.say:hover span:nth-child(odd){transform:translateY(-10px) rotate(-5deg)}
-.say:hover span:nth-child(even){transform:translateY(6px) rotate(5deg)}
-.copied{height:24px;margin-top:10px;font-weight:600;color:var(--green);opacity:0;transition:opacity .3s}
+.about p{font-size:clamp(18px,1.7vw,22px);line-height:1.5;margin-bottom:22px}
+.about ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;margin-top:40px;font-size:14px;color:var(--mist)}
+.contact{position:relative;padding:clamp(120px,22vh,220px) var(--pad) 60px;text-align:center;overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;top:55%;width:120vw;height:70vh;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(159,181,200,.28),transparent);pointer-events:none}
+.talk{position:relative;display:inline-block;background:none;border:0;color:var(--ice);font:200 clamp(64px,15vw,240px)/.9 "Inter Tight",sans-serif;letter-spacing:-.045em;
+  filter:blur(9px);transition:filter .8s cubic-bezier(.2,.8,.2,1)}
+.talk:hover,.talk:focus-visible{filter:blur(0);outline:none}
+.copied{height:22px;margin-top:16px;opacity:0;transition:opacity .4s}
 .copied.on{opacity:1}
-.links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:26px}
-footer{padding:40px 0 50px;text-align:center;color:var(--soft);font-size:14px}
+.links{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 36px;margin-top:40px}
+.links a{border-bottom:1px solid rgba(228,237,243,.25);padding-bottom:3px;transition:border-color .3s}
+.links a:hover{border-color:var(--ice)}
+footer{display:flex;justify-content:space-between;padding:30px var(--pad);color:var(--steel)}
 
-/* ---------- project sheet ---------- */
-.sheet{position:fixed;inset:0;z-index:100;display:none}
-.sheet.on{display:block}
-.sheet .bg{position:absolute;inset:0;background:rgba(29,26,23,.45);opacity:0;transition:opacity .35s}
-.sheet.show .bg{opacity:1}
-.sheet .panel{position:absolute;left:50%;top:3vh;bottom:0;width:min(1040px,100%);transform:translate(-50%,105%);
-  background:var(--paper);border-radius:26px 26px 0 0;overflow-y:auto;overscroll-behavior:contain;transition:transform .55s cubic-bezier(.2,1,.3,1)}
-.sheet.show .panel{transform:translate(-50%,0)}
-.panel .in{padding:clamp(22px,4vw,54px)}
-.close{position:sticky;top:16px;float:right;margin:16px 16px 0 0;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);
-  font-size:22px;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-.close:hover{transform:rotate(90deg);background:var(--red)}
-.p-kind{display:inline-block;padding:5px 12px;border-radius:99px;color:#fff;font-size:13px;font-weight:600}
-.p-title{font-family:Fraunces,serif;font-weight:800;font-size:clamp(48px,8vw,104px);line-height:.95;letter-spacing:-.035em;margin:16px 0 14px}
-.p-pitch{font-size:clamp(19px,2vw,24px);max-width:720px;line-height:1.4}
-.p-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 48px;margin:28px 0}
-@media (max-width:620px){.p-meta{grid-template-columns:1fr 1fr}}
-.p-meta b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:600;margin-bottom:2px}
-.p-hero{border-radius:16px;overflow:hidden;background:#e9e0cf;margin:10px 0 18px}
-.p-hero img,.p-hero video{width:100%;display:block}
-.p-acts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:46px}
-.p-h{font-family:Fraunces,serif;font-weight:700;font-size:30px;margin:10px 0 18px}
-.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:620px){.p-grid{grid-template-columns:1fr}}
-.p-grid figure{background:#fffdf8;padding:10px 10px 12px;border-radius:8px;box-shadow:0 6px 18px rgba(60,40,20,.08)}
-.p-grid figure:nth-child(odd){transform:rotate(-.6deg)}
-.p-grid figure:nth-child(even){transform:rotate(.6deg)}
-.p-grid .im{aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#e9e0cf}
-.p-grid img{width:100%;height:100%;object-fit:cover}
-.p-grid figcaption{font-family:Fraunces,serif;font-style:italic;font-size:16px;margin-top:8px;color:var(--soft)}
-.pages{display:grid;gap:16px;margin-top:20px}
-.pages img{border-radius:10px;width:100%;background:#e9e0cf}
-.p-next{margin-top:56px;padding-top:30px;border-top:1.5px dashed #d6c9b3;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.p-next button{all:unset;cursor:pointer;font-family:Fraunces,serif;font-weight:700;font-size:clamp(28px,4vw,44px);letter-spacing:-.02em}
-.p-next button:hover{color:var(--red)}
-.p-next button:focus-visible,.btn:focus-visible,.say:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;margin-bottom:46px}
+/* ---------- project view ---------- */
+.view{position:fixed;inset:0;z-index:80;background:var(--night);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transition:opacity .6s,visibility 0s .6s}
+.view.on{visibility:visible;opacity:1;transition:opacity .6s}
+.v-close{position:fixed;top:16px;right:var(--pad);z-index:85;background:none;border:0;color:var(--ice);padding:8px 0}
+.v-hero{position:relative;height:88svh;overflow:hidden;background:var(--deep)}
+.v-hero img,.v-hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.view.on .v-hero img,.view.on .v-hero video{animation:focus 1.8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes focus{from{filter:blur(40px) grayscale(1);transform:scale(1.08)}to{filter:blur(0) grayscale(0);transform:none}}
+.v-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,13,.3),transparent 40%,rgba(5,8,13,.9))}
+.v-hero .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:34px}
+.v-title{font-size:clamp(56px,11vw,170px);font-weight:200;letter-spacing:-.04em;line-height:.88;margin-top:10px}
+.v-body{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(30px,6vw,100px);padding:70px var(--pad)}
+@media (max-width:820px){.v-body{grid-template-columns:1fr}}
+.v-pitch{font-size:clamp(22px,2.6vw,34px);line-height:1.25;letter-spacing:-.01em}
+.v-meta{display:grid;gap:18px}
+.v-meta div{display:grid;grid-template-columns:90px 1fr;gap:20px;border-top:1px solid rgba(159,181,200,.18);padding-top:14px}
+.v-acts{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px}
+.v-acts button{background:none;border:0;color:var(--ice);font:inherit;border-bottom:1px solid var(--ice);padding-bottom:4px}
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+@media (max-width:720px){.v-grid{grid-template-columns:1fr}}
+.v-grid figure{position:relative;aspect-ratio:16/10.5;overflow:hidden;background:var(--deep)}
+.v-grid img{width:100%;height:100%;object-fit:cover}
+.v-grid figcaption{position:absolute;left:16px;bottom:14px}
+.reveal{filter:blur(24px);opacity:.3;transform:scale(1.04);transition:filter 1.4s cubic-bezier(.2,.8,.2,1),opacity 1.4s,transform 1.4s}
+.reveal.in{filter:none;opacity:1;transform:none}
+.vid{position:relative;aspect-ratio:16/9;background:#000;margin:0 var(--pad) 70px}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-
-/* confetti bits */
-.bit{position:fixed;z-index:200;pointer-events:none;width:10px;height:14px;border-radius:2px}
+.pages{display:grid;gap:2px;margin-top:2px}
+.pages img{width:100%}
+.v-next{display:block;width:100%;background:none;border:0;color:var(--ice);text-align:left;padding:120px var(--pad) 90px}
+.v-next .t{display:block;font-size:clamp(48px,9vw,140px);font-weight:200;letter-spacing:-.04em;line-height:.9;margin-top:12px;filter:blur(8px);transition:filter .8s}
+.v-next:hover .t,.v-next:focus-visible .t{filter:none}
+.v-next:focus-visible,.v-close:focus-visible,.v-acts button:focus-visible{outline:1px solid var(--ice);outline-offset:4px}
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><span id="curT"></span></div>
 
 <header>
-  <a class="me" href="#top">Marie</a>
-  <a href="#work">Work</a>
-  <a class="opt" href="#play">Play</a>
-  <a class="opt" href="#about">About</a>
-  <a class="hi" href="#hello">Say hi</a>
+  <a class="lab" href="#top">Yuyue Liu</a>
+  <nav><a class="lab" href="#work">Work</a><a class="lab" href="#about">About</a><a class="lab" href="#contact">Contact</a></nav>
 </header>
 
 <main id="top">
-  <div class="wrap hero">
-    <p class="hi-line">Hi, I’m Marie <span class="wave">👋</span></p>
-    <h1 class="name" id="name" aria-label="Yuyue Liu"><span class="row">Yuyue</span><span class="row">Liu.</span></h1>
-    <p class="intro">Interaction designer in New York, MFA at SVA. I make
-      <span class="chip c1">apps</span>, <span class="chip c2">objects</span>, <span class="chip c3">films</span> and <span class="chip c4">games</span>
-      about how people feel.</p>
-    <a class="scroll" href="#work"><i>↓</i> See the work</a>
-    <div class="hint" aria-hidden="true">pull the letters
-      <svg viewBox="0 0 54 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M50 4C38 6 22 14 12 32"/><path d="M8 24l4 9 9-4"/></svg>
+  <section class="hero" id="hero">
+    <img class="clear" src="img/dream_hero.jpg" alt="">
+    <canvas id="fog" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="wipe lab" id="wipeHint"><i></i>Wipe the glass</div>
+    <div class="txt">
+      <h1 class="name" id="name">Yuyue Liu</h1>
+      <div class="side"><span class="lab dim">Interaction designer · New York</span>
+        <p>MFA at SVA. I make apps, objects, films and games about how people feel.</p></div>
     </div>
-  </div>
+  </section>
+
+  <section class="statement">
+    <p id="statement">I design for the things that are hard to say out loud: an <em>itch</em> a dog can’t explain, a <em>dream</em> you can’t wake up from, a <em>lonely</em> night, and a choice about who to <em>trust.</em></p>
+  </section>
 
   <section id="work">
-    <div class="wrap">
-      <div class="top-row">
-        <div>
-          <h2 class="h2">Selected <em>work</em></h2>
-          <p class="sub">Four projects on my desk. Pick one up, toss it around, click to look closer.</p>
-        </div>
-        <button class="btn" id="tidy" type="button">✦ Tidy up</button>
-      </div>
-      <div class="desk" id="desk">
-        <div class="note">psst… you can throw them</div>
-      </div>
+    <div class="rowhead"><span class="lab">Selected work</span><span class="lab dim">2024 — 2025</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section style="padding-top:140px">
+    <div class="rowhead"><span class="lab">Side projects</span><span class="lab dim">Play in the browser</span></div>
+    <div class="grid">
+      <a class="tile" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener" data-cur="Play">
+        <img class="soft" src="img/game_ott.jpg" alt="" loading="lazy"><img class="sharp" src="img/game_ott.jpg" alt="Off The Table" loading="lazy">
+        <span class="no lab">A</span>
+        <span class="cap"><span class="t">Off The Table</span><span class="lab">You are a cat</span></span>
+      </a>
+      <a class="tile" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener" data-cur="Play">
+        <img class="soft" src="img/game_pigeons.jpg" alt="" loading="lazy"><img class="sharp" src="img/game_pigeons.jpg" alt="Pigeons in New York" loading="lazy">
+        <span class="no lab">B</span>
+        <span class="cap"><span class="t">Pigeons in New York</span><span class="lab">You are a pigeon</span></span>
+      </a>
     </div>
   </section>
 
-  <section id="play">
-    <div class="wrap">
-      <h2 class="h2">Just for <em>fun</em></h2>
-      <p class="sub">Little browser games I made on the side. Go on, they’re short.</p>
-      <div class="games">
-        <a class="game" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener">
-          <div class="ph"><img src="img/game_ott.jpg" alt="Off The Table screenshot" loading="lazy"><span class="play">Play ↗</span></div>
-          <div class="t"><h3>Off The Table</h3><span class="code" data-href="https://github.com/Marie-6/fun-games/tree/main/off-the-table">code</span></div>
-          <p>You are a cat. Knock the humans’ nice things off the table, but freeze before anyone opens the door. Mouse, phone as controller, or webcam hand tracking.</p>
-        </a>
-        <a class="game" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener">
-          <div class="ph"><img src="img/game_pigeons.jpg" alt="Pigeons in New York screenshot" loading="lazy"><span class="play">Play ↗</span></div>
-          <div class="t"><h3>Pigeons in New York</h3><span class="code" data-href="https://github.com/Marie-6/fun-games/tree/main/pigeons-in-new-york">code</span></div>
-          <p>You are a city pigeon. Cross New York’s streets, from Midtown to Coney Island, without getting squashed. One button, 12 neighborhoods.</p>
-        </a>
-      </div>
+  <section class="about" id="about">
+    <div><span class="lab dim">About</span></div>
+    <div>
+      <p>I’m Yuyue Liu, but you can call me Marie. I work across digital products, physical prototypes and interactive storytelling. My process is research-led: I start from how people actually feel.</p>
+      <p class="dim">I’m pursuing an MFA in Interaction Design at the School of Visual Arts in New York, after studying Digital Media Arts at Shanghai University.</p>
+      <ul><li>UI / UX</li><li>User research</li><li>Physical prototyping</li><li>3D &amp; film</li><li>Game design</li><li>Figma · Blender · Unreal</li></ul>
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap">
-      <h2 class="h2">About <em>me</em></h2>
-      <div class="about">
-        <div>
-          <p>I’m Yuyue Liu, but you can call me Marie. I design for the things that are hard to say out loud: an itch a dog can’t explain, a dream you can’t wake up from, a lonely night, a choice about who to trust.</p>
-          <p>I work across digital products, physical prototypes and interactive storytelling. My process is research-led: I start from how people actually feel, then build until it feels right.</p>
-          <p>I’m pursuing an MFA in Interaction Design at the School of Visual Arts in New York, after studying Digital Media Arts at Shanghai University.</p>
-        </div>
-        <div class="stickers" id="stickers"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="hello">
-    <div class="wrap">
-      <p class="tag">Got a project, a role, or just want to chat?</p>
-      <button class="say" id="say" type="button" aria-label="Copy my email address"><span>S</span><span>a</span><span>y</span>&nbsp;<span>h</span><span>i</span><span>!</span></button>
-      <p class="copied" id="copied" aria-live="polite"></p>
-      <div class="links">
-        <a class="btn solid" href="mailto:liuyuyue73@gmail.com">liuyuyue73@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/yuyue-liu-65aa03298/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://www.instagram.com/marie_52lovelu/" target="_blank" rel="noopener">Instagram</a>
-        <a class="btn" href="https://www.behance.net/gallery/237248035/Liu-Yuyues-Profile" target="_blank" rel="noopener">Behance</a>
-        <a class="btn" data-resume hidden target="_blank" rel="noopener">Résumé</a>
-      </div>
+  <section class="contact" id="contact">
+    <span class="lab dim">Contact</span><br>
+    <button class="talk" id="talk" type="button" data-cur="Copy">Let’s talk</button>
+    <p class="copied lab" id="copied" aria-live="polite"></p>
+    <div class="links">
+      <a href="mailto:liuyuyue73@gmail.com">liuyuyue73@gmail.com</a>
+      <a href="https://www.linkedin.com/in/yuyue-liu-65aa03298/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/marie_52lovelu/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.behance.net/gallery/237248035/Liu-Yuyues-Profile" target="_blank" rel="noopener">Behance</a>
+      <a data-resume hidden target="_blank" rel="noopener">Résumé</a>
     </div>
   </section>
 </main>
+<footer class="lab"><span>© 2026 Yuyue Liu</span><a href="#top">Back to top</a></footer>
 
-<footer>Made with care (and a lot of coffee) by Yuyue Liu · 2026</footer>
-
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="p-title">
-  <div class="bg" data-close></div>
-  <div class="panel" id="panel"></div>
-</div>
+<div class="view" id="view" role="dialog" aria-modal="true" aria-label="Project"></div>
 
 <script>
 /* ============ EDIT ME ============ */
 const EMAIL='liuyuyue73@gmail.com';
 const RESUME=''; // e.g. 'resume.pdf'
-// Silent outcome loops. Missing files fall back to the still picture.
+// Silent outcome loops, played at the top of the project. Add paw/soft once those files exist.
 const CLIP={dream:'video/dream.mp4',last:'video/laststop.mp4'};
 // Full videos with sound.
 const WATCH={dream:{label:'Watch the film',kind:'vimeo',id:'1135977814'},last:{label:'Watch the game demo',kind:'youtube',id:'-rif0l59gDg'}};
+// still = the second picture shown next to the main one in the grid
 const PROJECTS=[
- {id:'paw',title:'PawSkin',kind:'AI pet healthcare',year:'2024–25',role:'UI/UX, space design',color:'#ff5b3a',
+ {id:'paw',title:'PawSkin',kind:'AI pet healthcare',year:'2024–25',role:'UI/UX, space design',
   tools:['Figma','Azure Custom Vision','SketchUp'],pages:[1,9],
   pitch:'An AI tool that helps dog owners catch skin disease early, from a photo to a vet visit.',
-  hero:'paw_hero',ads:[['paw_ai','AI scan screen'],['paw_doctor','Online vet, map, store'],['paw_wire','Wireframes'],['paw_space','Clinic floor plan']]},
- {id:'dream',title:'The Dream',kind:'3D short film',year:'2025',role:'Director, 3D artist',color:'#4a6cff',
+  hero:'paw_hero',still:'paw_ai',ads:[['paw_ai','AI scan screen'],['paw_doctor','Online vet, map, store'],['paw_wire','Wireframes'],['paw_space','Clinic floor plan']]},
+ {id:'dream',title:'The Dream',kind:'3D short film',year:'2025',role:'Director, 3D artist',
   tools:['Blender','Premiere','Suno'],pages:[10,15],
   pitch:'A 3D short film about a dream that loops: elevator, hallway, elevator, and no way out.',
-  hero:'dream_hero',ads:[['dream_board','Storyboard'],['dream_room','The living room'],['dream_spiral','Loop study'],['dream_keys','Keyframes']]},
- {id:'soft',title:'SoftMate',kind:'AI companion',year:'2025',role:'Product design, UI/UX, hardware',color:'#e8a400',
+  hero:'dream_hero',still:'dream_room',ads:[['dream_board','Storyboard'],['dream_room','The living room'],['dream_spiral','Loop study'],['dream_keys','Keyframes']]},
+ {id:'soft',title:'SoftMate',kind:'AI companion',year:'2025',role:'Product design, UI/UX, hardware',
   tools:['Figma','ESP32','LLM'],pages:[16,24],
   pitch:'A soft AI companion, app and plush toy, for people who feel most alone late at night.',
-  hero:'soft_hero',ads:[['soft_ui','App screens'],['soft_board','ESP32 prototype'],['soft_lofi','Low fidelity'],['soft_poses','Poses']]},
- {id:'last',title:'Last Stop',kind:'Narrative game',year:'2025',role:'Narrative and game design',color:'#2fb57e',
+  hero:'soft_hero',still:'soft_board',ads:[['soft_ui','App screens'],['soft_board','ESP32 prototype'],['soft_lofi','Low fidelity'],['soft_poses','Poses']]},
+ {id:'last',title:'Last Stop',kind:'Narrative game',year:'2025',role:'Narrative and game design',
   tools:['Unreal Engine','Blender','Figma'],pages:[25,31],
   pitch:'A narrative game set in a desert tavern where strangers must decide who to trust.',
-  hero:'last_hero',ads:[['last_chars','The four strangers'],['last_g1','Gameplay'],['last_g4','Endings'],['last_ue','Unreal blueprints']]}
+  hero:'last_hero',still:'last_g2',ads:[['last_chars','The four strangers'],['last_g1','Gameplay'],['last_g4','Endings'],['last_ue','Unreal blueprints']]}
 ];
-const STICKERS=[['Figma','#ffd9cf'],['Blender','#dce3ff'],['Unreal Engine','#cff1e1'],['ESP32','#ffefc2'],['User research','#ffe0ee'],
-  ['Prototyping','#dce3ff'],['Storytelling','#ffd9cf'],['3D','#ffefc2'],['Game design','#cff1e1'],['New York','#ffe0ee'],['Cats & pigeons','#ffefc2']];
 /* ================================= */
 
 const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hoverable=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const img=k=>`img/${k}.jpg`;
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 if(RESUME)document.querySelectorAll('[data-resume]').forEach(a=>{a.href=RESUME;a.hidden=false});
 
-/* ---------- 1. stretchy letters: drag any letter of the name, it springs back ---------- */
+/* ---------- 1. the fogged window: wipe it with the mouse or a finger; it slowly fogs back up ---------- */
 (()=>{
-  const name=$('#name'),L=[];
-  name.querySelectorAll('.row').forEach(row=>{const t=row.textContent;row.textContent='';
-    for(const ch of t){const s=document.createElement('span');s.className='l';s.textContent=ch;s.setAttribute('aria-hidden','true');row.appendChild(s);
-      L.push({el:s,x:0,y:0,vx:0,vy:0,r:0,vr:0,drag:false})}});
-  let raf=0;
-  const tick=()=>{let moving=false;
-    for(const o of L){if(!o.drag){
-      o.vx+=-o.x*.09;o.vy+=-o.y*.09;o.vr+=-o.r*.09;o.vx*=.82;o.vy*=.82;o.vr*=.82;o.x+=o.vx;o.y+=o.vy;o.r+=o.vr;
-      if(Math.abs(o.x)+Math.abs(o.y)+Math.abs(o.r)+Math.abs(o.vx)+Math.abs(o.vy)>.05)moving=true;else{o.x=o.y=o.r=0}}
-      else moving=true;
-      const st=1+Math.min(.35,Math.hypot(o.x,o.y)/500);
-      o.el.style.transform=`translate(${o.x}px,${o.y}px) rotate(${o.r}deg) scale(${st},${2-st})`}
-    raf=moving?requestAnimationFrame(tick):0};
-  const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
-  L.forEach((o,i)=>{
-    o.el.addEventListener('pointerdown',e=>{e.preventDefault();o.drag=true;o.el.setPointerCapture(e.pointerId);
-      const sx=e.clientX-o.x,sy=e.clientY-o.y;
-      const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy,d=Math.hypot(dx,dy),k=d?Math.min(d,260)/d:0; // rubber band: resists the further you pull
-        o.x=dx*k*.9;o.y=dy*k*.9;o.r=o.x*.08;
-        // neighbours get tugged a little
-        [-1,1].forEach(n=>{const m=L[i+n];if(m&&!m.drag){m.vx+=(o.x*.25-m.x)*.05;m.vy+=(o.y*.25-m.y)*.05}});go()};
-      const up=()=>{o.drag=false;o.el.removeEventListener('pointermove',mv);o.el.removeEventListener('pointerup',up);o.el.removeEventListener('pointercancel',up);go()};
-      o.el.addEventListener('pointermove',mv);o.el.addEventListener('pointerup',up);o.el.addEventListener('pointercancel',up);go()});
-    // a little hop on hover
-    o.el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!o.drag){o.vy-=7;o.vr+=(Math.random()-.5)*10;go()}});
-  });
-  // say hello on load
-  if(!reduce)L.forEach((o,i)=>setTimeout(()=>{o.vy-=9;go()},300+i*70));
+  const hero=$('#hero'),cv=$('#fog'),g=cv.getContext('2d'),pic=hero.querySelector('img.clear'),hint=$('#wipeHint');
+  const frost=document.createElement('canvas'),fx=frost.getContext('2d');
+  let W=0,H=0,D=1,ready=false,last=null,wiped=0,raf=0,visible=true;
+  function cover(iw,ih,w,h,px){const s=Math.max(w/iw,h/ih),dw=iw*s,dh=ih*s;return[(w-dw)*px,(h-dh)*.5,dw,dh]}
+  function build(){ // the frost: the picture, blurred by shrinking it, tinted cold and milky
+    D=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;
+    cv.width=frost.width=W*D|0;cv.height=frost.height=H*D|0;
+    const t=document.createElement('canvas'),tx=t.getContext('2d');t.width=Math.max(8,W/22|0);t.height=Math.max(8,H/22|0);
+    const [x,y,w,h]=cover(pic.naturalWidth,pic.naturalHeight,t.width,t.height,.38);tx.drawImage(pic,x,y,w,h);
+    fx.imageSmoothingQuality='high';fx.drawImage(t,0,0,frost.width,frost.height);
+    fx.globalCompositeOperation='saturation';fx.fillStyle='hsl(205,25%,50%)';fx.fillRect(0,0,frost.width,frost.height);
+    fx.globalCompositeOperation='source-over';fx.fillStyle='rgba(190,210,225,.38)';fx.fillRect(0,0,frost.width,frost.height);
+    const v=fx.createRadialGradient(frost.width/2,frost.height/2,frost.width*.2,frost.width/2,frost.height/2,frost.width*.75);
+    v.addColorStop(0,'rgba(5,8,13,0)');v.addColorStop(1,'rgba(5,8,13,.45)');fx.fillStyle=v;fx.fillRect(0,0,frost.width,frost.height);
+    g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(frost,0,0);ready=true;
+  }
+  function dab(x,y,r){g.save();g.globalCompositeOperation='destination-out';
+    const k=g.createRadialGradient(x,y,0,x,y,r);k.addColorStop(0,'rgba(0,0,0,.9)');k.addColorStop(.6,'rgba(0,0,0,.55)');k.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();g.restore()}
+  function wipe(px,py){if(!ready)return;const r=Math.min(W,H)*.09*D,x=px*D,y=py*D;
+    if(last){const d=Math.hypot(x-last[0],y-last[1]),n=Math.ceil(d/(r*.25));for(let i=1;i<=n;i++)dab(last[0]+(x-last[0])*i/n,last[1]+(y-last[1])*i/n,r)}
+    else dab(x,y,r);
+    last=[x,y];wiped+=1;if(wiped>25)hint.classList.add('gone');go()}
+  function tick(){ // breathe the fog back in, a little each frame
+    if(visible&&!reduce){g.globalCompositeOperation='source-over';g.globalAlpha=.012;g.drawImage(frost,0,0);g.globalAlpha=1}
+    raf=visible&&!reduce?requestAnimationFrame(tick):0}
+  const go=()=>{if(!raf&&!reduce)raf=requestAnimationFrame(tick)};
+  const pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)wipe(...pos(e))});
+  cv.addEventListener('pointerdown',e=>{last=null;wipe(...pos(e))});
+  cv.addEventListener('pointerleave',()=>last=null);
+  cv.addEventListener('pointerup',()=>last=null);
+  new IntersectionObserver(([en])=>{visible=en.isIntersecting;if(visible)go()}).observe(hero);
+  const start=()=>{build();go()};
+  if(pic.complete&&pic.naturalWidth)start();else pic.addEventListener('load',start);
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(pic.naturalWidth)build()},150)});
 })();
 
-/* ---------- 2. the desk: polaroids you can drag and throw ---------- */
-const desk=$('#desk'),cards=[];
-let mobile=false;
-function homeSpots(W,H,cw,ch){ // a loose, scattered layout
-  return [[.03,.06,-6],[.32,.52,4],[.58,.02,-3],[.92,.44,7]] // [x, y] as a share of free space, rotation
-    .map(([x,y,r])=>({x:clamp(x*(W-cw),8,W-cw-8),y:clamp(y*(H-ch),8,H-ch-8),r}));
-}
-function tidySpots(W,H,cw,ch){ // a neat row (or 2x2 if it doesn't fit)
-  const per=W>=cw*4+100?4:2,rows=Math.ceil(4/per),gx=(W-per*cw)/(per+1),gy=(H-rows*ch)/(rows+1);
-  return PROJECTS.map((_,i)=>({x:gx+(i%per)*(cw+gx),y:gy+Math.floor(i/per)*(ch+gy),r:0}));
-}
-PROJECTS.forEach((p,i)=>{
-  const el=document.createElement('article');el.className='card';el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',`Open ${p.title}`);
-  el.innerHTML=`<span class="tape"></span><div class="ph"><img src="${img(p.hero)}" alt="" draggable="false"></div>
-    <span class="num" style="background:${p.color}">0${i+1}</span><h3>${p.title}</h3><p>${p.kind} · ${p.year}</p><span class="open">Open →</span>`;
-  desk.appendChild(el);
-  cards.push({el,p,i,x:0,y:0,r:0,vx:0,vy:0,vr:0,tx:null,drag:false});
-});
-let zTop=10,deskRaf=0;
-function layout(spotsFn,animate){
-  mobile=innerWidth<720;desk.classList.toggle('mobile',mobile);
-  if(mobile){cards.forEach(c=>c.el.style.transform='');return}
-  const W=desk.clientWidth,H=desk.clientHeight,cw=cards[0].el.offsetWidth,ch=cards[0].el.offsetHeight;
-  const s=spotsFn(W,H,cw,ch);
-  cards.forEach((c,i)=>{if(animate&&!reduce){c.tx=s[i]}else{c.x=s[i].x;c.y=s[i].y;c.r=s[i].r;c.tx=null;draw(c)}});
-  if(animate)deskGo();
-}
-const draw=c=>{c.el.style.transform=`translate(${c.x}px,${c.y}px) rotate(${c.r}deg)${c.drag?' scale(1.04)':''}`};
-function deskTick(){
-  if(mobile){deskRaf=0;return}
-  const W=desk.clientWidth,H=desk.clientHeight;let moving=false;
-  for(const c of cards){
-    if(c.drag){moving=true;continue}
-    const cw=c.el.offsetWidth,ch=c.el.offsetHeight;
-    if(c.tx){ // gliding to a tidy spot
-      c.x+=(c.tx.x-c.x)*.14;c.y+=(c.tx.y-c.y)*.14;c.r+=(c.tx.r-c.r)*.14;
-      if(Math.abs(c.tx.x-c.x)+Math.abs(c.tx.y-c.y)<.5){c.x=c.tx.x;c.y=c.tx.y;c.r=c.tx.r;c.tx=null}else moving=true;
-    }else if(Math.abs(c.vx)+Math.abs(c.vy)+Math.abs(c.vr)>.05){ // coasting after a throw
-      c.x+=c.vx;c.y+=c.vy;c.r+=c.vr;c.vx*=.93;c.vy*=.93;c.vr*=.9;
-      if(c.x<0){c.x=0;c.vx*=-.6;c.vr+=c.vy*.1}if(c.x>W-cw){c.x=W-cw;c.vx*=-.6;c.vr-=c.vy*.1}
-      if(c.y<0){c.y=0;c.vy*=-.6}if(c.y>H-ch){c.y=H-ch;c.vy*=-.6}
-      c.r=clamp(c.r,-25,25);moving=true;
-    }
-    draw(c);
-  }
-  deskRaf=moving?requestAnimationFrame(deskTick):0;
-}
-const deskGo=()=>{if(!deskRaf)deskRaf=requestAnimationFrame(deskTick)};
-cards.forEach(c=>{
-  const el=c.el;let sx,sy,ox,oy,lx,ly,lt,moved;
-  el.addEventListener('pointerdown',e=>{
-    if(mobile||e.button>0)return;
-    e.preventDefault();el.setPointerCapture(e.pointerId);
-    c.drag=true;c.tx=null;moved=0;el.classList.add('up');el.style.zIndex=++zTop;
-    sx=e.clientX;sy=e.clientY;ox=c.x;oy=c.y;lx=sx;ly=sy;lt=performance.now();c.vx=c.vy=0;draw(c);deskGo();
-  });
-  el.addEventListener('pointermove',e=>{
-    if(!c.drag)return;
-    const W=desk.clientWidth,H=desk.clientHeight,t=performance.now(),dt=Math.max(8,t-lt);
-    c.x=clamp(ox+e.clientX-sx,-40,W-el.offsetWidth+40);c.y=clamp(oy+e.clientY-sy,-40,H-el.offsetHeight+40);
-    c.vx=c.vx*.5+(e.clientX-lx)/dt*16*.5;c.vy=c.vy*.5+(e.clientY-ly)/dt*16*.5;
-    c.r+=(clamp(c.vx*.9,-14,14)-c.r)*.2; // tilts in the direction you drag
-    moved=Math.max(moved,Math.hypot(e.clientX-sx,e.clientY-sy));lx=e.clientX;ly=e.clientY;lt=t;draw(c);
-  });
-  const end=e=>{
-    if(!c.drag)return;c.drag=false;el.classList.remove('up');
-    if(moved<6){c.vx=c.vy=0;draw(c);openProject(c.i);return}
-    if(performance.now()-lt>90){c.vx=c.vy=0} // held still before letting go: no throw
-    c.vr=c.vx*.25;deskGo();
-  };
-  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
-  el.addEventListener('click',()=>{if(mobile)openProject(c.i)});
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(c.i)}});
-});
-let tidy=false;
-$('#tidy').addEventListener('click',()=>{tidy=!tidy;$('#tidy').textContent=tidy?'✺ Mess it up':'✦ Tidy up';layout(tidy?tidySpots:homeSpots,true)});
-const startDesk=()=>layout(homeSpots,false);
-addEventListener('load',startDesk);startDesk();
-let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>layout(tidy?tidySpots:homeSpots,false),120)});
+/* ---------- 2. the name: each letter is out of focus until the cursor comes near ---------- */
+(()=>{
+  const n=$('#name'),t=n.textContent;n.setAttribute('aria-label',t);n.textContent='';
+  const L=[...t].map(ch=>{const s=document.createElement('span');s.textContent=ch===' '?' ':ch;s.setAttribute('aria-hidden','true');n.appendChild(s);return s});
+  if(!hoverable||reduce)return;
+  L.forEach(s=>s.style.setProperty('--b','5px'));
+  addEventListener('pointermove',e=>{
+    for(const s of L){const b=s.getBoundingClientRect(),d=Math.hypot(e.clientX-(b.left+b.width/2),e.clientY-(b.top+b.height/2));
+      s.style.setProperty('--b',Math.min(6,Math.max(0,(d-80)/50)).toFixed(1)+'px')}},{passive:true});
+})();
 
-/* ---------- 3. project sheet ---------- */
-const sheet=$('#sheet'),panel=$('#panel');let lastFocus=null,cur=-1;
-function embed(w){return w.kind==='vimeo'?`https://player.vimeo.com/video/${w.id}?autoplay=1&dnt=1`:`https://www.youtube-nocookie.com/embed/${w.id}?autoplay=1&rel=0`}
+/* ---------- 3. statement: words sharpen one by one as you scroll ---------- */
+(()=>{
+  const p=$('#statement'),out=[];
+  p.childNodes.forEach(node=>{const em=node.nodeName==='EM';(node.textContent.match(/\S+/g)||[]).forEach(w=>out.push([w,em]))});
+  p.innerHTML=out.map(([w,em])=>`<span class="w${em?' em':''}">${w}</span>`).join(' ');
+  const W=[...p.querySelectorAll('.w')];
+  if(reduce){W.forEach(w=>w.classList.add('in'));return}
+  const upd=()=>{const b=p.getBoundingClientRect(),k=(innerHeight*.85-b.top)/(b.height+innerHeight*.35);
+    W.forEach((w,i)=>w.classList.toggle('in',i<k*W.length))};
+  addEventListener('scroll',upd,{passive:true});upd();
+})();
+
+/* ---------- 4. work grid: two stills per project, frosted until you look through them ---------- */
+const grid=$('#grid');
+PROJECTS.forEach((p,i)=>{
+  const pair=[[p.hero,`<span class="t">${p.title}</span><span class="lab">${p.kind}</span>`],[p.still,`<span></span><span class="lab dim">${p.year} · Open</span>`]];
+  if(i%2)pair.reverse();
+  pair.forEach(([k,cap])=>{
+    const a=document.createElement('a');a.className='tile';a.href='#'+p.id;a.dataset.cur='Open';a.dataset.i=i;
+    a.innerHTML=`<img class="soft" src="${img(k)}" alt="" loading="lazy"><img class="sharp" src="${img(k)}" alt="${p.title}" loading="lazy">
+      <span class="no lab">0${i+1}</span><span class="cap">${cap}</span>`;
+    a.addEventListener('click',e=>{e.preventDefault();openProject(i)});
+    grid.appendChild(a)});
+});
+document.querySelectorAll('.tile').forEach(t=>{
+  t.addEventListener('pointermove',e=>{const b=t.getBoundingClientRect();t.style.setProperty('--x',e.clientX-b.left+'px');t.style.setProperty('--y',e.clientY-b.top+'px')});
+});
+// on touch screens, the tile in the middle of the screen comes into focus
+if(!hoverable){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('focus',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});
+  document.querySelectorAll('.tile').forEach(t=>io.observe(t))}
+
+/* ---------- 5. cursor lens ---------- */
+(()=>{if(!hoverable)return;const c=$('#cur'),ct=$('#curT');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const h=e.target.closest('[data-cur]');c.classList.toggle('big',!!h);ct.textContent=h?h.dataset.cur:''},{passive:true});
+  const f=()=>{cx+=(x-cx)*.22;cy+=(y-cy)*.22;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(f)};f()})();
+
+/* ---------- 6. project view ---------- */
+const view=$('#view');let cur=-1,lastFocus=null;
+const embed=w=>w.kind==='vimeo'?`https://player.vimeo.com/video/${w.id}?autoplay=1&dnt=1`:`https://www.youtube-nocookie.com/embed/${w.id}?autoplay=1&rel=0`;
+const revealer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealer.unobserve(e.target)}}),{root:view,threshold:.15});
 function openProject(i){
-  const p=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length];cur=i;
-  const range=[];for(let n=p.pages[0];n<=p.pages[1];n++)range.push(`img/pg${String(n).padStart(2,'0')}.webp`);
-  const media=CLIP[p.id]&&!reduce
-    ?`<video src="${CLIP[p.id]}" poster="${img(p.hero)}" autoplay muted loop playsinline></video>`
-    :`<img src="${img(p.hero)}" alt="${p.title}">`;
-  panel.innerHTML=`<button class="close" data-close aria-label="Close">✕</button><div class="in">
-    <span class="p-kind" style="background:${p.color}">${p.kind}</span>
-    <h2 class="p-title" id="p-title">${p.title}</h2>
-    <p class="p-pitch">${p.pitch}</p>
-    <div class="p-meta"><div><b>Year</b>${p.year}</div><div><b>Role</b>${p.role}</div><div><b>Tools</b>${p.tools.join(', ')}</div></div>
-    <div class="p-hero">${media}</div>
-    <div class="p-acts">${WATCH[p.id]?`<button class="btn solid" id="watch" type="button">▶ ${WATCH[p.id].label}</button>`:''}
-      <button class="btn" id="allpages" type="button">See the full case study ↓</button></div>
+  const p=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length],w=WATCH[p.id];cur=i;
+  const media=CLIP[p.id]&&!reduce?`<video src="${CLIP[p.id]}" poster="${img(p.hero)}" autoplay muted loop playsinline></video>`:`<img src="${img(p.hero)}" alt="${p.title}">`;
+  view.innerHTML=`<button class="v-close lab" id="vclose" data-cur="Close">Close ✕</button>
+    <div class="v-hero">${media}<div class="cap"><span class="lab dim">0${i+1} · ${p.kind}</span><h2 class="v-title">${p.title}</h2></div></div>
+    <div class="v-body"><p class="v-pitch">${p.pitch}</p>
+      <div><div class="v-meta lab"><div><span class="dim">Year</span><span>${p.year}</span></div><div><span class="dim">Role</span><span>${p.role}</span></div><div><span class="dim">Tools</span><span>${p.tools.join(' · ')}</span></div></div>
+      <div class="v-acts lab">${w?`<button type="button" id="vwatch" data-cur="Play">▶ ${w.label}</button>`:''}<button type="button" id="vpages" data-cur="Read">The full case study ↓</button></div></div></div>
     <div id="vidslot"></div>
-    <h3 class="p-h">Behind the scenes</h3>
-    <div class="p-grid">${p.ads.map(([k,cap])=>`<figure><div class="im"><img src="${img(k)}" alt="${cap}" loading="lazy"></div><figcaption>${cap}</figcaption></figure>`).join('')}</div>
+    <div class="rowhead"><span class="lab">Process</span><span class="lab dim">${p.ads.length} stills</span></div>
+    <div class="v-grid">${p.ads.map(([k,c])=>`<figure><img class="reveal" src="${img(k)}" alt="${c}" loading="lazy"><figcaption class="lab">${c}</figcaption></figure>`).join('')}</div>
     <div id="pageslot"></div>
-    <div class="p-next"><span class="tag">Next project</span><button type="button" id="next">${nx.title} →</button></div>
-  </div>`;
-  const w=WATCH[p.id];
-  if(w)$('#watch').onclick=()=>{$('#vidslot').innerHTML=`<div class="vid"><iframe src="${embed(w)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${w.label}"></iframe></div>`;$('#watch').remove()};
-  $('#allpages').onclick=()=>{const s=$('#pageslot');
-    if(!s.innerHTML)s.innerHTML=`<h3 class="p-h" style="margin-top:50px">The full case study</h3><div class="pages">${range.map((u,k)=>`<img src="${u}" alt="${p.title}, page ${k+1}" loading="lazy">`).join('')}</div>`;
+    <button class="v-next" id="vnext" type="button" data-cur="Next"><span class="lab dim">Next project</span><span class="t">${nx.title}</span></button>`;
+  view.scrollTop=0;
+  view.querySelectorAll('.reveal').forEach(el=>reduce?el.classList.add('in'):revealer.observe(el));
+  $('#vclose').onclick=closeProject;
+  $('#vnext').onclick=()=>openProject((i+1)%PROJECTS.length);
+  if(w)$('#vwatch').onclick=()=>{$('#vidslot').innerHTML=`<div class="vid"><iframe src="${embed(w)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${w.label}"></iframe></div>`;$('#vwatch').remove();$('#vidslot').scrollIntoView({behavior:'smooth',block:'center'})};
+  $('#vpages').onclick=()=>{const s=$('#pageslot');
+    if(!s.innerHTML){const pg=[];for(let n=p.pages[0];n<=p.pages[1];n++)pg.push(`img/pg${String(n).padStart(2,'0')}.webp`);
+      s.innerHTML=`<div class="rowhead" style="padding-top:100px"><span class="lab">The full case study</span><span class="lab dim">${pg.length} pages</span></div><div class="pages">${pg.map((u,k)=>`<img class="reveal" src="${u}" alt="${p.title}, page ${k+1}" loading="lazy">`).join('')}</div>`;
+      s.querySelectorAll('.reveal').forEach(el=>reduce?el.classList.add('in'):revealer.observe(el))}
     s.scrollIntoView({behavior:reduce?'auto':'smooth'})};
-  $('#next').onclick=()=>{panel.scrollTo({top:0});openProject((i+1)%PROJECTS.length)};
-  panel.scrollTop=0;
-  if(!sheet.classList.contains('on')){lastFocus=document.activeElement;sheet.classList.add('on');document.body.style.overflow='hidden';
-    requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('show')))}
-  panel.querySelector('.close').focus({preventScroll:true});
+  if(!view.classList.contains('on')){lastFocus=document.activeElement;view.classList.add('on');document.body.style.overflow='hidden'}
+  else{const m=view.querySelector('.v-hero > *');m.style.animation='none';m.offsetWidth;m.style.animation=''}
+  view.setAttribute('aria-label',p.title);$('#vclose').focus({preventScroll:true});
 }
-function closeProject(){
-  sheet.classList.remove('show');document.body.style.overflow='';
-  setTimeout(()=>{sheet.classList.remove('on');panel.innerHTML=''},reduce?0:450);
-  if(lastFocus)lastFocus.focus({preventScroll:true});cur=-1;
-}
-sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeProject()});
+function closeProject(){view.classList.remove('on');document.body.style.overflow='';cur=-1;
+  setTimeout(()=>{if(cur<0)view.innerHTML=''},600);if(lastFocus)lastFocus.focus({preventScroll:true})}
 addEventListener('keydown',e=>{if(cur<0)return;
   if(e.key==='Escape')closeProject();
   if(e.key==='ArrowRight')openProject((cur+1)%PROJECTS.length);
   if(e.key==='ArrowLeft')openProject((cur+PROJECTS.length-1)%PROJECTS.length)});
 
-/* ---------- 4. game "code" links live inside the card link ---------- */
-document.querySelectorAll('.code').forEach(s=>s.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(s.dataset.href,'_blank','noopener')}));
-
-/* ---------- 5. stickers ---------- */
-$('#stickers').innerHTML=STICKERS.map(([t,c])=>`<span class="st" style="background:${c};--rot:${(Math.random()*8-4).toFixed(1)}deg">${t}</span>`).join('');
-
-/* ---------- 6. "Say hi!": copies the email and throws confetti ---------- */
-function confetti(x,y){if(reduce)return;
-  const cols=['#ff5b3a','#4a6cff','#ffc93c','#2fb57e','#ff8fb8'];
-  for(let k=0;k<70;k++){const b=document.createElement('i');b.className='bit';b.style.background=cols[k%cols.length];document.body.appendChild(b);
-    let px=x,py=y,a=Math.random()*Math.PI*2,sp=6+Math.random()*10,vx=Math.cos(a)*sp,vy=Math.sin(a)*sp-8,r=Math.random()*360,vr=(Math.random()-.5)*30,life=0;
-    const f=()=>{vy+=.45;vx*=.98;px+=vx;py+=vy;r+=vr;life++;b.style.transform=`translate(${px}px,${py}px) rotate(${r}deg)`;b.style.opacity=1-life/90;
-      if(life<90)requestAnimationFrame(f);else b.remove()};f()}}
-$('#say').addEventListener('click',e=>{
-  const out=$('#copied'),done=t=>{out.textContent=t;out.classList.add('on');clearTimeout(out._t);out._t=setTimeout(()=>out.classList.remove('on'),2600)};
-  confetti(e.clientX||innerWidth/2,e.clientY||innerHeight/2);
-  (navigator.clipboard?navigator.clipboard.writeText(EMAIL):Promise.reject()).then(()=>done(`Copied ${EMAIL} ✓`),()=>{location.href='mailto:'+EMAIL});
-});
+/* ---------- 7. Let's talk: comes into focus on hover, copies the email on click ---------- */
+$('#talk').addEventListener('click',()=>{const o=$('#copied');
+  (navigator.clipboard?navigator.clipboard.writeText(EMAIL):Promise.reject()).then(()=>{o.textContent='Email copied — '+EMAIL;o.classList.add('on');clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove('on'),2800)},()=>location.href='mailto:'+EMAIL)});
 </script>
 </body>
 </html>
