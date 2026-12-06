@@ -12,14 +12,15 @@ Live site: https://marie-6.github.io/portfolio/
 ## Sections
 1. Hero — a full-screen reel of the project clips behind the name
 2. Statement — one line about the work; the words light up as you scroll
-3. Selected work — one full-screen story per project: title, one line on what it does, tags, and a big video (or slideshow) of the result. "See the process" opens the portfolio pages; "Watch" opens the full video with sound
+3. Selected work — the evidence board. As you scroll, the camera glides to each project; a clean panel beside it shows the title, one line on what it does, tags, "Watch" (full video with sound) and "See the process" (the portfolio pages). Each project's big frame on the board plays its outcome clip. After the fourth project, a "Case closed" screen lines up all four
 4. Recent games — Off The Table and Pigeons in New York (from [fun-games](https://github.com/Marie-6/fun-games))
 5. About
 6. Contact — "Let's talk", email and links
 
 ## Editing
 Everything you would change is at the top of the script in `index.html`:
-- `PROJECTS` — title, one-line pitch, tags, slideshow images and which portfolio pages belong to each project
+- `PROJECTS` — title, one-line pitch, tags and which portfolio pages belong to each project (the panel)
+- `CASES` — the board layout: where each photo and note sits
 - `CLIP` — the outcome loop for each project
 - `WATCH` — the full videos with sound (The Dream on Vimeo, the Last Stop demo on YouTube)
 - `RESUME` — the résumé PDF
@@ -27,9 +28,9 @@ Everything you would change is at the top of the script in `index.html`:
 ## Adding outcome clips
 | Project | File | Status |
 |---|---|---|
-| PawSkin | `video/pawskin.mp4` | still needed (slideshow until then) |
+| PawSkin | `video/pawskin.mp4` | still needed (still photo until then) |
 | The Dream | `video/dream.mp4` | done, cut from the film |
-| SoftMate | `video/softmate.mp4` | still needed (slideshow until then) |
+| SoftMate | `video/softmate.mp4` | still needed (still photo until then) |
 | Last Stop | `video/laststop.mp4` | done, cut from the game demo |
 
 Export as MP4 (H.264), 6–15 s, 16:10 (e.g. 1440×900), no audio, ideally under 3 MB. New clips also join the hero reel automatically.
