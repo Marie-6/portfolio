@@ -167,7 +167,7 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 
 <header class="nav mono up">
   <a class="me" href="#top">Yuyue Liu</a>
-  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#play">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main id="top">
@@ -233,24 +233,7 @@ const CLIP={dream:'video/dream.mp4',last:'video/laststop.mp4'};
 // Full videos with sound.
 const WATCH={dream:{label:'Watch the film',kind:'vimeo',id:'1135977814'},last:{label:'Watch the game demo',kind:'youtube',id:'-rif0l59gDg'}};
 // pos = which part of the main picture to keep when it is cropped; moon = how full the moon is behind it (0 new … 1 full)
-const PROJECTS=[
- {id:'paw',title:'PawSkin',kind:'AI pet healthcare',year:'2024–25',role:'UI/UX, space design',pos:'50% 40%',moon:.25,
-  tools:['Figma','Azure Custom Vision','SketchUp'],pages:[1,9],
-  pitch:'An AI tool that helps dog owners catch skin disease early, from a photo to a vet visit.',
-  hero:'paw_hero',ads:[['paw_ai','AI scan screen'],['paw_doctor','Online vet, map, store'],['paw_wire','Wireframes'],['paw_space','Clinic floor plan']]},
- {id:'dream',title:'The Dream',kind:'3D short film',year:'2025',role:'Director, 3D artist',pos:'40% 50%',moon:.5,
-  tools:['Blender','Premiere','Suno'],pages:[10,15],
-  pitch:'A 3D short film about a dream that loops: elevator, hallway, elevator, and no way out.',
-  hero:'dream_hero',ads:[['dream_board','Storyboard'],['dream_room','The living room'],['dream_spiral','Loop study'],['dream_keys','Keyframes']]},
- {id:'soft',title:'SoftMate',kind:'AI companion',year:'2025',role:'Product design, UI/UX, hardware',pos:'50% 35%',moon:.75,
-  tools:['Figma','ESP32','LLM'],pages:[16,24],
-  pitch:'A soft AI companion, app and plush toy, for people who feel most alone late at night.',
-  hero:'soft_hero',ads:[['soft_ui','App screens'],['soft_board','ESP32 prototype'],['soft_lofi','Low fidelity'],['soft_poses','Poses']]},
- {id:'last',title:'Last Stop',kind:'Narrative game',year:'2025',role:'Narrative and game design',pos:'50% 50%',moon:1,
-  tools:['Unreal Engine','Blender','Figma'],pages:[25,31],
-  pitch:'A narrative game set in a desert tavern where strangers must decide who to trust.',
-  hero:'last_hero',ads:[['last_chars','The four strangers'],['last_g1','Gameplay'],['last_g4','Endings'],['last_ue','Unreal blueprints']]}
-];
+const PROJECTS=[]; // only the two games are shown now (see #play)
 /* ================================= */
 
 const $=s=>document.querySelector(s);
