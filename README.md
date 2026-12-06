@@ -10,20 +10,24 @@ Live site: https://marie-6.github.io/portfolio/
 - `video/` — short silent outcome loops, one per project
 
 ## Sections
-1. Title — the name in huge black type, with project pictures floating gently around it (they lean away from the mouse). Click a picture to open that project. The "Zero gravity" switch lets the pictures drift loose: grab and throw them and they bounce off the edges
-2. Work — the four projects as big rows. Open a row to see the outcome picture or clip, pitch, year/role/tools, "Watch" (full video with sound), "See the process" (the portfolio pages) and four process images. Hovering a closed row shows its picture next to the cursor
-3. Statement — one line about the work; the words come into focus as you scroll
-4. Games — Off The Table and Pigeons in New York (from [fun-games](https://github.com/Marie-6/fun-games))
-5. About
-6. Contact — a huge "Let's talk", links, and live New York and Shanghai clocks
+The whole page is the sea, drawn live behind everything (WebGL): deep water with soft moving light and a fine grain at the top, getting shallower and brighter as you scroll, until it washes up on the sand at the footer. The layout follows propagande.studio: no lines, four invisible columns, small numbered labels (/01, /02…).
+
+1. Title — your name, huge, in the deep water. Dragging the mouse pulls the water along and smears the name with it (like the first screen of propagande.studio); clicking makes a splash
+2. /01 Intro — one line about the work; the words come into focus as you scroll
+3. /02 Selected work — one tall card per project with a rolling wave along its top edge, a huge title, the outcome picture or clip behind it, four process images, and the pitch, role, tools, "Watch" and "See the process" at the bottom. Each card stops while you scroll and the next one rolls in over it. A small wave timeline at the bottom shows which project you are on; click a number to jump there
+4. /03 Side projects — Off The Table and Pigeons in New York (from [fun-games](https://github.com/Marie-6/fun-games)) as big titles; the screenshot follows the cursor
+5. /04 About — bio, education, focus, tools, languages
+6. /05 Contact — a huge "Let's talk" in the shallows
+7. Footer — on the sand, below the foam line: email, links, live New York and Shanghai clocks
+
+The header slides away while you scroll down and comes back when you scroll up. Without WebGL the page is plain deep blue with a sand footer.
 
 ## Style
-Light and editorial: off-white paper with a thin four-column grid, black type, one orange accent. Fonts: Inter Tight (heavy, tight headlines and text) and Instrument Serif italic for a few accent words. Small uppercase details in the header and corners.
+Sea to shore: deep sea blue at the top, turquoise shallows, then sand (a grain texture made in the script) only at the footer. Off-white text on the water, navy on the sand, one light turquoise accent. Font: Inter Tight — heavy and tight for the big titles, small bold capitals for labels.
 
 ## Editing
 Everything you would change is at the top of the script in `index.html`:
 - `PROJECTS` — title, one-line pitch, year, role, tools, which portfolio pages belong to each project, the main picture (`hero`) and the four process images (`ads`, with captions)
-- `FLOAT` — which pictures float around the name, where, and how big
 - `CLIP` — the outcome loop for each project (plays when the project is opened)
 - `WATCH` — the full videos with sound (The Dream on Vimeo, the Last Stop demo on YouTube)
 - `RESUME` — the résumé PDF
