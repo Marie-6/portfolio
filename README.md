@@ -10,14 +10,14 @@ Live site: https://marie-6.github.io/portfolio/
 - `video/` — short silent outcome loops, one per project
 
 ## Sections (v3: "moon")
-Full screen, night sky, no boxes or bars. One canvas behind the whole page draws stars and a moon made of thousands of grains of sand: white where it's lit, orange along the edge of the shadow, a little blue earthshine on the dark side. The moon turns slowly.
+Full screen, night sky, no boxes or bars. One canvas behind the whole page draws stars and a moon made of thousands of grains of sand. It's the real near side of the moon (it always faces us, and only wobbles a little): the dark seas (Oceanus Procellarum, Mare Imbrium, Serenitatis, Tranquillitatis, Crisium…) are darker and sparser, the bright craters Tycho, Copernicus, Kepler and Aristarchus throw rays, and it's lit the way the moon is (flat and even when full, not like a shiny ball). Orange grains mark the edge of the shadow, a little blue earthshine the dark side.
 
 - **Scroll** and the moon travels: each section says where it should be and how full it is (`data-moon="x y size phase"` on the section). It goes from gibbous at the top, to a thin sliver, to crescent → half → gibbous → full across the four projects (sitting behind each picture like an eclipse), to full behind "Let's talk."
 - **Move the mouse** and the light on the moon leans toward it; grains near the cursor are pushed aside.
-- **Click anywhere empty** (or on "Let's talk.") for a big bang: the moon explodes into a swirling galaxy of grains, then pulls itself back together.
+- **Click the sky** — anywhere empty except the name (or on "Let's talk.") for a big bang: the moon explodes into a swirling galaxy of grains, then pulls itself back together.
 - Readouts at the bottom like instruments: `_phase_`, `_lit_`, `_distance_` and `_section_`, updating as you scroll.
 
-1. Hero — **Yuyue Liu** huge, role/base/school readouts, one line about the work, "See the work" / "Say hi"
+1. Hero — **Yuyue Liu** written in moondust. Move over it to stir the grains (they follow the cursor and curl, like stirring ink); click the name to drop a puff of orange and blue dust; it slowly settles back. Role/base/school readouts, one line about the work, "See the work" / "Say hi"
 2. Statement — "I design for the things that are hard to say out loud…"
 3. Work — one full screen per project: kind, huge title, pitch, year/role/tools, "Open project" and "Watch"; the picture (or outcome clip) on the other side
 4. Project view — full screen: title, pitch, details, the main picture or clip, Watch (embedded), process images, the full case study pages, Next project. Arrow keys flip, Esc closes
