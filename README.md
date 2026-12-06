@@ -9,17 +9,17 @@ Live site: https://marie-6.github.io/portfolio/
 - `img/` — project images, the full portfolio pages (`pg01`–`pg31`) and game screenshots
 - `video/` — short silent outcome loops, one per project
 
-## Sections (v3: "grain")
-Light paper background; the work is always shown clear and sharp. The texture lives around it: stippled grain (thousands of dots) and frosted glass, in orange and blue.
+## Sections (v3: "frosted glass")
+One style everywhere: rounded frosted-glass panels on a light paper background. Behind each pane of glass an orange and a blue light drift slowly; move the mouse over a panel and the orange follows you (like a hand pressed on the glass) while the blue drifts away. Everything on the glass (pictures, clips, text) stays sharp.
 
-1. Hero — **Yuyue Liu** drawn in black grain, with a flowing blue-and-orange grain wave under it. Move the mouse (or a finger) through it and the grains scatter, then drift back
-2. Work — each project is its own frosted-glass panel (the same look as Contact): orange and blue light moves behind the glass, and the orange follows your mouse. On the glass, sharp and on top: the picture (or the outcome clip, playing while on screen), a huge title, the pitch, year/role/tools, and "Open project" / "Watch" buttons
-3. Project view — slides up: title, pitch, year/role/tools, the main picture or clip, Watch (embedded), the process images (shown whole, not cropped), the full case study pages, and Next project. Arrow keys flip, Esc closes
+1. Hero — a full-screen glass panel with **Yuyue Liu** in huge type, one line about the work, and "Selected work" / "Say hi" buttons
+2. Work — one glass panel per project, picture on alternating sides: the picture (or the outcome clip, playing while on screen), a huge title, the pitch, year/role/tools, "Open project" and "Watch"
+3. Project view — slides up; the title, pitch and details sit in a glass panel, then the main picture or clip, Watch (embedded), the process images (shown whole), the full case study pages, and Next project. Arrow keys flip, Esc closes
 4. Side projects — the two games side by side in one glass panel, with Play and Code
-5. About — bio and skills next to a breathing cloud of orange and blue grain that scatters when you touch it
-6. Contact — a frosted-glass panel with an orange glow that follows your mouse behind the glass (and a blue one that drifts away from it); clicking "Let's talk" copies the email
+5. About — bio, now/before/based, and skill pills in a glass panel
+6. Contact — a glass panel with a huge "Let's talk" (click to copy the email) and links
 
-The cursor is a small orange dot that grows into a blue circle with a word (Open, Play, Copy) over clickable things.
+The cursor is a small orange dot that grows into a blue circle with a word (Open, Play, Copy) over clickable things. Motion stops with "reduce motion".
 
 ## Style
 Paper `#f4f3ef`, ink `#121212`, orange `#ff5b1f`, blue `#2f54ff`. Fonts: Inter Tight (big titles, semi-bold and tight) and IBM Plex Mono for small labels.
