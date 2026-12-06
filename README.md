@@ -22,7 +22,7 @@ Full screen, night sky, no boxes or bars, and as few words as possible. One canv
 3. Work — one full screen per project: number, title, one line, "View project"; the picture (or outcome clip) beside it
 4. Project view — kind and year, title, pitch, role and tools, the main picture or clip, Watch (embedded), process images, the full case study pages, Next project. Arrow keys flip, Esc closes
 5. Side projects — the two games, with Play and Code
-6. About — two short paragraphs and where I studied
+6. About — hi, what I make and what I’m building now, and what I do away from my desk
 7. Contact — huge "Let's talk." (click: big bang, and the email is copied) and links
 
 The cursor is a little moon (in place of the arrow, mouse only). Its phase follows the mouse like the big moon: dark on the left, full on the right. Over anything clickable it grows into a full moon.
