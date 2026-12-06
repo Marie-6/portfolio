@@ -10,25 +10,24 @@ Live site: https://marie-6.github.io/portfolio/
 - `video/` — short silent outcome loops, one per project
 
 ## Sections (v3: "moon")
-Full screen, night sky, no boxes or bars. One canvas behind the whole page draws stars and a moon made of thousands of grains of sand. It's the real near side of the moon (it always faces us, and only wobbles a little): the dark seas (Oceanus Procellarum, Mare Imbrium, Serenitatis, Tranquillitatis, Crisium…) are darker and sparser, the bright craters Tycho, Copernicus, Kepler and Aristarchus throw rays, and it's lit the way the moon is (flat and even when full, not like a shiny ball). Orange grains mark the edge of the shadow, a little blue earthshine the dark side.
+Full screen, night sky, no boxes or bars, and as few words as possible. One canvas behind the whole page draws stars and a moon made of thousands of grains, in black and white only. It's the real near side of the moon (it always faces us, and only wobbles a little): the dark seas (Oceanus Procellarum, Mare Imbrium, Serenitatis, Tranquillitatis, Crisium…) are darker and sparser, the bright craters Tycho, Copernicus, Kepler and Aristarchus throw rays, and it's lit the way the moon is (flat and even when full, not like a shiny ball).
 
-- **Scroll** and the moon travels: each section says where it should be and how full it is (`data-moon="x y size phase"` on the section). It goes from gibbous at the top, to a thin sliver, to crescent → half → gibbous → full across the four projects (sitting behind each picture like an eclipse), to full behind "Let's talk."
+- **Scroll** and the moon travels: each section says where it should be and how full it is (`data-moon="x y size phase"` on the section). Half-lit above your name, a thin sliver by the statement, then crescent → half → gibbous → full across the four projects (sitting behind each picture like an eclipse), and full above "Let's talk."
 - **Move the mouse** and the light on the moon leans toward it; grains near the cursor are pushed aside.
-- **Click the sky** — anywhere empty except the name (or on "Let's talk.") for a big bang: the moon explodes into a swirling galaxy of grains, then pulls itself back together.
-- Readouts at the bottom like instruments: `_phase_`, `_lit_`, `_distance_` and `_section_`, updating as you scroll.
+- **Click the sky** (anywhere empty) or "Let's talk." for a big bang: the moon explodes into a swirling galaxy of grains, then pulls itself back together.
 
-1. Hero — **Yuyue Liu** written in moondust. Move over it to stir the grains (they follow the cursor and curl, like stirring ink); click the name to drop a puff of orange and blue dust; it slowly settles back. Role/base/school readouts, one line about the work, "See the work" / "Say hi"
+1. Hero — the moon, **Yuyue Liu** in moondust under it, and one line. Move over the name to stir the grains (like stirring ink); click it to drop a puff of dust; it slowly settles back
 2. Statement — "I design for the things that are hard to say out loud…"
-3. Work — one full screen per project: kind, huge title, pitch, year/role/tools, "Open project" and "Watch"; the picture (or outcome clip) on the other side
-4. Project view — full screen: title, pitch, details, the main picture or clip, Watch (embedded), process images, the full case study pages, Next project. Arrow keys flip, Esc closes
+3. Work — one full screen per project: number, title, one line, "View project"; the picture (or outcome clip) beside it
+4. Project view — kind and year, title, pitch, role and tools, the main picture or clip, Watch (embedded), process images, the full case study pages, Next project. Arrow keys flip, Esc closes
 5. Side projects — the two games, with Play and Code
-6. About — bio, now/before/based, skills
+6. About — two short paragraphs and where I studied
 7. Contact — huge "Let's talk." (click: big bang, and the email is copied) and links
 
-The cursor is a small orange grain that grows into a blue circle with a word (Open, Play, Copy) over clickable things. With "reduce motion" the moon still follows the scroll, but nothing animates or explodes.
+The cursor is a small orange dot that grows into a blue circle with a word (Stir, Open, Play, Copy). With "reduce motion" the moon still follows the scroll, but nothing animates or explodes.
 
 ## Style
-Night `#06070b`, ice `#ecebe6`, orange `#ff5b1f`, blue `#6280ff`. Fonts: Inter Tight (big titles, semi-bold and tight) and IBM Plex Mono for labels and `_readouts_`.
+Night `#06070b`, ice `#ecebe6`, greys; orange `#ff5b1f` and blue `#6280ff` only in the cursor and on hover. Fonts: Inter Tight (big titles, semi-bold and tight) and IBM Plex Mono for small labels.
 
 ## Editing
 Everything you would change is at the top of the script in `index.html`:

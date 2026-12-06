@@ -27,7 +27,6 @@ button{font:inherit;color:inherit}
 .up{text-transform:uppercase}
 .grey{color:var(--grey)}
 .o{color:var(--orange)}.b{color:var(--blue)}
-.k{color:var(--dim)} /* the _label_ part of a readout */
 
 /* the sky: one canvas behind the whole page, with the moon and the stars */
 #sky{position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:0;pointer-events:none}
@@ -41,25 +40,20 @@ main,footer{position:relative;z-index:1}
 .nav .me{font-weight:500;letter-spacing:-.01em;font-size:15px;opacity:1}
 @media (max-width:560px){.nav .opt{display:none}}
 
-/* readouts fixed at the bottom, like instruments */
-.hud{position:fixed;left:var(--pad);right:var(--pad);bottom:18px;z-index:40;display:flex;justify-content:space-between;gap:20px;pointer-events:none;color:var(--grey)}
-.hud span b{font-weight:400;color:var(--ice)}
-@media (max-width:640px){.hud .r{display:none}}
 
 /* every section is a full screen */
 .screen{min-height:100svh;padding:110px var(--pad) 90px;display:flex;flex-direction:column;justify-content:center;position:relative}
-.tag{position:absolute;top:84px;left:var(--pad)}
 .link{display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid rgba(236,235,230,.35);padding-bottom:3px;transition:border-color .25s,color .25s}
 .link:hover{border-color:var(--orange);color:var(--orange)}
 .links{display:flex;flex-wrap:wrap;gap:12px 30px}
 
 /* hero */
-.hero{justify-content:flex-end;padding-bottom:110px}
+.hero{justify-content:flex-end;align-items:center;text-align:center;padding-bottom:9vh}
+.hero .sub{margin-top:26px;color:var(--grey);font-size:clamp(16px,1.3vw,19px)}
 .hero .meta{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:22px}
-.hero h1{color:transparent;user-select:none;position:relative;z-index:1;font-size:clamp(72px,14vw,240px);font-weight:600;letter-spacing:-.06em;line-height:.84;margin-left:-.04em}
+.hero h1{color:transparent;user-select:none;position:relative;z-index:1;font-size:clamp(72px,14vw,240px);font-weight:600;letter-spacing:-.06em;line-height:.84}
 .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:34px}
 .hero .row p{max-width:460px;font-size:clamp(18px,1.6vw,21px);line-height:1.4}
-.hint{position:absolute;right:var(--pad);bottom:170px;text-align:right;line-height:1.7;transition:opacity 1s}
 #dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero{touch-action:pan-y}
 
@@ -168,36 +162,24 @@ footer{display:flex;justify-content:space-between;padding:0 var(--pad) 60px;colo
 
 <header class="nav mono up">
   <a class="me" href="#top" style="text-transform:none;font-family:'Inter Tight',sans-serif">Yuyue Liu ✺</a>
-  <nav><a href="#work">Work</a><a class="opt" href="#play">Play</a><a class="opt" href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 
-<div class="hud mono" aria-hidden="true">
-  <span><span class="k">_phase_</span> <b id="hPhase">—</b> &nbsp; <span class="k">_lit_</span> <b id="hLit">—</b> &nbsp; <span class="k r">_distance_</span> <b class="r" id="hDist">—</b></span>
-  <span class="r"><span class="k">_section_</span> <b id="hSec">01</b> / <span id="hTot">—</span></span>
-</div>
-
 <main id="top">
-  <section class="screen hero" data-moon="0.66 0.4 0.36 0.62" data-moon-sm="0.6 0.32 0.4 0.62">
+  <section class="screen hero" data-moon="0.5 0.36 0.3 0.62" data-moon-sm="0.5 0.34 0.38 0.62">
     <canvas id="dust" aria-hidden="true"></canvas>
-    <span class="hint mono grey" id="hint">Move over the name to stir the moondust<br>Click the name to drop more · click the sky for a big bang ✺</span>
-    <div class="meta mono"><span><span class="k">_role_</span> Interaction designer</span><span><span class="k">_base_</span> New York</span><span><span class="k">_school_</span> MFA, SVA</span></div>
-    <h1 id="name">Yuyue Liu</h1>
-    <div class="row">
-      <p>I make <span class="o">apps, objects,</span> <span class="b">films and games</span> about how people feel.</p>
-      <div class="links mono up"><a class="link" href="#work">See the work ↓</a><a class="link" href="#contact">Say hi →</a></div>
-    </div>
+    <h1 id="name" data-cur="Stir">Yuyue Liu</h1>
+    <p class="sub">Interaction designer in New York</p>
   </section>
 
   <section class="screen statement" data-moon="0.84 0.24 0.12 0.06" data-moon-sm="0.8 0.18 0.16 0.06">
-    <span class="tag mono grey"><span class="k">_about_</span> what I do</span>
-    <p>I design for the things that are hard to say out loud: an <span class="o">itch</span> a dog can’t explain, a <span class="b">dream</span> you can’t wake up from, a lonely night, and a choice about who to trust.</p>
+    <p>I design for the things that are hard to say out loud: an itch a dog can’t explain, a dream you can’t wake up from, a lonely night, and a choice about who to trust.</p>
   </section>
 
   <div id="work"></div>
 
   <section class="screen" id="play" data-moon="0.5 0.2 0.12 0.9" data-moon-sm="0.5 0.14 0.14 0.9">
-    <span class="tag mono grey"><span class="k">_play_</span> side projects</span>
-    <h2 class="h2">Just for fun.</h2>
+    <h2 class="h2">Side projects</h2>
     <div class="games">
       <a class="game" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener" data-cur="Play">
         <div class="pic"><img src="img/game_ott.jpg" alt="Off The Table screenshot" loading="lazy"></div>
@@ -213,19 +195,16 @@ footer{display:flex;justify-content:space-between;padding:0 var(--pad) 60px;colo
   </section>
 
   <section class="screen" id="about" data-moon="0.24 0.42 0.3 0.4" data-moon-sm="0.5 0.25 0.3 0.4">
-    <span class="tag mono grey"><span class="k">_about_</span> me</span>
     <div class="about">
       <div class="right">
         <p>I’m Yuyue Liu, but you can call me Marie. I work across digital products, physical prototypes and interactive storytelling.</p>
         <p class="small">My process is research-led: I start from how people actually feel, then build until it feels right.</p>
-        <dl class="mono"><dt>Now</dt><dd>MFA Interaction Design, School of Visual Arts</dd><dt>Before</dt><dd>BA Digital Media Arts, Shanghai University</dd><dt>Based</dt><dd>New York</dd></dl>
-        <div class="skills mono up"><span>UI/UX</span><span>Research</span><span>Prototyping</span><span>ESP32</span><span>3D &amp; film</span><span>Game design</span><span>Figma</span><span>Blender</span><span>Unreal</span></div>
+        <p class="small">MFA Interaction Design, School of Visual Arts. BA Digital Media Arts, Shanghai University.</p>
       </div>
     </div>
   </section>
 
   <section class="screen contact" id="contact" data-moon="0.5 0.3 0.24 1" data-moon-sm="0.5 0.28 0.32 1">
-    <span class="tag mono grey"><span class="k">_contact_</span> got a project, a role, or a question?</span>
     <button class="talk" id="talk" type="button" data-cur="Copy">Let’s talk.</button>
     <p class="copied mono up" id="copied" aria-live="polite"></p>
     <div class="links mono up">
@@ -282,10 +261,8 @@ const work=$('#work');
 PROJECTS.forEach((p,i)=>{
   const s=document.createElement('section');s.className='screen proj'+(i%2?' flip':'');s.dataset.moon='pic';s.dataset.phase=p.moon;
   const media=CLIP[p.id]&&!reduce?`<video src="${CLIP[p.id]}" poster="${img(p.hero)}" muted loop playsinline preload="none"></video>`:`<img src="${img(p.hero)}" alt="${p.title}" loading="lazy" style="object-position:${p.pos}">`;
-  s.innerHTML=`<span class="tag mono grey"><span class="k">_work_</span> 0${i+1} / 0${PROJECTS.length}</span>
-    <div class="txt"><span class="mono up o">${p.kind}</span><h3>${p.title}</h3><p class="pitch">${p.pitch}</p>
-      <dl class="mono"><dt>Year</dt><dd>${p.year}</dd><dt>Role</dt><dd>${p.role}</dd><dt>Tools</dt><dd>${p.tools.join(', ')}</dd></dl>
-      <div class="links mono up"><a class="link" href="#${p.id}" data-open>Open project →</a>${WATCH[p.id]?`<a class="link" href="#${p.id}" data-open data-watch>▶ ${WATCH[p.id].label}</a>`:''}</div></div>
+  s.innerHTML=`<div class="txt"><span class="mono grey">0${i+1}</span><h3>${p.title}</h3><p class="pitch">${p.pitch}</p>
+      <div class="links mono up"><a class="link" href="#${p.id}" data-open>View project →</a></div></div>
     <div class="pic" tabindex="0" role="link" aria-label="Open ${p.title}" data-cur="Open" data-open>${media}</div>`;
   s.querySelectorAll('[data-open]').forEach(el=>{
     el.addEventListener('click',e=>{e.preventDefault();openProject(i);if(el.hasAttribute('data-watch'))$('#vwatch')?.click()});
@@ -303,7 +280,7 @@ if(location.hash==='#work')requestAnimationFrame(()=>work.scrollIntoView());
    the cursor pushes grains aside; a click anywhere empty is a big bang. ---------- */
 const Sky=(()=>{
   const cv=$('#sky'),g=cv.getContext('2d');
-  const ORANGE=0xff1f5bff,BLUE=0xffff8062,STAR=0xff9a948f; // ABGR
+  const EDGE=0xff55555a,FAINT=0xff2e2e32,STAR=0xff8e8e8e,STAR2=0xffd6d6d6; // greys (ABGR)
   let W=0,H=0,D=1,data,px,mx=-1e4,my=-1e4,lx=0,ly=0,t=0,boom=0,raf=0;
   const M=[],S=[],BOOM=200;
   // the near side of the real moon (it always shows us the same face): dark seas (maria) and bright craters with rays.
@@ -326,7 +303,7 @@ const Sky=(()=>{
     M.push({x,y,z,alb:albedo([x,y,z]),r:Math.random(),ox:0,oy:0,vx:0,vy:0})}
   // greys from shadowed rock to bright highland, slightly warm
   const SH=[];for(let i=0;i<7;i++){const v=78+i*27;SH.push((0xff<<24|Math.max(0,v-8)<<16|(v-3)<<8|v)>>>0)}
-  for(let i=0;i<(fine?1400:700);i++)S.push({x:Math.random(),y:Math.random(),d:.2+Math.random()*.8,c:Math.random()<.08?ORANGE:Math.random()<.1?BLUE:STAR,tw:Math.random()});
+  for(let i=0;i<(fine?1400:700);i++)S.push({x:Math.random(),y:Math.random(),d:.2+Math.random()*.8,c:Math.random()<.12?STAR2:STAR,tw:Math.random()});
   // where the moon is now, and where it is heading
   const cur={x:.66,y:.4,r:.36,p:.62},tgt={...cur};
   let anchors=[];
@@ -337,17 +314,14 @@ const Sky=(()=>{
         const pr=sec.querySelector('.pic').getBoundingClientRect(),py=pr.top+scrollY+pr.height/2;
         return{c,x:(pr.left+pr.width/2)/innerWidth,y:.5+(py-c)/innerHeight,r:Math.hypot(pr.width,pr.height)*.52/Math.min(innerWidth,innerHeight),p:+sec.dataset.phase,sec}}
       const v=(sm&&sec.dataset.moonSm||sec.dataset.moon).split(' ').map(Number);return{c,x:v[0],y:v[1],r:v[2],p:v[3],sec}});
-    $('#hTot').textContent=String(anchors.length).padStart(2,'0');
   }
   function aim(){ // pick the moon's target from the scroll position
     if(!anchors.length)return;const y=scrollY+innerHeight/2;let i=0;while(i<anchors.length-1&&anchors[i+1].c<=y)i++;
     const a=anchors[i],b=anchors[Math.min(i+1,anchors.length-1)];let k=b.c>a.c?(y-a.c)/(b.c-a.c):0;k=Math.max(0,Math.min(1,k));k=k*k*(3-2*k);
     tgt.x=lerp(a.x,b.x,k);tgt.y=lerp(a.y,b.y,k);tgt.r=lerp(a.r,b.r,k);tgt.p=lerp(a.p,b.p,k);
-    const sec=k<.5?i:i+1;$('#hSec').textContent=String(Math.min(sec,anchors.length-1)+1).padStart(2,'0');
   }
   function size(){D=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D|0;cv.height=H*D|0;cv.style.height=H+'px';
     data=g.createImageData(cv.width,cv.height);px=new Uint32Array(data.data.buffer)}
-  function phaseName(p){return p<.04?'New moon':p<.4?'Crescent':p<.6?'Half moon':p<.96?'Gibbous':'Full moon'}
   function frame(){
     const sm=reduce?1:.07;for(const k in cur)cur[k]=lerp(cur[k],tgt[k],sm);
     if(!reduce)t+=.0012;if(boom>0)boom--;
@@ -375,13 +349,11 @@ const Sky=(()=>{
       let c;
       if(z<=0){if(m.r>.35)continue;c=STAR}                                   // far side, only seen mid-explosion
       else if(lum>.1){if(m.r>Math.pow(lum/.85,2.2)+.03)continue;c=SH[Math.min(6,lum*7.2|0)]} // lit rock: brighter places get more, lighter grains (so the seas show)
-      else if(lum>.03){if(m.r>.4)continue;c=ORANGE}                          // the warm edge of the shadow
-      else if(m.r<.045)c=BLUE;else continue;                                 // faint earthshine
+      else if(lum>.03){if(m.r>.4)continue;c=EDGE}                            // the soft edge of the shadow
+      else if(m.r<.045)c=FAINT;else continue;                                // faint earthshine
       const ix=(hx+m.ox)*D|0,iy=(hy+m.oy)*D|0;if(ix<0||iy<0||ix>=cw-1||iy>=ch-1)continue;
       const q=iy*cw+ix;px[q]=c;if(two){px[q+1]=c;px[q+cw]=c;px[q+cw+1]=c}}
     g.putImageData(data,0,0);
-    $('#hPhase').textContent=phaseName(cur.p);$('#hLit').textContent=Math.round(cur.p*100)+'%';
-    $('#hDist').textContent=Math.round(384400*.36/Math.max(.05,cur.r)).toLocaleString('en-US')+' km';
   }
   const loop=()=>{frame();raf=requestAnimationFrame(loop)};
   function start(){size();measure();aim();Object.assign(cur,tgt);
@@ -398,14 +370,14 @@ const Sky=(()=>{
 document.fonts.ready.then(Sky.start);
 
 // a click on empty space anywhere: big bang
-document.addEventListener('click',e=>{if(e.target.closest('a,button,[data-open],.view')||e.target.closest('#name'))return;Sky.explode(e.clientX,e.clientY)});
+document.addEventListener('click',e=>{if(e.target.closest('a,button,[data-open],.view,#name'))return;Sky.explode(e.clientX,e.clientY)});
 
 /* ---------- 2b. your name, made of moondust you can stir (like stirring ink):
-   moving over it drags the grains along with the cursor and curls them; a click on it drops a puff of orange and blue dust;
+   moving over it drags the grains along with the cursor and curls them; a click on it drops a puff of dust;
    then the name slowly settles back. ---------- */
 const Dust=(()=>{
   const hero=$('.hero'),h1=$('#name'),cv=$('#dust'),g=cv.getContext('2d');
-  const NAME=0xffe9eef0,COL=[0xff1f5bff,0xffff8062,0xffe9eef0]; // ABGR: ice, orange, blue
+  const NAME=0xffe9eef0,COL=[0xffe9eef0,0xffa6a6a6,0xff6c6c6c]; // greys (ABGR)
   let W=0,H=0,D=1,data,px,P=[],raf=0,on=false,lx=null,ly=null;
   function build(){
     D=Math.min(1.5,devicePixelRatio||1);W=hero.offsetWidth;H=hero.offsetHeight;cv.width=W*D|0;cv.height=H*D|0;
@@ -416,7 +388,7 @@ const Dust=(()=>{
     const m=x.measureText(h1.textContent),asc=m.fontBoundingBoxAscent||fs*.9,desc=m.fontBoundingBoxDescent||fs*.25,lh=parseFloat(cs.lineHeight)||fs;
     x.fillStyle='#fff';x.fillText(h1.textContent,r.left-hr.left,r.top-hr.top+(lh-(asc+desc))/2+asc);
     const a=x.getImageData(0,0,W,H).data,st=W<700?1.6:2;
-    for(let y=0;y<H;y+=st)for(let xx=0;xx<W;xx+=st){const yi=y|0,xi=xx|0;if(a[(yi*W+xi)*4+3]>128&&Math.random()<.78){const hx=xx+Math.random()*st,hy=y+Math.random()*st;P.push({hx,hy,x:hx,y:hy,vx:0,vy:0,c:NAME,life:-1})}}
+    for(let y=0;y<H;y+=st)for(let xx=0;xx<W;xx+=st){const yi=y|0,xi=xx|0;if(a[(yi*W+xi)*4+3]>128&&Math.random()<.92){const hx=xx+Math.random()*st,hy=y+Math.random()*st;P.push({hx,hy,x:hx,y:hy,vx:0,vy:0,c:NAME,life:-1})}}
     draw();
   }
   function draw(){px.fill(0);const cw=cv.width,ch=cv.height,two=D>=1.3;
@@ -462,13 +434,13 @@ const riser=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.t
 function openProject(i){
   const p=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length],w=WATCH[p.id];cur=i;
   const media=CLIP[p.id]&&!reduce?`<video src="${CLIP[p.id]}" poster="${img(p.hero)}" autoplay muted loop playsinline></video>`:`<img src="${img(p.hero)}" alt="${p.title}">`;
-  view.innerHTML=`<div class="v-bar mono up"><span><span class="k">_work_</span> 0${i+1} / 0${PROJECTS.length}</span><button id="vclose" type="button">Close ✕</button></div>
-    <div class="v-top"><span class="mono up o">${p.kind}</span><h2 class="v-title">${p.title}</h2>
+  view.innerHTML=`<div class="v-bar mono up"><span class="grey">0${i+1} / 0${PROJECTS.length}</span><button id="vclose" type="button">Close ✕</button></div>
+    <div class="v-top"><span class="mono up grey">${p.kind} · ${p.year}</span><h2 class="v-title">${p.title}</h2>
       <div class="v-info"><div><p class="v-pitch">${p.pitch}</p>
         <div class="v-acts links mono up">${w?`<button id="vwatch" type="button">▶ ${w.label}</button>`:''}<button id="vpages" type="button">Full case study ↓</button></div></div>
-        <dl class="mono"><dt>Year</dt><dd>${p.year}</dd><dt>Role</dt><dd>${p.role}</dd><dt>Tools</dt><dd>${p.tools.join(', ')}</dd></dl></div></div>
+        <dl class="mono"><dt>Role</dt><dd>${p.role}</dd><dt>Tools</dt><dd>${p.tools.join(', ')}</dd></dl></div></div>
     <div class="v-media">${media}</div><div id="vidslot"></div>
-    <div class="v-sec"><div class="lab mono grey"><span class="k">_process_</span> ${p.ads.length} images</div>
+    <div class="v-sec"><div class="lab mono up grey">Process</div>
       <div class="v-grid">${p.ads.map(([k,c])=>`<figure class="rise"><img src="${img(k)}" alt="${c}" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div></div>
     <div id="pageslot"></div>
     <button class="v-next" id="vnext" type="button"><span class="mono up grey">Next project →</span><span class="t">${nx.title}</span></button>`;
@@ -479,7 +451,7 @@ function openProject(i){
   if(w)$('#vwatch').onclick=()=>{$('#vidslot').innerHTML=`<div class="vid"><iframe src="${embed(w)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${w.label}"></iframe></div>`;$('#vwatch').remove();$('#vidslot').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
   $('#vpages').onclick=()=>{const s=$('#pageslot');
     if(!s.innerHTML){const pg=[];for(let n=p.pages[0];n<=p.pages[1];n++)pg.push(`img/pg${String(n).padStart(2,'0')}.webp`);
-      s.className='v-sec';s.innerHTML=`<div class="lab mono grey"><span class="k">_case study_</span> ${pg.length} pages</div><div class="pages">${pg.map((u,k)=>`<img src="${u}" alt="${p.title}, page ${k+1}" loading="lazy">`).join('')}</div>`}
+      s.className='v-sec';s.innerHTML=`<div class="lab mono up grey">Case study</div><div class="pages">${pg.map((u,k)=>`<img src="${u}" alt="${p.title}, page ${k+1}" loading="lazy">`).join('')}</div>`}
     s.scrollIntoView({behavior:reduce?'auto':'smooth'})};
   if(!view.classList.contains('on')){lastFocus=document.activeElement;view.classList.add('on');document.body.style.overflow='hidden'}
   view.setAttribute('aria-label',p.title);$('#vclose').focus({preventScroll:true});
