@@ -2,530 +2,489 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuyue Liu — Interaction Designer</title>
-<meta name="description" content="Yuyue (Marie) Liu, interaction designer in New York (MFA, SVA). Four projects about the human mind: AI pet care, a looping dream film, an AI companion and a narrative game.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Yuyue Liu — Interaction Designer">
-<meta property="og:description" content="Interaction designer in New York. Four projects about the human mind.">
-<meta property="og:url" content="https://marie-6.github.io/portfolio/">
-<meta property="og:image" content="https://marie-6.github.io/portfolio/img/paw_hero.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#042630">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318b8c4'/%3E%3Crect y='20' width='32' height='12' fill='%23ecdfc8'/%3E%3C/svg%3E">
+<meta name="description" content="Yuyue (Marie) Liu, interaction designer in New York. Apps, objects, films and games about how people feel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#042630; --ink:#f2f7f6; --mute:rgba(242,247,246,.6); --acc:#6fe3e6; --navy:#0b3346; --sandc:#ecdfc8;
-  --sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --pad:clamp(18px,3vw,44px); --gap:clamp(14px,2vw,28px);
+  --paper:#f5efe4; --ink:#1d1a17; --soft:#6f675d; --line:#e3d9c8;
+  --red:#ff5b3a; --blue:#4a6cff; --yellow:#ffc93c; --green:#2fb57e; --pink:#ff8fb8;
+  --r:18px;
 }
-*,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;overflow-x:clip}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* the whole page below the water is sand: a texture made in the script (--sand) */
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
-body.lock{overflow:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* a faint dotted grid, like a cutting mat */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(circle,#d8ccb8 1.1px,transparent 1.3px);background-size:26px 26px;opacity:.7}
+a{color:inherit}
 img{display:block;max-width:100%}
-[hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-::selection{background:var(--acc);color:#fff}
-.meta{font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;line-height:1.25}
-.cols{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--gap)}
-.r{text-align:right}
-.hl{color:var(--acc)}
-.lk{transition:opacity .2s}.lk:hover{opacity:.55}
-main,header,.over,.beach{position:relative;z-index:1}
-/* the sea behind the whole page (WebGL) */
-#sea{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none}
+.serif{font-family:Fraunces,Georgia,serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.tag{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--soft)}
 
-/* header: four blocks on the columns, no bar */
-.top{position:fixed;left:0;right:0;top:0;z-index:30;padding:18px var(--pad);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.top.away{transform:translateY(-100%)}
-.top .logo{font-weight:800}
-.top nav{display:flex;gap:18px}
-@media (max-width:860px){.top{grid-template-columns:1fr auto}.top .hide-s{display:none}}
+/* ---------- header ---------- */
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;align-items:center;
+  background:rgba(255,252,246,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:99px;padding:6px;box-shadow:0 6px 24px rgba(60,40,20,.06)}
+header a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:99px;transition:background .2s}
+header a:hover{background:#efe6d6}
+header a.hi{background:var(--ink);color:var(--paper)}
+header a.hi:hover{background:var(--red)}
+header .me{font-family:Fraunces,serif;font-weight:700;font-size:16px}
+@media (max-width:560px){header a.opt{display:none}}
 
-/* hero: your name in deep water; drag the mouse to stir it */
-.hero{position:relative;height:100vh;height:100svh;min-height:600px}
-/* the cursor: a drop of water. It stretches when you move fast, swells into a bubble with a word over things you can open, and leaves ripples on the water */
-@media (pointer:fine){html.cur,html.cur *{cursor:none!important}}
-.cursor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;transition:opacity .2s}
-.cursor .b{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(4,38,48,.3),0 6px 20px rgba(0,20,30,.25);display:flex;align-items:center;justify-content:center;
-  transition:width .4s cubic-bezier(.2,.9,.25,1.2),height .4s cubic-bezier(.2,.9,.25,1.2),margin .4s cubic-bezier(.2,.9,.25,1.2)}
-.cursor .b span{font:600 12px/1 var(--sans);letter-spacing:.02em;text-transform:uppercase;color:var(--bg);opacity:0;transition:opacity .2s;white-space:nowrap}
-.cursor.mid .b{width:40px;height:40px;margin:-20px 0 0 -20px;background:rgba(255,255,255,.25);backdrop-filter:blur(2px)}
-.cursor.big .b{width:88px;height:88px;margin:-44px 0 0 -44px}
-.cursor.big .b span{opacity:1}
-.ring{position:fixed;z-index:39;pointer-events:none;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:1px solid rgba(255,255,255,.7);animation:ring 1.1s cubic-bezier(.2,.6,.3,1) forwards}
-.ring.splash{border-width:1.5px;animation-duration:1.5s}
-@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(4.5);opacity:0}}
-.ring.splash{animation-name:ringb}
-@keyframes ringb{from{transform:scale(1);opacity:1}to{transform:scale(9);opacity:0}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hero .line{position:absolute;z-index:2;left:var(--pad);top:calc(var(--nb,68%) + 34px);margin:0;max-width:30ch;font-size:clamp(18px,1.7vw,26px);line-height:1.25;font-weight:500;letter-spacing:-.015em;pointer-events:none}
-.hero .line b{font-weight:500;color:var(--acc)}
-/* the "Dive in" bubble: takes you down to the work */
-.divein{position:absolute;z-index:2;right:var(--pad);bottom:34px;width:118px;height:118px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  border:1px solid rgba(242,247,246,.55);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),rgba(111,227,230,.06);backdrop-filter:blur(3px);
-  animation:bob 4.5s ease-in-out infinite;transition:background .3s,border-color .3s}
-.divein:hover{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.35),rgba(255,255,255,0) 30%),rgba(111,227,230,.22);border-color:var(--acc)}
-.divein span{font-size:18px;line-height:1}
-@keyframes bob{50%{transform:translateY(-10px)}}
-@media (prefers-reduced-motion:reduce){.divein{animation:none}}
-@media (max-width:860px){.hero .line{max-width:24ch;right:var(--pad)}.divein{width:92px;height:92px;bottom:24px}}
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:80px;position:relative}
+.hi-line{font-size:clamp(18px,2vw,22px);color:var(--soft);margin-bottom:8px}
+.hi-line .wave{display:inline-block;transform-origin:70% 80%;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
+.name{font-family:Fraunces,serif;font-weight:800;font-size:clamp(64px,15.5vw,230px);line-height:.92;letter-spacing:-.035em;
+  user-select:none;-webkit-user-select:none;touch-action:none;white-space:nowrap}
+.name .row{display:block}
+.name .l{display:inline-block;cursor:grab;will-change:transform;position:relative}
+.name .l:active{cursor:grabbing}
+.name .sp{display:inline-block;width:.24em}
+.intro{max-width:620px;font-size:clamp(19px,2.1vw,24px);line-height:1.45;margin-top:28px}
+.chip{display:inline-block;padding:0 .4em;border-radius:.4em;font-weight:600;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.chip:hover{transform:rotate(-4deg) scale(1.08)}
+.c1{background:#ffd9cf}.c2{background:#dce3ff}.c3{background:#ffefc2}.c4{background:#cff1e1}
+.hint{position:absolute;right:clamp(18px,4vw,48px);top:120px;font-family:Fraunces,serif;font-style:italic;font-size:17px;color:var(--soft);
+  transform:rotate(6deg);display:flex;align-items:flex-end;gap:6px}
+.hint svg{width:54px;height:40px}
+@media (max-width:760px){.hint{display:none}}
+.scroll{margin-top:44px;display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;font-size:15px}
+.scroll i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);font-style:normal;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
 
-/* sections */
-.sec{padding:150px var(--pad) 0}
-.lab{margin-bottom:56px}
-.lab>:nth-child(4){text-align:right}
-.split>.c{grid-column:3/5}
-.split+.split{margin-top:70px}
-@media (max-width:860px){.cols{grid-template-columns:1fr 1fr}.lab>:nth-child(n+3){display:none}.split>.c{grid-column:1/3;margin-top:18px}}
+/* ---------- section titles ---------- */
+section{padding:110px 0 40px}
+.h2{font-family:Fraunces,serif;font-weight:700;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.025em}
+.h2 em{font-weight:500;color:var(--red)}
+.sub{color:var(--soft);margin-top:12px;max-width:540px}
+.top-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 
-/* intro statement: words come into focus as you scroll */
-.statement{margin:0;font-weight:600;font-size:clamp(30px,4.8vw,80px);line-height:1;letter-spacing:-.045em;max-width:16em}
-.statement .w{display:inline-block;filter:blur(8px);opacity:.15;transition:filter .6s,opacity .6s}
-.statement .w.on{filter:none;opacity:1}
-@media (prefers-reduced-motion:reduce){.statement .w{filter:none;opacity:1;transition:none}}
+/* ---------- the desk (work) ---------- */
+.btn{appearance:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;
+  padding:10px 18px;border-radius:99px;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px) rotate(-1.5deg)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--red);border-color:var(--red)}
+.desk{position:relative;height:min(820px,max(640px,88vh));margin-top:34px;border-radius:28px;
+  background:#efe5d3;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 0 0 1px var(--line);overflow:hidden;touch-action:pan-y}
+.card{position:absolute;left:0;top:0;width:clamp(240px,24vw,310px);background:#fffdf8;padding:12px 12px 16px;border-radius:6px;
+  box-shadow:0 1px 2px rgba(40,25,10,.12),0 10px 26px rgba(40,25,10,.12);cursor:grab;user-select:none;-webkit-user-select:none;
+  touch-action:none;will-change:transform;transition:box-shadow .25s}
+.card.up{cursor:grabbing;box-shadow:0 2px 4px rgba(40,25,10,.12),0 30px 60px rgba(40,25,10,.22)}
+.card .ph{aspect-ratio:4/3.3;border-radius:3px;overflow:hidden;background:#e9e0cf}
+.card .ph img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.04)}
+.card h3{font-family:Fraunces,serif;font-weight:700;font-size:26px;letter-spacing:-.01em;margin-top:12px;line-height:1.05}
+.card p{font-size:13.5px;color:var(--soft);margin-top:3px}
+.card .tape{position:absolute;top:-12px;left:50%;width:92px;height:26px;transform:translateX(-50%) rotate(-3deg);
+  background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.06);backdrop-filter:blur(1px)}
+.card .num{position:absolute;top:22px;right:22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  font:700 15px Fraunces,serif;color:#fff;transform:rotate(12deg);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.card .open{position:absolute;bottom:16px;right:14px;font-size:12.5px;font-weight:600;opacity:0;transform:translateX(-4px);transition:.25s}
+.card:hover .open{opacity:1;transform:none}
+.note{position:absolute;width:170px;padding:16px 16px 18px;background:var(--yellow);font-family:Fraunces,serif;font-style:italic;font-size:17px;line-height:1.3;
+  box-shadow:0 8px 18px rgba(60,40,10,.15);transform:rotate(-4deg);left:28px;bottom:28px;pointer-events:none}
+.desk.mobile{height:auto;padding:28px 18px;display:grid;gap:34px;background:transparent;box-shadow:none;overflow:visible}
+.desk.mobile .card{position:relative;width:100%;transform:none!important;cursor:pointer}
+.desk.mobile .note{display:none}
 
-/* work: a dive into 3D water. Scrolling moves the camera forward; each project waits at its own depth */
-#dive{position:relative;height:720vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.stage .murk{position:absolute;inset:0;background:#00121a;opacity:0;pointer-events:none}
-.world{position:absolute;inset:0;overflow:hidden}
-.world>*{position:absolute;left:0;top:0;will-change:transform,opacity;transform-origin:50% 50%}
-.o3{visibility:hidden}
-.o3.on{visibility:visible}
-.dv-head{white-space:nowrap;text-align:center}
-.dv-head h3{margin:8px 0 0;font-weight:800;font-size:clamp(56px,10vw,190px);line-height:.82;letter-spacing:-.06em;text-transform:uppercase}
-.dv-pic{width:min(50vw,(100vh - 40vh)*1.6);aspect-ratio:16/10;border-radius:8px;overflow:hidden;box-shadow:0 30px 80px rgba(0,10,15,.5);cursor:pointer}
-.dv-pic img,.dv-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dv-info{width:min(26vw,380px)}
-.dv-info .pitch{margin:0 0 18px;font-size:clamp(18px,1.6vw,24px);line-height:1.2;font-weight:500;letter-spacing:-.015em}
-.dv-info dl{margin:0 0 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
-.dv-info dt{opacity:.55}.dv-info dd{margin:0}
-.dv-info .acts{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.dv-info .acts button{text-transform:uppercase;font-weight:600;letter-spacing:.01em}
-/* specks drifting in the water: they rush past and make the depth visible */
-.sn{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,rgba(220,250,250,.9),rgba(220,250,250,0) 70%);pointer-events:none}
-/* the depth meter */
-.meter{position:absolute;z-index:2;left:var(--pad);top:18vh;bottom:24vh;width:110px}
-.meter .ln{position:absolute;left:6px;top:0;bottom:0;width:1px;background:rgba(242,247,246,.25)}
-.meter .fill{position:absolute;left:6px;top:0;width:1px;background:var(--acc)}
-.meter .tick{position:absolute;left:0;display:flex;align-items:center;gap:10px;transform:translateY(-50%);text-align:left}
-.meter .tick i{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(242,247,246,.6);background:var(--bg);transition:background .3s,border-color .3s}
-.meter .tick span{opacity:.55;transition:opacity .3s}
-.meter .tick.on i{background:var(--acc);border-color:var(--acc)}
-.meter .tick.on span{opacity:1}
-.meter .dot{position:absolute;left:3px;width:7px;height:7px;border-radius:50%;background:#fff;transform:translateY(-50%);box-shadow:0 0 12px #fff}
-@media (max-width:860px){
-  .meter{width:20px;top:22vh;bottom:30vh}.meter .tick span{display:none}
-  .dv-head h3{font-size:14vw}.dv-pic{width:84vw}
-  .dv-info{width:84vw}.dv-info .pitch{font-size:17px;margin-bottom:10px}.dv-info dl{margin-bottom:10px}.dv-info .tools{display:none}
-  .dv-info .acts{flex-direction:row;gap:18px}
-}
+/* ---------- games ---------- */
+.games{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+@media (max-width:820px){.games{grid-template-columns:1fr}}
+.game{display:block;text-decoration:none;background:#fffdf8;border-radius:var(--r);padding:14px;border:1px solid var(--line);
+  transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.game:hover{transform:translateY(-6px) rotate(-.8deg);box-shadow:0 22px 40px rgba(60,40,20,.12)}
+.game:nth-child(2):hover{transform:translateY(-6px) rotate(.8deg)}
+.game .ph{border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#e9e0cf;position:relative}
+.game .ph img{width:100%;height:100%;object-fit:cover}
+.game .play{position:absolute;inset:auto 14px 14px auto;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;padding:9px 16px;border-radius:99px;
+  transform:scale(.8);opacity:0;transition:.3s cubic-bezier(.3,1.6,.5,1)}
+.game:hover .play{transform:none;opacity:1}
+.game .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:16px 6px 4px}
+.game h3{font-family:Fraunces,serif;font-size:28px;font-weight:700;letter-spacing:-.01em}
+.game p{padding:0 6px 6px;color:var(--soft);font-size:15px}
+.game .code{font-size:13px;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.game .code:hover{color:var(--red)}
 
-/* side projects: the two games side by side */
-.glist{display:grid;grid-template-columns:1fr 1fr;gap:40px var(--gap)}
-.g .gshot{display:block;border-radius:8px;overflow:hidden}
-.g .gshot img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s}
-.g .gshot:hover img{transform:scale(1.03)}
-.g .gt{display:block;margin:20px 0 10px;font-weight:800;font-size:clamp(32px,4.2vw,72px);line-height:.88;letter-spacing:-.05em;text-transform:uppercase;transition:color .25s}
-.g .gt:hover{color:var(--acc)}
-.g .gd p{margin:0 0 12px;color:var(--mute);max-width:46ch}
-.g .gd .meta{display:flex;gap:16px}
-@media (max-width:860px){.glist{grid-template-columns:1fr}}
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,6vw,90px);align-items:start;margin-top:30px}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+.about p{font-size:clamp(18px,1.7vw,21px);margin-bottom:18px}
+.stickers{display:flex;flex-wrap:wrap;gap:12px;padding-top:6px}
+.st{padding:10px 18px;border-radius:99px;font-weight:600;font-size:15px;cursor:default;user-select:none;
+  transition:transform .3s cubic-bezier(.3,1.8,.5,1);transform:rotate(var(--rot,0deg))}
+.st:hover{transform:rotate(calc(var(--rot,0deg) * -1)) scale(1.12)}
 
-/* about */
-.bio{max-width:34em}
-.bio p{margin:0 0 18px;font-size:clamp(20px,1.8vw,26px);line-height:1.25;font-weight:500;letter-spacing:-.02em}
-.bio p+p{color:var(--mute)}
-.li{display:flex;justify-content:space-between;gap:20px;font-size:17px;padding:3px 0}
-.li span:last-child{color:var(--mute);text-align:right}
+/* ---------- contact ---------- */
+.contact{padding:140px 0 60px;text-align:center}
+.say{font-family:Fraunces,serif;font-weight:800;font-size:clamp(70px,16vw,220px);line-height:.9;letter-spacing:-.04em;
+  display:inline-block;cursor:pointer;background:none;border:0;color:var(--ink);transition:color .2s}
+.say:hover{color:var(--red)}
+.say span{display:inline-block;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.say:hover span:nth-child(odd){transform:translateY(-10px) rotate(-5deg)}
+.say:hover span:nth-child(even){transform:translateY(6px) rotate(5deg)}
+.copied{height:24px;margin-top:10px;font-weight:600;color:var(--green);opacity:0;transition:opacity .3s}
+.copied.on{opacity:1}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:26px}
+footer{padding:40px 0 50px;text-align:center;color:var(--soft);font-size:14px}
 
-/* contact */
-.big{display:block;margin-top:60px;font-weight:800;font-size:clamp(64px,16.5vw,320px);line-height:.8;letter-spacing:-.07em;text-transform:uppercase;transition:color .25s;white-space:nowrap}
-.big:hover{color:var(--navy)}
-@media (max-width:860px){.big{font-size:14vw}}
-.lead{margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;font-weight:500;letter-spacing:-.02em;max-width:22em}
-.contact-sec{padding-bottom:10vh;padding-top:120px}
-/* the beach: the sea washes up here (drawn by the canvas); the footer sits on the sand */
-.beach{color:var(--navy);padding:26vh var(--pad) 24px}
-.nogl .beach{background:var(--sandc) var(--sand,none) 0 0/256px 256px}
-.foot{row-gap:28px}
-.foot .stack{display:flex;flex-direction:column;gap:4px}
-.foot .stack b{font-weight:600;opacity:.5}
+/* ---------- project sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:100;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(29,26,23,.45);opacity:0;transition:opacity .35s}
+.sheet.show .bg{opacity:1}
+.sheet .panel{position:absolute;left:50%;top:3vh;bottom:0;width:min(1040px,100%);transform:translate(-50%,105%);
+  background:var(--paper);border-radius:26px 26px 0 0;overflow-y:auto;overscroll-behavior:contain;transition:transform .55s cubic-bezier(.2,1,.3,1)}
+.sheet.show .panel{transform:translate(-50%,0)}
+.panel .in{padding:clamp(22px,4vw,54px)}
+.close{position:sticky;top:16px;float:right;margin:16px 16px 0 0;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);
+  font-size:22px;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.close:hover{transform:rotate(90deg);background:var(--red)}
+.p-kind{display:inline-block;padding:5px 12px;border-radius:99px;color:#fff;font-size:13px;font-weight:600}
+.p-title{font-family:Fraunces,serif;font-weight:800;font-size:clamp(48px,8vw,104px);line-height:.95;letter-spacing:-.035em;margin:16px 0 14px}
+.p-pitch{font-size:clamp(19px,2vw,24px);max-width:720px;line-height:1.4}
+.p-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 48px;margin:28px 0}
+@media (max-width:620px){.p-meta{grid-template-columns:1fr 1fr}}
+.p-meta b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:600;margin-bottom:2px}
+.p-hero{border-radius:16px;overflow:hidden;background:#e9e0cf;margin:10px 0 18px}
+.p-hero img,.p-hero video{width:100%;display:block}
+.p-acts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:46px}
+.p-h{font-family:Fraunces,serif;font-weight:700;font-size:30px;margin:10px 0 18px}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:620px){.p-grid{grid-template-columns:1fr}}
+.p-grid figure{background:#fffdf8;padding:10px 10px 12px;border-radius:8px;box-shadow:0 6px 18px rgba(60,40,20,.08)}
+.p-grid figure:nth-child(odd){transform:rotate(-.6deg)}
+.p-grid figure:nth-child(even){transform:rotate(.6deg)}
+.p-grid .im{aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#e9e0cf}
+.p-grid img{width:100%;height:100%;object-fit:cover}
+.p-grid figcaption{font-family:Fraunces,serif;font-style:italic;font-size:16px;margin-top:8px;color:var(--soft)}
+.pages{display:grid;gap:16px;margin-top:20px}
+.pages img{border-radius:10px;width:100%;background:#e9e0cf}
+.p-next{margin-top:56px;padding-top:30px;border-top:1.5px dashed #d6c9b3;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.p-next button{all:unset;cursor:pointer;font-family:Fraunces,serif;font-weight:700;font-size:clamp(28px,4vw,44px);letter-spacing:-.02em}
+.p-next button:hover{color:var(--red)}
+.p-next button:focus-visible,.btn:focus-visible,.say:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;margin-bottom:46px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-
-/* overlays: process pages, full video */
-.btn{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 20px;border-radius:999px;font-weight:600;font-size:13px;text-transform:uppercase;background:var(--ink);color:var(--bg)}
-.btn:hover{background:var(--acc);color:var(--bg)}
-.over{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column}
-.over .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad)}
-.over .bar b{font-weight:800;font-size:22px;letter-spacing:-.03em;text-transform:uppercase;margin-right:14px}
-#proc .pages{flex:1;overflow:auto;padding:10px var(--pad) 60px;display:flex;flex-direction:column;align-items:center;gap:22px}
-#proc .pages img{width:100%;max-width:1500px;height:auto;background:#0b3a46;border-radius:4px}
-#player{background:#062a36;color:#fff}
-#player .btn{background:#fff;color:#062a36}
-#player .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
-#player .frm{width:min(92vw,calc((100vh - 160px)*16/9));aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:6px}
-#player iframe{display:block;width:100%;height:100%;border:0}
-#player .out{margin-top:16px;font-size:13px;opacity:.6}
+/* confetti bits */
+.bit{position:fixed;z-index:200;pointer-events:none;width:10px;height:14px;border-radius:2px}
 </style>
 </head>
 <body>
-<canvas id="sea" aria-hidden="true"></canvas>
 
-<header class="top meta cols" id="top">
-  <a class="logo" href="#home">Yuyue Liu</a>
-  <span class="hide-s"></span>
-  <nav class="hide-s" aria-label="Main"><a class="lk" href="#work">Work</a><a class="lk" href="#games">Side projects</a><a class="lk" href="#about">About</a><a class="lk" data-resume hidden target="_blank" rel="noopener">Résumé</a></nav>
-  <a class="lk r" href="#contact">Let’s talk ↗</a>
+<header>
+  <a class="me" href="#top">Marie</a>
+  <a href="#work">Work</a>
+  <a class="opt" href="#play">Play</a>
+  <a class="opt" href="#about">About</a>
+  <a class="hi" href="#hello">Say hi</a>
 </header>
 
-<main>
-<section class="hero" id="home" aria-label="Intro">
-  <h1 class="sr">Yuyue Liu</h1>
-  <p class="line">Interaction designer in New York, MFA at SVA. I make <b>apps, objects, films and games</b> about how people feel.</p>
-  <a class="divein meta" href="#work" data-cur="Dive">Dive in<span>↓</span></a>
-</section>
-
-<section class="sec" id="intro" aria-label="What I do">
-  <p class="statement" id="statement">I design for the things that are hard to say out loud: an <span class="hl">itch</span> a dog can’t explain, a <span class="hl">dream</span> you can’t wake up from, a <span class="hl">lonely</span> night, and a choice about who to <span class="hl">trust.</span></p>
-</section>
-
-<section id="work" aria-label="Selected work">
-  <div class="sec" style="padding-top:0"></div>
-  <div id="dive"><div class="stage" id="stage"><div class="murk" id="murk"></div><div class="world" id="world"></div><div class="meter meta" id="meter"><div class="ln"></div><div class="fill" id="mfill"></div><div class="dot" id="mdot"></div></div></div></div>
-</section>
-
-<section class="sec" id="games">
-  <div class="lab meta rv">Side projects</div>
-  <div class="glist">
-  <article class="g rv">
-    <a class="gshot" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener" tabindex="-1"><img src="img/game_ott.jpg" alt="Off The Table: a cat's paw reaching across a table in a dark blue room" loading="lazy"></a>
-    <a class="gt" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener">Off The Table</a>
-    <div class="gd"><p>You are a cat. Knock the humans’ nice things off the table, but freeze before anyone opens the door. Mouse, phone as controller, or webcam hand tracking.</p>
-      <div class="meta"><a class="lk" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener">Play ↗</a><a class="lk" href="https://github.com/Marie-6/fun-games/tree/main/off-the-table" target="_blank" rel="noopener">Code ↗</a></div></div>
-  </article>
-  <article class="g rv">
-    <a class="gshot" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener" tabindex="-1"><img src="img/game_pigeons.jpg" alt="Pigeons in New York: a pigeon crossing streets full of taxis and buses, seen from above" loading="lazy"></a>
-    <a class="gt" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener">Pigeons in New York</a>
-    <div class="gd"><p>You are a city pigeon. Cross New York’s streets, from Midtown to Coney Island, without getting squashed. One button, 12 neighborhoods.</p>
-      <div class="meta"><a class="lk" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener">Play ↗</a><a class="lk" href="https://github.com/Marie-6/fun-games/tree/main/pigeons-in-new-york" target="_blank" rel="noopener">Code ↗</a></div></div>
-  </article>
+<main id="top">
+  <div class="wrap hero">
+    <p class="hi-line">Hi, I’m Marie <span class="wave">👋</span></p>
+    <h1 class="name" id="name" aria-label="Yuyue Liu"><span class="row">Yuyue</span><span class="row">Liu.</span></h1>
+    <p class="intro">Interaction designer in New York, MFA at SVA. I make
+      <span class="chip c1">apps</span>, <span class="chip c2">objects</span>, <span class="chip c3">films</span> and <span class="chip c4">games</span>
+      about how people feel.</p>
+    <a class="scroll" href="#work"><i>↓</i> See the work</a>
+    <div class="hint" aria-hidden="true">pull the letters
+      <svg viewBox="0 0 54 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M50 4C38 6 22 14 12 32"/><path d="M8 24l4 9 9-4"/></svg>
+    </div>
   </div>
-</section>
 
-<section class="sec" id="about">
-  <div class="lab meta rv">About</div>
-  <div class="bio rv"><p>I’m Yuyue Liu, but you can call me Marie. I’m an interaction designer working across digital products, physical prototypes and interactive storytelling. My process is research-led: I start from how people actually feel and behave, then turn those insights into experiences that are clear, useful and emotionally resonant.</p>
-      <p>I’m currently pursuing an MFA in Interaction Design at the School of Visual Arts in New York, after studying Digital Media Arts at Shanghai University.</p></div>
-</section>
+  <section id="work">
+    <div class="wrap">
+      <div class="top-row">
+        <div>
+          <h2 class="h2">Selected <em>work</em></h2>
+          <p class="sub">Four projects on my desk. Pick one up, toss it around, click to look closer.</p>
+        </div>
+        <button class="btn" id="tidy" type="button">✦ Tidy up</button>
+      </div>
+      <div class="desk" id="desk">
+        <div class="note">psst… you can throw them</div>
+      </div>
+    </div>
+  </section>
 
-<section class="sec contact-sec" id="contact">
-  <a class="big rv" href="mailto:liuyuyue73@gmail.com">Let’s talk ↗</a>
+  <section id="play">
+    <div class="wrap">
+      <h2 class="h2">Just for <em>fun</em></h2>
+      <p class="sub">Little browser games I made on the side. Go on, they’re short.</p>
+      <div class="games">
+        <a class="game" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener">
+          <div class="ph"><img src="img/game_ott.jpg" alt="Off The Table screenshot" loading="lazy"><span class="play">Play ↗</span></div>
+          <div class="t"><h3>Off The Table</h3><span class="code" data-href="https://github.com/Marie-6/fun-games/tree/main/off-the-table">code</span></div>
+          <p>You are a cat. Knock the humans’ nice things off the table, but freeze before anyone opens the door. Mouse, phone as controller, or webcam hand tracking.</p>
+        </a>
+        <a class="game" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener">
+          <div class="ph"><img src="img/game_pigeons.jpg" alt="Pigeons in New York screenshot" loading="lazy"><span class="play">Play ↗</span></div>
+          <div class="t"><h3>Pigeons in New York</h3><span class="code" data-href="https://github.com/Marie-6/fun-games/tree/main/pigeons-in-new-york">code</span></div>
+          <p>You are a city pigeon. Cross New York’s streets, from Midtown to Coney Island, without getting squashed. One button, 12 neighborhoods.</p>
+        </a>
+      </div>
+    </div>
+  </section>
 
-</section>
+  <section id="about">
+    <div class="wrap">
+      <h2 class="h2">About <em>me</em></h2>
+      <div class="about">
+        <div>
+          <p>I’m Yuyue Liu, but you can call me Marie. I design for the things that are hard to say out loud: an itch a dog can’t explain, a dream you can’t wake up from, a lonely night, a choice about who to trust.</p>
+          <p>I work across digital products, physical prototypes and interactive storytelling. My process is research-led: I start from how people actually feel, then build until it feels right.</p>
+          <p>I’m pursuing an MFA in Interaction Design at the School of Visual Arts in New York, after studying Digital Media Arts at Shanghai University.</p>
+        </div>
+        <div class="stickers" id="stickers"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="hello">
+    <div class="wrap">
+      <p class="tag">Got a project, a role, or just want to chat?</p>
+      <button class="say" id="say" type="button" aria-label="Copy my email address"><span>S</span><span>a</span><span>y</span>&nbsp;<span>h</span><span>i</span><span>!</span></button>
+      <p class="copied" id="copied" aria-live="polite"></p>
+      <div class="links">
+        <a class="btn solid" href="mailto:liuyuyue73@gmail.com">liuyuyue73@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/yuyue-liu-65aa03298/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://www.instagram.com/marie_52lovelu/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn" href="https://www.behance.net/gallery/237248035/Liu-Yuyues-Profile" target="_blank" rel="noopener">Behance</a>
+        <a class="btn" data-resume hidden target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<div class="beach" id="beach">
-  <footer class="foot cols meta" style="grid-template-columns:2fr 1fr 1fr">
-    <div class="stack"><b>E:</b><a class="lk" href="mailto:liuyuyue73@gmail.com" style="text-transform:none">liuyuyue73@gmail.com</a></div>
-    <div class="stack"><a class="lk" href="https://www.linkedin.com/in/yuyue-liu-65aa03298/" target="_blank" rel="noopener">LinkedIn</a><a class="lk" href="https://www.instagram.com/marie_52lovelu/" target="_blank" rel="noopener">Instagram</a><a class="lk" href="https://www.behance.net/gallery/237248035/Liu-Yuyues-Profile" target="_blank" rel="noopener">Behance</a><a class="lk" data-resume hidden target="_blank" rel="noopener">Résumé</a></div>
-    <div class="stack r"><span>©2026 Yuyue Liu</span><a class="lk" href="#home">Back to top ↑</a></div>
-  </footer>
-</div>
+<footer>Made with care (and a lot of coffee) by Yuyue Liu · 2026</footer>
 
-
-
-<div class="over" id="proc" role="dialog" aria-modal="true" aria-labelledby="procTitle" hidden>
-  <div class="bar"><div><b id="procTitle"></b><span class="meta" id="procCount"></span></div><button class="btn" id="procClose">Close ✕</button></div>
-  <div class="pages" id="procPages"></div>
-</div>
-<div class="over" id="player" role="dialog" aria-modal="true" aria-labelledby="playTitle" hidden>
-  <div class="bar"><div><b id="playTitle"></b></div><button class="btn" id="playClose">Close ✕</button></div>
-  <div class="stage"><div class="frm" id="playFrame"></div><a class="out" id="playOut" target="_blank" rel="noopener"></a></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="p-title">
+  <div class="bg" data-close></div>
+  <div class="panel" id="panel"></div>
 </div>
 
 <script>
-/* ===== Settings you can change ===== */
-// Résumé: put the PDF in the repo and set its path (e.g. 'resume.pdf'). Empty = no link shown.
-const RESUME='';
-// Outcome clips: silent loops, 16:10 (e.g. 1440x900). They play behind the project's title. If a file is missing, the still is shown.
-const CLIP={paw:'video/pawskin.mp4',dream:'video/dream.mp4',soft:'video/softmate.mp4',last:'video/laststop.mp4'};
+/* ============ EDIT ME ============ */
+const EMAIL='liuyuyue73@gmail.com';
+const RESUME=''; // e.g. 'resume.pdf'
+// Silent outcome loops. Missing files fall back to the still picture.
+const CLIP={dream:'video/dream.mp4',last:'video/laststop.mp4'};
 // Full videos with sound.
 const WATCH={dream:{label:'Watch the film',kind:'vimeo',id:'1135977814'},last:{label:'Watch the game demo',kind:'youtube',id:'-rif0l59gDg'}};
-// The four projects. hero = the main picture; ads = four process images [image, caption].
 const PROJECTS=[
- {id:'paw',no:'01',title:'PawSkin',kind:'AI pet healthcare',year:'2024–25',role:'UI/UX, space design',
+ {id:'paw',title:'PawSkin',kind:'AI pet healthcare',year:'2024–25',role:'UI/UX, space design',color:'#ff5b3a',
   tools:['Figma','Azure Custom Vision','SketchUp'],pages:[1,9],
   pitch:'An AI tool that helps dog owners catch skin disease early, from a photo to a vet visit.',
   hero:'paw_hero',ads:[['paw_ai','AI scan screen'],['paw_doctor','Online vet, map, store'],['paw_wire','Wireframes'],['paw_space','Clinic floor plan']]},
- {id:'dream',no:'02',title:'The Dream',kind:'3D short film',year:'2025',role:'Director, 3D artist',
+ {id:'dream',title:'The Dream',kind:'3D short film',year:'2025',role:'Director, 3D artist',color:'#4a6cff',
   tools:['Blender','Premiere','Suno'],pages:[10,15],
   pitch:'A 3D short film about a dream that loops: elevator, hallway, elevator, and no way out.',
   hero:'dream_hero',ads:[['dream_board','Storyboard'],['dream_room','The living room'],['dream_spiral','Loop study'],['dream_keys','Keyframes']]},
- {id:'soft',no:'03',title:'SoftMate',kind:'AI companion',year:'2025',role:'Product design, UI/UX, hardware',
+ {id:'soft',title:'SoftMate',kind:'AI companion',year:'2025',role:'Product design, UI/UX, hardware',color:'#e8a400',
   tools:['Figma','ESP32','LLM'],pages:[16,24],
   pitch:'A soft AI companion, app and plush toy, for people who feel most alone late at night.',
   hero:'soft_hero',ads:[['soft_ui','App screens'],['soft_board','ESP32 prototype'],['soft_lofi','Low fidelity'],['soft_poses','Poses']]},
- {id:'last',no:'04',title:'Last Stop',kind:'Narrative game',year:'2025',role:'Narrative and game design',
+ {id:'last',title:'Last Stop',kind:'Narrative game',year:'2025',role:'Narrative and game design',color:'#2fb57e',
   tools:['Unreal Engine','Blender','Figma'],pages:[25,31],
   pitch:'A narrative game set in a desert tavern where strangers must decide who to trust.',
   hero:'last_hero',ads:[['last_chars','The four strangers'],['last_g1','Gameplay'],['last_g4','Endings'],['last_ue','Unreal blueprints']]}
 ];
-/* =================================== */
+const STICKERS=[['Figma','#ffd9cf'],['Blender','#dce3ff'],['Unreal Engine','#cff1e1'],['ESP32','#ffefc2'],['User research','#ffe0ee'],
+  ['Prototyping','#dce3ff'],['Storytelling','#ffd9cf'],['3D','#ffefc2'],['Game design','#cff1e1'],['New York','#ffe0ee'],['Cats & pigeons','#ffefc2']];
+/* ================================= */
 
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine=matchMedia('(pointer: fine)').matches;
 const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const img=k=>`img/${k}.jpg`;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 if(RESUME)document.querySelectorAll('[data-resume]').forEach(a=>{a.href=RESUME;a.hidden=false});
 
-/* ----- sand: a fine grain texture, made once, used for the whole page and the beach under the water ----- */
-const SAND=(()=>{const S=512,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),im=g.createImageData(S,S),d=im.data;
-  // soft blotches (wrap around so the tile repeats without seams)
-  const bl=[];for(let k=0;k<26;k++)bl.push([Math.random()*S,Math.random()*S,40+Math.random()*120,(Math.random()-.5)*4]);
-  for(let y=0;y<S;y++)for(let x=0;x<S;x++){let v=0;for(const [bx,by,r,a] of bl){let dx=Math.abs(x-bx),dy=Math.abs(y-by);dx=Math.min(dx,S-dx);dy=Math.min(dy,S-dy);const q=(dx*dx+dy*dy)/(r*r);if(q<1)v+=a*(1-q)*(1-q)}
-    const n=(Math.random()-.5)*26+v,i=(y*S+x)*4;let R=236+n,G=223+n*.95,B=200+n*.85;
-    const s=Math.random();if(s<.012){R-=55;G-=58;B-=60}else if(s<.02){R+=18;G+=22;B+=30}else if(s<.024){R-=20;G-=35;B-=60}
-    d[i]=R;d[i+1]=G;d[i+2]=B;d[i+3]=255}
-  g.putImageData(im,0,0);document.body.style.setProperty('--sand',`url(${c.toDataURL('image/jpeg',.82)})`);return c})();
-
-const heroEl=$('#home');
-// the header slides away while you scroll down and comes back when you scroll up
-(()=>{const top=$('#top');let last=scrollY;addEventListener('scroll',()=>{const y=scrollY;top.classList.toggle('away',y>last&&y>innerHeight*.6);last=y},{passive:true})})();
-
-
-/* ----- the sea behind the whole page (WebGL).
-   Top: deep water with soft moving light, and your name in it. Drag the mouse and the water (and the name) is pulled along with it.
-   It gets shallower as you scroll, and at the footer it washes up on the sand. ----- */
-(()=>{const cv=$('#sea'),hero=heroEl,beach=$('#beach');
-  const gl=cv.getContext('webgl',{antialias:false});
-  if(!gl){document.documentElement.classList.add('nogl');return}
-  const nm=document.createElement('canvas'),nx=nm.getContext('2d');
-  let W=0,H=0,D=1,FW=0,FH=0,VX,VY,fb,tNm,tFl,tSd,U={},cell=10;
-  function drawName(){const pad=parseFloat(getComputedStyle(hero).paddingLeft)||Math.max(18,Math.min(44,W*.03));
-    nm.width=W*D|0;nm.height=H*D|0;nx.setTransform(D,0,0,D,0,0);nx.fillStyle='#000';nx.fillRect(0,0,W,H);
-    const txt='YUYUE LIU';nx.font='800 100px "Inter Tight", system-ui, sans-serif';const ls=-6;
-    const w100=[...txt].reduce((a,c)=>a+nx.measureText(c).width,0)+ls*(txt.length-1);
-    const side=Math.max(18,Math.min(44,W*.03)),fs=Math.min((W-side*2)/w100*100,H*.42),k=fs/100;
-    nx.font=`800 ${fs}px "Inter Tight", system-ui, sans-serif`;nx.fillStyle='#fff';nx.textBaseline='alphabetic';
-    let x=side;const y=hero.offsetHeight*.46+fs*.36;hero.style.setProperty('--nb',(y+fs*.02)+'px');for(const c of txt){nx.fillText(c,x,y);x+=nx.measureText(c).width+ls*k}
-    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tNm);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,nm)}
-  function size(){D=Math.min(1.25,devicePixelRatio||1);W=innerWidth;H=cv.clientHeight||innerHeight;cv.width=W*D|0;cv.height=H*D|0;gl.viewport(0,0,cv.width,cv.height);
-    FW=Math.ceil(W/cell)+1;FH=Math.ceil(H/cell)+1;VX=new Float32Array(FW*FH);VY=new Float32Array(FW*FH);fb=new Uint8Array(FW*FH*3).fill(128);drawName()}
-  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o};
-  const prog=gl.createProgram();
-  gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
-  gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 uv;uniform sampler2D nm,fl,sd;uniform vec2 res;uniform float t,scroll,shore,heroH;
-    float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-    float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
-    float fbm(vec2 p){return noise(p)*.55+noise(p*2.1)*.28+noise(p*4.3)*.17;}
-    float caustic(vec2 p,float tm){p=mod(p*6.28318,6.28318)-250.;vec2 i=p;float c=1.;
-      for(int n=0;n<5;n++){float tt=tm*(1.-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));
-        c+=1./length(vec2(p.x/(sin(i.x+tt)/.005),p.y/(cos(i.y+tt)/.005)));}
-      c/=5.;c=1.17-pow(c,1.4);return pow(abs(c),8.);}
-    void main(){
-      // the drag: the water is pulled along where the mouse went
-      vec2 f=texture2D(fl,uv).rg-.5;vec2 p=uv-f*vec2(.16,.16*res.x/res.y);
-      float px=p.x*res.x,py=p.y*res.y,docY=py+scroll,m=min(res.x,res.y);
-      // deep water: soft shapes of light drifting through it
-      vec2 P=vec2(px,py+scroll*.35)/m*1.2;
-      vec2 q=vec2(fbm(P+vec2(0.,t*.04)),fbm(P+vec2(5.2,1.3)-t*.035));
-      float v=fbm(P*.9+q*1.9+vec2(t*.02,0.));
-      vec3 col=mix(vec3(.012,.1,.13),vec3(.07,.36,.42),smoothstep(.28,.62,v));
-      col=mix(col,vec3(.6,.86,.86),smoothstep(.56,.86,v)*.8);
-      // the shore near the footer: a wavy edge washing up and back
-      float X=px/res.y;
-      float wob=(.022*sin(X*4.1+1.3)+.012*sin(X*9.7-t*.15)+.018*(fbm(vec2(X*3.,t*.05))-.5))*res.y*.8;
-      float s=shore+wob+(.03*sin(t*.5)+.012*sin(t*1.13))*res.y*.8,base=shore+wob;
-      float dist=s-docY,wet=step(0.,dist);
-      float shallow=1.-smoothstep(0.,res.y*1.4,dist);
-      vec3 sand=texture2D(sd,vec2(px,docY)/256.).rgb;
-      float damp=smoothstep(base+res.y*.05,s,docY)*(1.-wet);sand*=1.-.13*damp;
-      // shallow water: turquoise, with the sand showing through
-      float dd=smoothstep(0.,res.y*.7,dist);
-      vec3 sh=mix(sand,mix(vec3(.62,.92,.86),vec3(.03,.66,.74),dd),mix(.22,.93,dd));
-      vec3 water=mix(col,sh,shallow);
-      // sunlight on the bottom, strongest in the shallows
-      vec2 cp=vec2(px,docY)/m*1.9+f*3.;
-      float k=caustic(cp,t*.35)*.8+caustic(cp*1.45+vec2(3.1,1.7),t*.42)*.4;k=k*k*.9+k*.25;
-      water+=vec3(.9,1.,1.)*clamp(k,0.,1.2)*(.07+.42*shallow);
-      // your name, in the first screen
-      float n=texture2D(nm,vec2(p.x,(py+scroll)/res.y)).r*step(docY,heroH);
-      water=mix(water,vec3(.96,.99,.98),n);
-      col=mix(sand,water,wet);
-      // foam: a bright edge and lacy threads behind it
-      float fn=fbm(vec2(X*18.,docY/res.y*22.)+vec2(t*.06,-t*.1)),e=(docY-s+(fn-.5)*.012*res.y)/(.007*res.y);
-      float edge=exp(-e*e),yy=docY/res.y;
-      float band=smoothstep(-.12*res.y,-.01*res.y,docY-s)*wet,cl=fbm(vec2(X*30.,yy*38.)+vec2(t*.05,-t*.09));
-      float lace=(1.-smoothstep(.0,.07,abs(cl-.5)))*band*(.35+.65*band);
-      float pt=smoothstep(.55,.75,fbm(vec2(X*9.,yy*12.)-t*.04))*smoothstep(-.05*res.y,-.005*res.y,docY-s)*wet;
-      col=mix(col,vec3(.98,1.,1.),clamp(edge*.95+lace*.8+pt*.7,0.,1.));
-      col*=1.-.08*exp(-pow((docY-s-.012*res.y)/(.008*res.y),2.))*(1.-wet);
-      // film grain
-      col+=(hash(gl_FragCoord.xy+fract(t*7.)*91.)-.5)*.07;
-      gl_FragColor=vec4(col,1.);}`));
-  gl.linkProgram(prog);gl.useProgram(prog);
-  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-  const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  const tex=(u,wrap)=>{const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,tx);
-    for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,wrap],[gl.TEXTURE_WRAP_T,wrap]])gl.texParameteri(gl.TEXTURE_2D,k,v);return tx};
-  tNm=tex(0,gl.CLAMP_TO_EDGE);tFl=tex(1,gl.CLAMP_TO_EDGE);tSd=tex(2,gl.REPEAT);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
-  gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,SAND);
-  for(const [k,u] of [['nm',0],['fl',1],['sd',2]])gl.uniform1i(gl.getUniformLocation(prog,k),u);
-  for(const k of ['res','t','scroll','shore','heroH'])U[k]=gl.getUniformLocation(prog,k);
-  size();document.fonts.ready.then(drawName);document.fonts.load('800 100px "Inter Tight"').then(drawName);
-  let rs,lw=innerWidth;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(innerWidth!==lw||!fine){lw=innerWidth;size()}},150)});
-  // stirring the water
-  function push(x,y,dx,dy,r){const gx=x/cell,gy=y/cell;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const X=Math.round(gx+i),Y=Math.round(gy+j);
-    if(X<0||Y<0||X>=FW||Y>=FH)continue;const d=Math.hypot(X-gx,Y-gy)/r;if(d>1)continue;const w=(1-d*d)*(1-d*d),o=Y*FW+X;VX[o]+=dx*w;VY[o]+=dy*w}}
-  let lx=null,ly=null;
-  addEventListener('pointermove',e=>{if(lx!==null){const dx=e.clientX-lx,dy=e.clientY-ly,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/cell));
-    for(let k=1;k<=n;k++)push(lx+dx*k/n,ly+dy*k/n,dx*.02/n*3,dy*.02/n*3,6)}lx=e.clientX;ly=e.clientY},{passive:true});
-  document.addEventListener('pointerleave',()=>{lx=null});
-  hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const x=e.clientX,y=e.clientY,r=9;
-    for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const d=Math.hypot(i,j);if(d<1||d>r)continue;push(x+i*cell,y+j*cell,i/d*.12*(1-d/r),j/d*.12*(1-d/r),1)}});
-  const t0=performance.now();
-  (function step(now){requestAnimationFrame(step);
-    // the drag spreads a little and settles
-    for(let y=1;y<FH-1;y++){let o=y*FW+1;for(let x=1;x<FW-1;x++,o++){
-      VX[o]=(VX[o]*.8+(VX[o-1]+VX[o+1]+VX[o-FW]+VX[o+FW])*.05)*.955;VY[o]=(VY[o]*.8+(VY[o-1]+VY[o+1]+VY[o-FW]+VY[o+FW])*.05)*.955;
-      const a=128+VX[o]*255,b=128+VY[o]*255,k=o*3;fb[k]=a<0?0:a>255?255:a;fb[k+1]=b<0?0:b>255?255:b}}
-    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tFl);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,FW,FH,0,gl.RGB,gl.UNSIGNED_BYTE,fb);
-    const shore=beach.getBoundingClientRect().top+scrollY+H*.1;
-    gl.uniform2f(U.res,W,H);gl.uniform1f(U.t,reduce?8.:(now-t0)/1000);gl.uniform1f(U.scroll,scrollY);gl.uniform1f(U.shore,shore);gl.uniform1f(U.heroH,hero.offsetHeight);
-    gl.drawArrays(gl.TRIANGLE_STRIP,0,4)})(0);
+/* ---------- 1. stretchy letters: drag any letter of the name, it springs back ---------- */
+(()=>{
+  const name=$('#name'),L=[];
+  name.querySelectorAll('.row').forEach(row=>{const t=row.textContent;row.textContent='';
+    for(const ch of t){const s=document.createElement('span');s.className='l';s.textContent=ch;s.setAttribute('aria-hidden','true');row.appendChild(s);
+      L.push({el:s,x:0,y:0,vx:0,vy:0,r:0,vr:0,drag:false})}});
+  let raf=0;
+  const tick=()=>{let moving=false;
+    for(const o of L){if(!o.drag){
+      o.vx+=-o.x*.09;o.vy+=-o.y*.09;o.vr+=-o.r*.09;o.vx*=.82;o.vy*=.82;o.vr*=.82;o.x+=o.vx;o.y+=o.vy;o.r+=o.vr;
+      if(Math.abs(o.x)+Math.abs(o.y)+Math.abs(o.r)+Math.abs(o.vx)+Math.abs(o.vy)>.05)moving=true;else{o.x=o.y=o.r=0}}
+      else moving=true;
+      const st=1+Math.min(.35,Math.hypot(o.x,o.y)/500);
+      o.el.style.transform=`translate(${o.x}px,${o.y}px) rotate(${o.r}deg) scale(${st},${2-st})`}
+    raf=moving?requestAnimationFrame(tick):0};
+  const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  L.forEach((o,i)=>{
+    o.el.addEventListener('pointerdown',e=>{e.preventDefault();o.drag=true;o.el.setPointerCapture(e.pointerId);
+      const sx=e.clientX-o.x,sy=e.clientY-o.y;
+      const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy,d=Math.hypot(dx,dy),k=d?Math.min(d,260)/d:0; // rubber band: resists the further you pull
+        o.x=dx*k*.9;o.y=dy*k*.9;o.r=o.x*.08;
+        // neighbours get tugged a little
+        [-1,1].forEach(n=>{const m=L[i+n];if(m&&!m.drag){m.vx+=(o.x*.25-m.x)*.05;m.vy+=(o.y*.25-m.y)*.05}});go()};
+      const up=()=>{o.drag=false;o.el.removeEventListener('pointermove',mv);o.el.removeEventListener('pointerup',up);o.el.removeEventListener('pointercancel',up);go()};
+      o.el.addEventListener('pointermove',mv);o.el.addEventListener('pointerup',up);o.el.addEventListener('pointercancel',up);go()});
+    // a little hop on hover
+    o.el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!o.drag){o.vy-=7;o.vr+=(Math.random()-.5)*10;go()}});
+  });
+  // say hello on load
+  if(!reduce)L.forEach((o,i)=>setTimeout(()=>{o.vy-=9;go()},300+i*70));
 })();
 
-/* ----- work: a dive into 3D water. Scrolling moves the camera forward along the depth axis;
-   each project waits at its own depth, things grow as you approach and slide past you. ----- */
-(()=>{const dive=$('#dive'),world=$('#world'),N=PROJECTS.length,meter=$('#meter');
-  const G=1900;            // distance between two projects
-  const objs=[];           // everything in the 3D water: {el,x,y,z,kind,i}
-  const add=(el,x,y,z,kind,i)=>{el.classList.add('o3');world.append(el);const o={el,x,y,z,kind,i};objs.push(o);return o};
-  // where things sit around each project, as fractions of the screen (x of width, y of height); z is extra depth
-  const mob=!fine||innerWidth<860;
-  const LAY=mob?{head:[0,-.33,0],pic:[0,-.04,80],info:[0,.29,-40]}:{head:[0,-.31,0],pic:[-.13,.07,90],info:[.32,.2,-40]};
-  const scenes=PROJECTS.map((p,i)=>{const w=WATCH[p.id],Z=(i+.5)*G;
-    const mk=(tag,cls,html)=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e};
-    const head=add(mk('div','dv-head',`<div class="meta">${p.no}/04 · ${p.kind} · ${p.year}</div><h3>${p.title}</h3>`),...LAY.head.slice(0,2),Z+LAY.head[2],'head',i);
-    const pe=mk('div','dv-pic',`<img src="${img(p.hero)}" alt="${p.title}, the finished project" loading="lazy">`);
-    pe.dataset.proc=p.id;pe.setAttribute('role','button');pe.tabIndex=0;pe.setAttribute('aria-label',`See the process for ${p.title}`);
-    const pic=add(pe,...LAY.pic.slice(0,2),Z+LAY.pic[2],'pic',i);
-    const info=add(mk('div','dv-info',`<p class="pitch">${p.pitch}</p>
-        <dl class="meta"><dt>Role</dt><dd>${p.role}</dd><dt class="tools">Tools</dt><dd class="tools">${p.tools.join(', ')}</dd></dl>
-        <div class="acts meta">${w?`<button class="lk" data-watch="${p.id}">${w.label} ▶</button>`:''}<button class="lk" data-proc="${p.id}">See the process →</button></div>`),...LAY.info.slice(0,2),Z+LAY.info[2],'info',i);
-    const tk=document.createElement('button');tk.className='tick meta';tk.style.top=((i+.5)/N*100)+'%';tk.innerHTML=`<i></i><span>−${(i+1)*10} m<br>${p.title}</span>`;
-    tk.setAttribute('aria-label',`Dive to ${p.title}`);tk.onclick=()=>go(i);meter.append(tk);
-    return {p,tk,pic};});
-  // specks in the water, spread through the whole dive
-  const RANGE=N*G+2400,SN=mob?28:50;
-  for(let k=0;k<SN;k++){const e=document.createElement('div');e.className='sn';
-    add(e,(Math.random()-.5)*2.2,(Math.random()-.5)*2.2,Math.random()*RANGE,'sn',-1)}
-  world.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('dv-pic')){e.preventDefault();openProc(e.target.dataset.proc)}});
-  const total=()=>dive.offsetHeight-innerHeight;
-  function go(i){scrollTo({top:dive.offsetTop+(i+.5)/N*total(),behavior:reduce?'auto':'smooth'})}
-  const mfill=$('#mfill'),mdot=$('#mdot'),murk=$('#murk');
-  function clip(o,on){const m=o.pic.el;let v=m.querySelector('video');const src=CLIP[o.p.id];
-    if(on&&!v&&src&&!reduce&&!o.asked){o.asked=1;v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('aria-hidden','true');
-      v.addEventListener('loadeddata',()=>{m.append(v);if(o.playing)v.play().catch(()=>{})},{once:true});v.src=src}
-    o.playing=on;if(v&&v.parentNode){on?v.play().catch(()=>{}):v.pause()}}
-  // the camera: glides toward where the scroll says, and leans a little with the mouse
-  let cam=0;const cx=0,cy=0;
-  (function frame(){requestAnimationFrame(frame);
-    const r=dive.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
-    const W=innerWidth,H=innerHeight,P=clamp(-r.top/total(),0,1)*N,target=P*G;
-    cam=reduce?target:cam+(target-cam)*.12;
-    const F=Math.max(700,H*1.05),camZ=cam-F;  // the camera sits F in front of what it looks at
-    for(const o of objs){let z=o.z;
-      if(o.kind==='sn'){while(z-camZ<20)z+=RANGE;while(z-camZ>RANGE)z-=RANGE;o.z=z}
-      const d=z-camZ;
-      if(d<25||d>F+2600){o.el.classList.remove('on');continue}
-      // as you pass something big, it parts to the sides so you swim between it
-      const side=o.kind==='sn',near=side?0:clamp((F*.93-d)/F,0,1);
-      const ox=o.x*W+Math.sign(o.x)*near*W*.9,oy=o.y*H+Math.sign(o.y||-1)*near*H*.7;
-      const k=F/d,sx=W/2+(ox-cx)*k,sy=H/2+(oy-cy)*k;
-      // far away: fades into the murk. Passing: the big pieces dissolve quickly, bubbles and specks fly right past you
-      let a=d>F?1-(d-F)/2600:side?clamp((d-F*.12)/(F*.3),0,1):clamp((d-F*.5)/(F*.4),0,1);
-      if(o.kind==='info'){a*=clamp(1-Math.abs(P-o.i-.5)*3.2,0,1)}
-      if(o.kind==='sn')a*=.9;
-      if(a<.01){o.el.classList.remove('on');continue}
-      o.el.classList.add('on');
-      o.el.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-50%) scale(${k.toFixed(4)})`;
-      o.el.style.opacity=a.toFixed(3);o.el.style.zIndex=Math.round(100000-d);
-      o.el.style.pointerEvents=(o.kind!=='sn'&&a>.6&&k<1.6)?'auto':'none'}
-    mdot.style.top=(P/N*100)+'%';mfill.style.height=(P/N*100)+'%';murk.style.opacity=(P/N*.5).toFixed(3);
-    scenes.forEach((o,i)=>{o.tk.classList.toggle('on',P>=i+.25);clip(o,Math.abs(P-i-.5)<.4)})})();
-})();
+/* ---------- 2. the desk: polaroids you can drag and throw ---------- */
+const desk=$('#desk'),cards=[];
+let mobile=false;
+function homeSpots(W,H,cw,ch){ // a loose, scattered layout
+  return [[.03,.06,-6],[.32,.52,4],[.58,.02,-3],[.92,.44,7]] // [x, y] as a share of free space, rotation
+    .map(([x,y,r])=>({x:clamp(x*(W-cw),8,W-cw-8),y:clamp(y*(H-ch),8,H-ch-8),r}));
+}
+function tidySpots(W,H,cw,ch){ // a neat row (or 2x2 if it doesn't fit)
+  const per=W>=cw*4+100?4:2,rows=Math.ceil(4/per),gx=(W-per*cw)/(per+1),gy=(H-rows*ch)/(rows+1);
+  return PROJECTS.map((_,i)=>({x:gx+(i%per)*(cw+gx),y:gy+Math.floor(i/per)*(ch+gy),r:0}));
+}
+PROJECTS.forEach((p,i)=>{
+  const el=document.createElement('article');el.className='card';el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',`Open ${p.title}`);
+  el.innerHTML=`<span class="tape"></span><div class="ph"><img src="${img(p.hero)}" alt="" draggable="false"></div>
+    <span class="num" style="background:${p.color}">0${i+1}</span><h3>${p.title}</h3><p>${p.kind} · ${p.year}</p><span class="open">Open →</span>`;
+  desk.appendChild(el);
+  cards.push({el,p,i,x:0,y:0,r:0,vx:0,vy:0,vr:0,tx:null,drag:false});
+});
+let zTop=10,deskRaf=0;
+function layout(spotsFn,animate){
+  mobile=innerWidth<720;desk.classList.toggle('mobile',mobile);
+  if(mobile){cards.forEach(c=>c.el.style.transform='');return}
+  const W=desk.clientWidth,H=desk.clientHeight,cw=cards[0].el.offsetWidth,ch=cards[0].el.offsetHeight;
+  const s=spotsFn(W,H,cw,ch);
+  cards.forEach((c,i)=>{if(animate&&!reduce){c.tx=s[i]}else{c.x=s[i].x;c.y=s[i].y;c.r=s[i].r;c.tx=null;draw(c)}});
+  if(animate)deskGo();
+}
+const draw=c=>{c.el.style.transform=`translate(${c.x}px,${c.y}px) rotate(${c.r}deg)${c.drag?' scale(1.04)':''}`};
+function deskTick(){
+  if(mobile){deskRaf=0;return}
+  const W=desk.clientWidth,H=desk.clientHeight;let moving=false;
+  for(const c of cards){
+    if(c.drag){moving=true;continue}
+    const cw=c.el.offsetWidth,ch=c.el.offsetHeight;
+    if(c.tx){ // gliding to a tidy spot
+      c.x+=(c.tx.x-c.x)*.14;c.y+=(c.tx.y-c.y)*.14;c.r+=(c.tx.r-c.r)*.14;
+      if(Math.abs(c.tx.x-c.x)+Math.abs(c.tx.y-c.y)<.5){c.x=c.tx.x;c.y=c.tx.y;c.r=c.tx.r;c.tx=null}else moving=true;
+    }else if(Math.abs(c.vx)+Math.abs(c.vy)+Math.abs(c.vr)>.05){ // coasting after a throw
+      c.x+=c.vx;c.y+=c.vy;c.r+=c.vr;c.vx*=.93;c.vy*=.93;c.vr*=.9;
+      if(c.x<0){c.x=0;c.vx*=-.6;c.vr+=c.vy*.1}if(c.x>W-cw){c.x=W-cw;c.vx*=-.6;c.vr-=c.vy*.1}
+      if(c.y<0){c.y=0;c.vy*=-.6}if(c.y>H-ch){c.y=H-ch;c.vy*=-.6}
+      c.r=clamp(c.r,-25,25);moving=true;
+    }
+    draw(c);
+  }
+  deskRaf=moving?requestAnimationFrame(deskTick):0;
+}
+const deskGo=()=>{if(!deskRaf)deskRaf=requestAnimationFrame(deskTick)};
+cards.forEach(c=>{
+  const el=c.el;let sx,sy,ox,oy,lx,ly,lt,moved;
+  el.addEventListener('pointerdown',e=>{
+    if(mobile||e.button>0)return;
+    e.preventDefault();el.setPointerCapture(e.pointerId);
+    c.drag=true;c.tx=null;moved=0;el.classList.add('up');el.style.zIndex=++zTop;
+    sx=e.clientX;sy=e.clientY;ox=c.x;oy=c.y;lx=sx;ly=sy;lt=performance.now();c.vx=c.vy=0;draw(c);deskGo();
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!c.drag)return;
+    const W=desk.clientWidth,H=desk.clientHeight,t=performance.now(),dt=Math.max(8,t-lt);
+    c.x=clamp(ox+e.clientX-sx,-40,W-el.offsetWidth+40);c.y=clamp(oy+e.clientY-sy,-40,H-el.offsetHeight+40);
+    c.vx=c.vx*.5+(e.clientX-lx)/dt*16*.5;c.vy=c.vy*.5+(e.clientY-ly)/dt*16*.5;
+    c.r+=(clamp(c.vx*.9,-14,14)-c.r)*.2; // tilts in the direction you drag
+    moved=Math.max(moved,Math.hypot(e.clientX-sx,e.clientY-sy));lx=e.clientX;ly=e.clientY;lt=t;draw(c);
+  });
+  const end=e=>{
+    if(!c.drag)return;c.drag=false;el.classList.remove('up');
+    if(moved<6){c.vx=c.vy=0;draw(c);openProject(c.i);return}
+    if(performance.now()-lt>90){c.vx=c.vy=0} // held still before letting go: no throw
+    c.vr=c.vx*.25;deskGo();
+  };
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.addEventListener('click',()=>{if(mobile)openProject(c.i)});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(c.i)}});
+});
+let tidy=false;
+$('#tidy').addEventListener('click',()=>{tidy=!tidy;$('#tidy').textContent=tidy?'✺ Mess it up':'✦ Tidy up';layout(tidy?tidySpots:homeSpots,true)});
+const startDesk=()=>layout(homeSpots,false);
+addEventListener('load',startDesk);startDesk();
+let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>layout(tidy?tidySpots:homeSpots,false),120)});
 
-/* ----- the cursor: a drop of water ----- */
-(()=>{if(!fine)return;document.documentElement.classList.add('cur');
-  const c=document.createElement('div');c.className='cursor';c.setAttribute('aria-hidden','true');c.innerHTML='<div class="b"><span></span></div>';document.body.append(c);
-  const b=c.firstChild,lab=b.firstChild;
-  let x=-200,y=-200,tx=-200,ty=-200,rx=0,ry=0,lastRing=0;
-  const ring=(x,y,big)=>{if(reduce&&!big)return;const r=document.createElement('div');r.className='ring'+(big?' splash':'');r.style.left=x+'px';r.style.top=y+'px';document.body.append(r);r.addEventListener('animationend',()=>r.remove())};
-  const word=el=>el.dataset.cur||(el.matches('[data-watch]')?'Watch':el.matches('.dv-pic,[data-proc]')?'Open':el.matches('.gshot,.gt')?'Play':el.matches('.big')?'Say hi':'');
-  const look=el=>{const t=el&&el.closest('a,button,[role=button]'),w=t?word(t):'';c.classList.toggle('big',!!w);c.classList.toggle('mid',!!t&&!w);if(w)lab.textContent=w;return t};
-  // the page can scroll under a still cursor, so look again then
-  addEventListener('scroll',()=>look(document.elementFromPoint(tx,ty)),{passive:true});
-  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;c.style.opacity=1;
-    const t=look(e.target);
-    if(!t&&heroEl.contains(e.target)){const now=performance.now();if(now-lastRing>140&&Math.hypot(tx-rx,ty-ry)>6){ring(tx,ty);lastRing=now;rx=tx;ry=ty}}},{passive:true});
-  document.documentElement.addEventListener('pointerleave',()=>c.style.opacity=0);
-  addEventListener('pointerdown',e=>ring(e.clientX,e.clientY,true));
-  (function f(){const nx=x+(tx-x)*.28,ny=y+(ty-y)*.28,vx=nx-x,vy=ny-y;x=nx;y=ny;
-    const sp=Math.min(Math.hypot(vx,vy)/40,.55);c.style.transform=`translate3d(${x}px,${y}px,0)`;
-    b.style.transform=c.classList.contains('big')||c.classList.contains('mid')?'':`rotate(${Math.atan2(vy,vx)}rad) scale(${1+sp},${1-sp*.45})`;
-    requestAnimationFrame(f)})()})();
+/* ---------- 3. project sheet ---------- */
+const sheet=$('#sheet'),panel=$('#panel');let lastFocus=null,cur=-1;
+function embed(w){return w.kind==='vimeo'?`https://player.vimeo.com/video/${w.id}?autoplay=1&dnt=1`:`https://www.youtube-nocookie.com/embed/${w.id}?autoplay=1&rel=0`}
+function openProject(i){
+  const p=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length];cur=i;
+  const range=[];for(let n=p.pages[0];n<=p.pages[1];n++)range.push(`img/pg${String(n).padStart(2,'0')}.webp`);
+  const media=CLIP[p.id]&&!reduce
+    ?`<video src="${CLIP[p.id]}" poster="${img(p.hero)}" autoplay muted loop playsinline></video>`
+    :`<img src="${img(p.hero)}" alt="${p.title}">`;
+  panel.innerHTML=`<button class="close" data-close aria-label="Close">✕</button><div class="in">
+    <span class="p-kind" style="background:${p.color}">${p.kind}</span>
+    <h2 class="p-title" id="p-title">${p.title}</h2>
+    <p class="p-pitch">${p.pitch}</p>
+    <div class="p-meta"><div><b>Year</b>${p.year}</div><div><b>Role</b>${p.role}</div><div><b>Tools</b>${p.tools.join(', ')}</div></div>
+    <div class="p-hero">${media}</div>
+    <div class="p-acts">${WATCH[p.id]?`<button class="btn solid" id="watch" type="button">▶ ${WATCH[p.id].label}</button>`:''}
+      <button class="btn" id="allpages" type="button">See the full case study ↓</button></div>
+    <div id="vidslot"></div>
+    <h3 class="p-h">Behind the scenes</h3>
+    <div class="p-grid">${p.ads.map(([k,cap])=>`<figure><div class="im"><img src="${img(k)}" alt="${cap}" loading="lazy"></div><figcaption>${cap}</figcaption></figure>`).join('')}</div>
+    <div id="pageslot"></div>
+    <div class="p-next"><span class="tag">Next project</span><button type="button" id="next">${nx.title} →</button></div>
+  </div>`;
+  const w=WATCH[p.id];
+  if(w)$('#watch').onclick=()=>{$('#vidslot').innerHTML=`<div class="vid"><iframe src="${embed(w)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${w.label}"></iframe></div>`;$('#watch').remove()};
+  $('#allpages').onclick=()=>{const s=$('#pageslot');
+    if(!s.innerHTML)s.innerHTML=`<h3 class="p-h" style="margin-top:50px">The full case study</h3><div class="pages">${range.map((u,k)=>`<img src="${u}" alt="${p.title}, page ${k+1}" loading="lazy">`).join('')}</div>`;
+    s.scrollIntoView({behavior:reduce?'auto':'smooth'})};
+  $('#next').onclick=()=>{panel.scrollTo({top:0});openProject((i+1)%PROJECTS.length)};
+  panel.scrollTop=0;
+  if(!sheet.classList.contains('on')){lastFocus=document.activeElement;sheet.classList.add('on');document.body.style.overflow='hidden';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('show')))}
+  panel.querySelector('.close').focus({preventScroll:true});
+}
+function closeProject(){
+  sheet.classList.remove('show');document.body.style.overflow='';
+  setTimeout(()=>{sheet.classList.remove('on');panel.innerHTML=''},reduce?0:450);
+  if(lastFocus)lastFocus.focus({preventScroll:true});cur=-1;
+}
+sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeProject()});
+addEventListener('keydown',e=>{if(cur<0)return;
+  if(e.key==='Escape')closeProject();
+  if(e.key==='ArrowRight')openProject((cur+1)%PROJECTS.length);
+  if(e.key==='ArrowLeft')openProject((cur+PROJECTS.length-1)%PROJECTS.length)});
 
-/* ----- statement: words come into focus as you scroll ----- */
-(()=>{const p=$('#statement');
-  const wrap=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(s=>{if(!s)return;if(/^\s+$/.test(s))f.append(s);else{const sp=document.createElement('span');sp.className='w';sp.textContent=s;f.append(sp)}});n.replaceWith(f)}
-    else if(n.classList)n.classList.add('w')};
-  [...p.childNodes].forEach(wrap);const ws=[...p.querySelectorAll('.w')];
-  if(reduce){ws.forEach(w=>w.classList.add('on'));return}
-  const f=()=>{const r=p.getBoundingClientRect(),t=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.25),0,1),n=Math.round(t*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))};
-  addEventListener('scroll',f,{passive:true});f()})();
+/* ---------- 4. game "code" links live inside the card link ---------- */
+document.querySelectorAll('.code').forEach(s=>s.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(s.dataset.href,'_blank','noopener')}));
 
-/* ----- overlays ----- */
-let back=null;
-function openOver(o,focus){back=document.activeElement;o.hidden=false;document.body.classList.add('lock');focus.focus()}
-function closeOver(o){if(o.hidden)return;o.hidden=true;document.body.classList.remove('lock');if(back)back.focus()}
-const proc=$('#proc');
-function openProc(id){const p=PROJECTS.find(x=>x.id===id),[a,b]=p.pages,box=$('#procPages');
-  $('#procTitle').textContent=p.title;$('#procCount').textContent=`Process · ${b-a+1} pages`;box.innerHTML='';
-  for(let i=a;i<=b;i++){const n=String(i).padStart(2,'0');box.insertAdjacentHTML('beforeend',`<img src="img/pg${n}.webp" alt="${p.title}, page ${i-a+1}" loading="lazy" decoding="async">`)}
-  box.scrollTop=0;openOver(proc,$('#procClose'))}
-$('#procClose').onclick=()=>closeOver(proc);
-const player=$('#player');
-function openPlayer(id){const w=WATCH[id],p=PROJECTS.find(x=>x.id===id);
-  const src=w.kind==='vimeo'?`https://player.vimeo.com/video/${w.id}?autoplay=1&title=0&byline=0&portrait=0`:`https://www.youtube-nocookie.com/embed/${w.id}?autoplay=1&rel=0&modestbranding=1`;
-  $('#playTitle').textContent=`${p.title} · ${w.label}`;
-  $('#playFrame').innerHTML=`<iframe src="${src}" title="${p.title}: ${w.label}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-  const out=$('#playOut');out.href=w.kind==='vimeo'?`https://vimeo.com/${w.id}`:`https://www.youtube.com/watch?v=${w.id}`;
-  out.textContent=`Open on ${w.kind==='vimeo'?'Vimeo':'YouTube'} ↗`;openOver(player,$('#playClose'))}
-function closePlayer(){$('#playFrame').innerHTML='';closeOver(player)}
-$('#playClose').onclick=closePlayer;
-document.addEventListener('click',e=>{const w=e.target.closest('[data-watch]'),pr=e.target.closest('[data-proc]');
-  if(w)openPlayer(w.dataset.watch);else if(pr)openProc(pr.dataset.proc)});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!player.hidden)closePlayer();else closeOver(proc)});
+/* ---------- 5. stickers ---------- */
+$('#stickers').innerHTML=STICKERS.map(([t,c])=>`<span class="st" style="background:${c};--rot:${(Math.random()*8-4).toFixed(1)}deg">${t}</span>`).join('');
 
-/* ----- reveal on scroll ----- */
-(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-  document.querySelectorAll('.rv').forEach(e=>io.observe(e))})();
+/* ---------- 6. "Say hi!": copies the email and throws confetti ---------- */
+function confetti(x,y){if(reduce)return;
+  const cols=['#ff5b3a','#4a6cff','#ffc93c','#2fb57e','#ff8fb8'];
+  for(let k=0;k<70;k++){const b=document.createElement('i');b.className='bit';b.style.background=cols[k%cols.length];document.body.appendChild(b);
+    let px=x,py=y,a=Math.random()*Math.PI*2,sp=6+Math.random()*10,vx=Math.cos(a)*sp,vy=Math.sin(a)*sp-8,r=Math.random()*360,vr=(Math.random()-.5)*30,life=0;
+    const f=()=>{vy+=.45;vx*=.98;px+=vx;py+=vy;r+=vr;life++;b.style.transform=`translate(${px}px,${py}px) rotate(${r}deg)`;b.style.opacity=1-life/90;
+      if(life<90)requestAnimationFrame(f);else b.remove()};f()}}
+$('#say').addEventListener('click',e=>{
+  const out=$('#copied'),done=t=>{out.textContent=t;out.classList.add('on');clearTimeout(out._t);out._t=setTimeout(()=>out.classList.remove('on'),2600)};
+  confetti(e.clientX||innerWidth/2,e.clientY||innerHeight/2);
+  (navigator.clipboard?navigator.clipboard.writeText(EMAIL):Promise.reject()).then(()=>done(`Copied ${EMAIL} ✓`),()=>{location.href='mailto:'+EMAIL});
+});
 </script>
 </body>
 </html>
