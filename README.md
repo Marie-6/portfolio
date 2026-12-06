@@ -17,7 +17,7 @@ Full screen, night sky, no boxes or bars, and as few words as possible. One canv
 - **Click the sky** (anywhere empty) or "Let's talk." for a big bang: the moon explodes into a swirling galaxy of grains, then pulls itself back together.
 
 1. Hero — the moon, **Yuyue Liu** in moondust under it, and one line. The name is solid; move over it to stir its grains loose (like stirring ink); click it to drop a puff of dust; it slowly settles back
-2. Statement — "I design for the things that are hard to say out loud…"
+2. Statement — "Making things is how I express myself…"; each word fades in as you scroll past it
 3. Work — one full screen per project: number, title, one line, "View project"; the picture (or outcome clip) beside it
 4. Project view — kind and year, title, pitch, role and tools, the main picture or clip, Watch (embedded), process images, the full case study pages, Next project. Arrow keys flip, Esc closes
 5. Side projects — the two games, with Play and Code
