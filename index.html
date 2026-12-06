@@ -53,21 +53,32 @@ main,header,.over,.beach{position:relative;z-index:1}
 
 /* hero: your name in deep water; drag the mouse to stir it */
 .hero{position:relative;height:100vh;height:100svh;min-height:600px}
-/* the cursor over the water is a little ripple */
-@media (pointer:fine){.hero,.hero *{cursor:none}}
-.rip{position:fixed;left:0;top:0;transform:translate(-100px,-100px);z-index:40;pointer-events:none;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);opacity:0;transition:opacity .25s}
-.rip.on{opacity:1}
+/* the cursor: a drop of water. It stretches when you move fast, swells into a bubble with a word over things you can open, and leaves ripples on the water */
+@media (pointer:fine){html.cur,html.cur *{cursor:none!important}}
+.cursor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;transition:opacity .2s}
+.cursor .b{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(4,38,48,.3),0 6px 20px rgba(0,20,30,.25);display:flex;align-items:center;justify-content:center;
+  transition:width .4s cubic-bezier(.2,.9,.25,1.2),height .4s cubic-bezier(.2,.9,.25,1.2),margin .4s cubic-bezier(.2,.9,.25,1.2)}
+.cursor .b span{font:600 12px/1 var(--sans);letter-spacing:.02em;text-transform:uppercase;color:var(--bg);opacity:0;transition:opacity .2s;white-space:nowrap}
+.cursor.mid .b{width:40px;height:40px;margin:-20px 0 0 -20px;background:rgba(255,255,255,.25);backdrop-filter:blur(2px)}
+.cursor.big .b{width:88px;height:88px;margin:-44px 0 0 -44px}
+.cursor.big .b span{opacity:1}
 .ring{position:fixed;z-index:39;pointer-events:none;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:1px solid rgba(255,255,255,.7);animation:ring 1.1s cubic-bezier(.2,.6,.3,1) forwards}
 .ring.splash{border-width:1.5px;animation-duration:1.5s}
 @keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(4.5);opacity:0}}
 .ring.splash{animation-name:ringb}
 @keyframes ringb{from{transform:scale(1);opacity:1}to{transform:scale(9);opacity:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hero .layer{position:absolute;left:var(--pad);right:var(--pad);z-index:2;pointer-events:none}
-.hero .up{top:70px}
-.hero .up p{grid-column:3;margin:0;max-width:26ch}
-.hero .down{bottom:22px;align-items:end}
-@media (max-width:860px){.hero .up{top:auto;bottom:70px}.hero .up p{grid-column:1/3}.hero .down{grid-template-columns:1fr 1fr}.hero .hide-s{display:none}}
+.hero .line{position:absolute;z-index:2;left:var(--pad);top:calc(var(--nb,68%) + 34px);margin:0;max-width:30ch;font-size:clamp(18px,1.7vw,26px);line-height:1.25;font-weight:500;letter-spacing:-.015em;pointer-events:none}
+.hero .line b{font-weight:500;color:var(--acc)}
+/* the "Dive in" bubble: takes you down to the work */
+.divein{position:absolute;z-index:2;right:var(--pad);bottom:34px;width:118px;height:118px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border:1px solid rgba(242,247,246,.55);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.28),rgba(255,255,255,0) 30%),rgba(111,227,230,.06);backdrop-filter:blur(3px);
+  animation:bob 4.5s ease-in-out infinite;transition:background .3s,border-color .3s}
+.divein:hover{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.35),rgba(255,255,255,0) 30%),rgba(111,227,230,.22);border-color:var(--acc)}
+.divein span{font-size:18px;line-height:1}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.divein{animation:none}}
+@media (max-width:860px){.hero .line{max-width:24ch;right:var(--pad)}.divein{width:92px;height:92px;bottom:24px}}
 
 /* sections */
 .sec{padding:150px var(--pad) 0}
@@ -132,6 +143,7 @@ main,header,.over,.beach{position:relative;z-index:1}
 @media (max-width:860px){.glist{grid-template-columns:1fr}}
 
 /* about */
+.bio{max-width:34em}
 .bio p{margin:0 0 18px;font-size:clamp(20px,1.8vw,26px);line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .bio p+p{color:var(--mute)}
 .li{display:flex;justify-content:space-between;gap:20px;font-size:17px;padding:3px 0}
@@ -142,7 +154,7 @@ main,header,.over,.beach{position:relative;z-index:1}
 .big:hover{color:var(--navy)}
 @media (max-width:860px){.big{font-size:14vw}}
 .lead{margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;font-weight:500;letter-spacing:-.02em;max-width:22em}
-.contact-sec{padding-bottom:10vh}
+.contact-sec{padding-bottom:10vh;padding-top:120px}
 /* the beach: the sea washes up here (drawn by the canvas); the footer sits on the sand */
 .beach{color:var(--navy);padding:26vh var(--pad) 24px}
 .nogl .beach{background:var(--sandc) var(--sand,none) 0 0/256px 256px}
@@ -172,11 +184,10 @@ main,header,.over,.beach{position:relative;z-index:1}
 </head>
 <body>
 <canvas id="sea" aria-hidden="true"></canvas>
-<div class="rip" id="rip" aria-hidden="true"></div>
 
 <header class="top meta cols" id="top">
   <a class="logo" href="#home">Yuyue Liu</a>
-  <span class="hide-s">Interaction designer<br>MFA, SVA</span>
+  <span class="hide-s"></span>
   <nav class="hide-s" aria-label="Main"><a class="lk" href="#work">Work</a><a class="lk" href="#games">Side projects</a><a class="lk" href="#about">About</a><a class="lk" data-resume hidden target="_blank" rel="noopener">Résumé</a></nav>
   <a class="lk r" href="#contact">Let’s talk ↗</a>
 </header>
@@ -184,27 +195,21 @@ main,header,.over,.beach{position:relative;z-index:1}
 <main>
 <section class="hero" id="home" aria-label="Intro">
   <h1 class="sr">Yuyue Liu</h1>
-  <div class="layer up cols meta"><p>I design for the things that are hard to say out loud.</p></div>
-  <div class="layer down cols meta">
-    <span>(Scroll)</span>
-    <span class="hide-s">Interaction design<br>New York <span id="nyc">—</span></span>
-    <span class="hide-s">Open to work<br>2026</span>
-    <span class="r" id="hint">Drag through the water<br>Click to splash</span>
-  </div>
+  <p class="line">Interaction designer in New York, MFA at SVA. I make <b>apps, objects, films and games</b> about how people feel.</p>
+  <a class="divein meta" href="#work" data-cur="Dive">Dive in<span>↓</span></a>
 </section>
 
 <section class="sec" id="intro" aria-label="What I do">
-  <div class="lab cols meta rv"><span>/01</span><span>Intro</span><span>Care, dreams, loneliness, trust</span><span></span></div>
   <p class="statement" id="statement">I design for the things that are hard to say out loud: an <span class="hl">itch</span> a dog can’t explain, a <span class="hl">dream</span> you can’t wake up from, a <span class="hl">lonely</span> night, and a choice about who to <span class="hl">trust.</span></p>
 </section>
 
 <section id="work" aria-label="Selected work">
-  <div class="sec"><div class="lab cols meta rv"><span>/02</span><span>Selected work</span><span>(2024 — 2025)</span><span>04 projects</span></div></div>
+  <div class="sec" style="padding-top:0"></div>
   <div id="dive"><div class="stage" id="stage"><div class="murk" id="murk"></div><div class="world" id="world"></div><div class="meter meta" id="meter"><div class="ln"></div><div class="fill" id="mfill"></div><div class="dot" id="mdot"></div></div></div></div>
 </section>
 
 <section class="sec" id="games">
-  <div class="lab cols meta rv"><span>/03</span><span>Side projects</span><span>Browser games, no download</span><span>(02)</span></div>
+  <div class="lab meta rv">Side projects</div>
   <div class="glist">
   <article class="g rv">
     <a class="gshot" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener" tabindex="-1"><img src="img/game_ott.jpg" alt="Off The Table: a cat's paw reaching across a table in a dark blue room" loading="lazy"></a>
@@ -222,33 +227,22 @@ main,header,.over,.beach{position:relative;z-index:1}
 </section>
 
 <section class="sec" id="about">
-  <div class="split cols rv"><span class="meta">/04</span><span class="meta">About</span>
-    <div class="c bio"><p>I’m Yuyue Liu, but you can call me Marie. I’m an interaction designer working across digital products, physical prototypes and interactive storytelling. My process is research-led: I start from how people actually feel and behave, then turn those insights into experiences that are clear, useful and emotionally resonant.</p>
-      <p>I’m currently pursuing an MFA in Interaction Design at the School of Visual Arts in New York, after studying Digital Media Arts at Shanghai University.</p></div></div>
-  <div class="split cols rv"><span></span><span class="meta">Education</span>
-    <div class="c"><div class="li"><span>MFA Interaction Design, SVA</span><span>New York</span></div><div class="li"><span>Digital Media Arts, Shanghai University</span><span>Shanghai</span></div></div></div>
-  <div class="split cols rv"><span></span><span class="meta">Focus</span>
-    <div class="c"><div class="li"><span>Interaction design</span><span>Products, spaces</span></div><div class="li"><span>UX research</span><span>Interviews, testing</span></div><div class="li"><span>Prototyping</span><span>Arduino, ESP32</span></div><div class="li"><span>3D and real-time media</span><span>Blender, Unreal Engine</span></div></div></div>
-  <div class="split cols rv"><span></span><span class="meta">Tools</span>
-    <div class="c"><div class="li"><span>Figma, Blender, Unreal Engine, Arduino / ESP32, Python</span><span></span></div></div></div>
-  <div class="split cols rv"><span></span><span class="meta">Languages</span>
-    <div class="c"><div class="li"><span>English, Mandarin Chinese</span><span></span></div></div></div>
+  <div class="lab meta rv">About</div>
+  <div class="bio rv"><p>I’m Yuyue Liu, but you can call me Marie. I’m an interaction designer working across digital products, physical prototypes and interactive storytelling. My process is research-led: I start from how people actually feel and behave, then turn those insights into experiences that are clear, useful and emotionally resonant.</p>
+      <p>I’m currently pursuing an MFA in Interaction Design at the School of Visual Arts in New York, after studying Digital Media Arts at Shanghai University.</p></div>
 </section>
 
 <section class="sec contact-sec" id="contact">
-  <div class="split cols rv"><span class="meta">/05</span><span class="meta">Contact</span>
-    <p class="c lead">Got a project in mind? I’m open to internships, full-time roles, collaborations, or just a good conversation about design.</p></div>
   <a class="big rv" href="mailto:liuyuyue73@gmail.com">Let’s talk ↗</a>
 
 </section>
 </main>
 
 <div class="beach" id="beach">
-  <footer class="foot cols meta">
+  <footer class="foot cols meta" style="grid-template-columns:2fr 1fr 1fr">
     <div class="stack"><b>E:</b><a class="lk" href="mailto:liuyuyue73@gmail.com" style="text-transform:none">liuyuyue73@gmail.com</a></div>
-    <div class="stack"><a class="lk" href="#home">Intro</a><a class="lk" href="#work">Work</a><a class="lk" href="#games">Side projects</a><a class="lk" href="#about">About</a></div>
     <div class="stack"><a class="lk" href="https://www.linkedin.com/in/yuyue-liu-65aa03298/" target="_blank" rel="noopener">LinkedIn</a><a class="lk" href="https://www.instagram.com/marie_52lovelu/" target="_blank" rel="noopener">Instagram</a><a class="lk" href="https://www.behance.net/gallery/237248035/Liu-Yuyues-Profile" target="_blank" rel="noopener">Behance</a><a class="lk" data-resume hidden target="_blank" rel="noopener">Résumé</a></div>
-    <div class="stack r"><span>New York <span id="nyc2">—</span></span><span>Shanghai <span id="sha">—</span></span><span>©2026 Yuyue Liu</span><a class="lk" href="#home">Back to top ↑</a></div>
+    <div class="stack r"><span>©2026 Yuyue Liu</span><a class="lk" href="#home">Back to top ↑</a></div>
   </footer>
 </div>
 
@@ -313,10 +307,6 @@ const heroEl=$('#home');
 // the header slides away while you scroll down and comes back when you scroll up
 (()=>{const top=$('#top');let last=scrollY;addEventListener('scroll',()=>{const y=scrollY;top.classList.toggle('away',y>last&&y>innerHeight*.6);last=y},{passive:true})})();
 
-/* ----- clocks ----- */
-function tick(){const f=tz=>new Date().toLocaleTimeString('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'});
-  const ny=f('America/New_York');$('#nyc').textContent=ny;$('#nyc2').textContent=ny;$('#sha').textContent=f('Asia/Shanghai')}
-tick();setInterval(tick,20000);
 
 /* ----- the sea behind the whole page (WebGL).
    Top: deep water with soft moving light, and your name in it. Drag the mouse and the water (and the name) is pulled along with it.
@@ -332,7 +322,7 @@ tick();setInterval(tick,20000);
     const w100=[...txt].reduce((a,c)=>a+nx.measureText(c).width,0)+ls*(txt.length-1);
     const side=Math.max(18,Math.min(44,W*.03)),fs=Math.min((W-side*2)/w100*100,H*.42),k=fs/100;
     nx.font=`800 ${fs}px "Inter Tight", system-ui, sans-serif`;nx.fillStyle='#fff';nx.textBaseline='alphabetic';
-    let x=side;const y=hero.offsetHeight*.5+fs*.36;for(const c of txt){nx.fillText(c,x,y);x+=nx.measureText(c).width+ls*k}
+    let x=side;const y=hero.offsetHeight*.46+fs*.36;hero.style.setProperty('--nb',(y+fs*.02)+'px');for(const c of txt){nx.fillText(c,x,y);x+=nx.measureText(c).width+ls*k}
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tNm);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,nm)}
   function size(){D=Math.min(1.25,devicePixelRatio||1);W=innerWidth;H=cv.clientHeight||innerHeight;cv.width=W*D|0;cv.height=H*D|0;gl.viewport(0,0,cv.width,cv.height);
     FW=Math.ceil(W/cell)+1;FH=Math.ceil(H/cell)+1;VX=new Float32Array(FW*FH);VY=new Float32Array(FW*FH);fb=new Uint8Array(FW*FH*3).fill(128);drawName()}
@@ -418,7 +408,6 @@ tick();setInterval(tick,20000);
     const shore=beach.getBoundingClientRect().top+scrollY+H*.1;
     gl.uniform2f(U.res,W,H);gl.uniform1f(U.t,reduce?8.:(now-t0)/1000);gl.uniform1f(U.scroll,scrollY);gl.uniform1f(U.shore,shore);gl.uniform1f(U.heroH,hero.offsetHeight);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4)})(0);
-  if(!fine)$('#hint').innerHTML='Touch the water<br>to stir it';
 })();
 
 /* ----- work: a dive into 3D water. Scrolling moves the camera forward along the depth axis;
@@ -482,13 +471,25 @@ tick();setInterval(tick,20000);
     scenes.forEach((o,i)=>{o.tk.classList.toggle('on',P>=i+.25);clip(o,Math.abs(P-i-.5)<.4)})})();
 })();
 
-/* ----- the ripple cursor over the water ----- */
-(()=>{if(!fine)return;const hero=heroEl,rip=$('#rip');let lx=0,ly=0,lastRing=0;
+/* ----- the cursor: a drop of water ----- */
+(()=>{if(!fine)return;document.documentElement.classList.add('cur');
+  const c=document.createElement('div');c.className='cursor';c.setAttribute('aria-hidden','true');c.innerHTML='<div class="b"><span></span></div>';document.body.append(c);
+  const b=c.firstChild,lab=b.firstChild;
+  let x=-200,y=-200,tx=-200,ty=-200,rx=0,ry=0,lastRing=0;
   const ring=(x,y,big)=>{if(reduce&&!big)return;const r=document.createElement('div');r.className='ring'+(big?' splash':'');r.style.left=x+'px';r.style.top=y+'px';document.body.append(r);r.addEventListener('animationend',()=>r.remove())};
-  hero.addEventListener('pointermove',e=>{const x=e.clientX,y=e.clientY;rip.style.transform=`translate(${x}px,${y}px)`;rip.classList.add('on');
-    const now=performance.now();if(now-lastRing>140&&Math.hypot(x-lx,y-ly)>6){ring(x,y);lastRing=now;lx=x;ly=y}});
-  hero.addEventListener('pointerleave',()=>rip.classList.remove('on'));
-  hero.addEventListener('pointerdown',e=>{if(!e.target.closest('a,button'))ring(e.clientX,e.clientY,true)})})();
+  const word=el=>el.dataset.cur||(el.matches('[data-watch]')?'Watch':el.matches('.dv-pic,[data-proc]')?'Open':el.matches('.gshot,.gt')?'Play':el.matches('.big')?'Say hi':'');
+  const look=el=>{const t=el&&el.closest('a,button,[role=button]'),w=t?word(t):'';c.classList.toggle('big',!!w);c.classList.toggle('mid',!!t&&!w);if(w)lab.textContent=w;return t};
+  // the page can scroll under a still cursor, so look again then
+  addEventListener('scroll',()=>look(document.elementFromPoint(tx,ty)),{passive:true});
+  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;c.style.opacity=1;
+    const t=look(e.target);
+    if(!t&&heroEl.contains(e.target)){const now=performance.now();if(now-lastRing>140&&Math.hypot(tx-rx,ty-ry)>6){ring(tx,ty);lastRing=now;rx=tx;ry=ty}}},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>c.style.opacity=0);
+  addEventListener('pointerdown',e=>ring(e.clientX,e.clientY,true));
+  (function f(){const nx=x+(tx-x)*.28,ny=y+(ty-y)*.28,vx=nx-x,vy=ny-y;x=nx;y=ny;
+    const sp=Math.min(Math.hypot(vx,vy)/40,.55);c.style.transform=`translate3d(${x}px,${y}px,0)`;
+    b.style.transform=c.classList.contains('big')||c.classList.contains('mid')?'':`rotate(${Math.atan2(vy,vx)}rad) scale(${1+sp},${1-sp*.45})`;
+    requestAnimationFrame(f)})()})();
 
 /* ----- statement: words come into focus as you scroll ----- */
 (()=>{const p=$('#statement');
