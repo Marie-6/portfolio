@@ -20,6 +20,11 @@ Each case's main photo on the wall turns into a looping clip of the result as so
 
 Export as MP4 (H.264), 6–12 s loop, 16:10 (e.g. 1440×900) so it fills the frame, no audio, ideally under 3 MB. A `.gif` works too: change the path in `CLIP` at the top of the script. Until a file exists, the still photo stays.
 
+Current clips: `dream.mp4` (cut from the film on Vimeo) and `laststop.mp4` (cut from the game demo on YouTube). PawSkin and SoftMate still show stills.
+
+## Full videos
+`WATCH` at the top of the script lists the full videos with sound (The Dream on Vimeo, the Last Stop demo on YouTube). Each one adds a "▶ Watch" button to that case's card, which opens the video in a player on the page.
+
 ## Adding the résumé
 Put the PDF in the repo root (e.g. `resume.pdf`) and set `const RESUME='resume.pdf'` in the script. The Résumé links in the hero and contact section then appear.
 

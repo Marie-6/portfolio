@@ -108,6 +108,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #card p{font-size:17px;line-height:1.5;margin:0 0 18px;color:#dcd7c9}
 .open-btn{display:block;width:100%;background:var(--accent);color:#1a0f08;font-weight:600;padding:12px;font-size:17px}
 .open-btn:hover{background:#ec7c3b}
+.open-btn+.open-btn{margin-top:10px}
+.open-btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.open-btn.ghost:hover{background:rgba(255,255,255,.06);border-color:var(--ink)}
+#player{inset:0;z-index:20;background:rgba(5,10,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 20px 24px}
+#player .pframe{width:min(92vw,calc((100vh - 140px)*16/9));aspect-ratio:16/9;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#player iframe{display:block;width:100%;height:100%;border:0}
+#player .pclose{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));right:26px;font-family:var(--type);font-size:13px;letter-spacing:.04em;color:var(--dim)}
+#player .pclose:hover{color:var(--ink)}
+#player .pout{margin-top:16px;font-family:var(--type);font-size:13px;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
+#player .pout:hover{color:var(--ink)}
 #homeBtn{display:block;margin:6px 24px 0;font-size:14px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
 #dossier{inset:0;background:rgba(5,10,10,.88);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px}
 #dossier .closeD{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:26px;font-family:var(--type);font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;z-index:5}
@@ -360,6 +370,11 @@ footer.solid{padding:28px;font-family:var(--type);font-size:12px;color:var(--dim
   <div class="cc-row" id="ccRow"></div>
   <div class="cc-next">Keep scrolling for side projects ↓</div>
 </section>
+<section class="ui hidden" id="player" role="dialog" aria-modal="true" aria-label="Video">
+  <button class="pclose" id="pClose">Close ✕</button>
+  <div class="pframe" id="pFrame"></div>
+  <a class="pout" id="pOut" target="_blank" rel="noopener"></a>
+</section>
 <main id="page">
 <section class="hero" id="top">
   <div class="pre rv">The case files of</div>
@@ -408,6 +423,8 @@ footer.solid{padding:28px;font-family:var(--type);font-size:12px;color:var(--dim
 const IMG = {"paw_products": "img/paw_products.jpg", "last_ue": "img/last_ue.jpg", "soft_board": "img/soft_board.jpg", "paw_dataset": "img/paw_dataset.jpg", "soft_lofi": "img/soft_lofi.jpg", "paw_hero": "img/paw_hero.jpg", "soft_timeline": "img/soft_timeline.jpg", "paw_brand": "img/paw_brand.jpg", "paw_vet": "img/paw_vet.jpg", "paw_doctor": "img/paw_doctor.jpg", "paw_space": "img/paw_space.jpg", "last_rdr": "img/last_rdr.jpg", "paw_poster": "img/paw_poster.jpg", "last_chars": "img/last_chars.jpg", "last_g3": "img/last_g3.jpg", "paw_ia": "img/paw_ia.jpg", "paw_hist": "img/paw_hist.jpg", "dream_board": "img/dream_board.jpg", "dream_inception": "img/dream_inception.jpg", "last_mind": "img/last_mind.jpg", "last_g4": "img/last_g4.jpg", "paw_family": "img/paw_family.jpg", "last_mood": "img/last_mood.jpg", "last_hero": "img/last_hero.jpg", "last_g1": "img/last_g1.jpg", "dream_twist": "img/dream_twist.jpg", "soft_story": "img/soft_story.jpg", "last_wd": "img/last_wd.jpg", "last_hateful": "img/last_hateful.jpg", "dream_research": "img/dream_research.jpg", "paw_wire": "img/paw_wire.jpg", "dream_hero": "img/dream_hero.jpg", "paw_survey": "img/paw_survey.jpg", "soft_ui": "img/soft_ui.jpg", "dream_spiral": "img/dream_spiral.jpg", "soft_poses": "img/soft_poses.jpg", "paw_persona": "img/paw_persona.jpg", "dream_room": "img/dream_room.jpg", "last_story": "img/last_story.jpg", "dream_keys": "img/dream_keys.jpg", "soft_hero": "img/soft_hero.jpg", "dream_corridor": "img/dream_corridor.jpg", "soft_animism": "img/soft_animism.jpg", "last_g2": "img/last_g2.jpg", "soft_klara": "img/soft_klara.jpg", "last_django": "img/last_django.jpg", "dream_paprika": "img/dream_paprika.jpg", "soft_case": "img/soft_case.jpg", "paw_ai": "img/paw_ai.jpg", "pg01": "img/pg01.webp", "pg02": "img/pg02.webp", "pg03": "img/pg03.webp", "pg04": "img/pg04.webp", "pg05": "img/pg05.webp", "pg06": "img/pg06.webp", "pg07": "img/pg07.webp", "pg08": "img/pg08.webp", "pg09": "img/pg09.webp", "pg10": "img/pg10.webp", "pg11": "img/pg11.webp", "pg12": "img/pg12.webp", "pg13": "img/pg13.webp", "pg14": "img/pg14.webp", "pg15": "img/pg15.webp", "pg16": "img/pg16.webp", "pg17": "img/pg17.webp", "pg18": "img/pg18.webp", "pg19": "img/pg19.webp", "pg20": "img/pg20.webp", "pg21": "img/pg21.webp", "pg22": "img/pg22.webp", "pg23": "img/pg23.webp", "pg24": "img/pg24.webp", "pg25": "img/pg25.webp", "pg26": "img/pg26.webp", "pg27": "img/pg27.webp", "pg28": "img/pg28.webp", "pg29": "img/pg29.webp", "pg30": "img/pg30.webp", "pg31": "img/pg31.webp"};
 // Outcome clips: each case's main photo on the wall plays this clip once the file exists.
 // Until then the still photo stays. MP4 (muted, looping) or GIF both work.
+// Full videos with sound, opened from the case card.
+const WATCH={dream:{label:'Watch the film',kind:'vimeo',id:'1135977814'},last:{label:'Watch the game demo',kind:'youtube',id:'-rif0l59gDg'}};
 const CLIP={paw:'video/pawskin.mp4',dream:'video/dream.mp4',soft:'video/softmate.mp4',last:'video/laststop.mp4'};
 // Résumé: put the PDF in the repo and set its path here (e.g. 'resume.pdf'). Empty = no link shown.
 const RESUME='';
@@ -633,8 +650,10 @@ function select(i){
   Object.entries(shades).forEach(([id,s])=>s.classList.toggle('on',id!==c.id));Object.entries(groups).forEach(([id,g])=>g.classList.toggle('active',id===c.id));
   card.innerHTML=`<div class="kicker">${c.kicker}</div><h3>${c.en}</h3><div class="alias">${c.alias}</div>
    <dl><dt>Filed</dt><dd>${c.date}</dd><dt>Role</dt><dd>${c.role}</dd><dt>Tools</dt><dd>${c.tools}</dd></dl>
-   <button class="open-btn" id="openFile">See the process</button>`;
+   ${WATCH[c.id]?`<button class="open-btn" id="watchBtn">▶ ${WATCH[c.id].label}</button>`:''}
+   <button class="open-btn${WATCH[c.id]?' ghost':''}" id="openFile">See the process</button>`;
   card.classList.remove('hidden');document.getElementById('openFile').onclick=()=>openDossier(c);
+  const wb=document.getElementById('watchBtn');if(wb)wb.onclick=()=>openPlayer(c.id);
   moveTo(c.ox+810,c.oy+525,fitCase());
 }
 function overview(){current=-1;activeClip=null;syncClips();[...list.children].forEach(b=>b.setAttribute('aria-current',false));
@@ -778,6 +797,20 @@ const go=y=>scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce
 document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.go);go(a.dataset.go==='work'?segY(-1):t.offsetTop)});
 document.getElementById('homeBtn').onclick=()=>go(0);
 const mast=document.getElementById('mast');mast.style.cursor='pointer';mast.onclick=()=>go(0);
+// full video with sound
+const playerEl=document.getElementById('player');let playerBack=null;
+function openPlayer(id){const w=WATCH[id];if(!w)return;playerBack=document.activeElement;
+  const src=w.kind==='vimeo'?`https://player.vimeo.com/video/${w.id}?autoplay=1&title=0&byline=0&portrait=0`
+    :`https://www.youtube-nocookie.com/embed/${w.id}?autoplay=1&rel=0&modestbranding=1`;
+  document.getElementById('pFrame').innerHTML=`<iframe src="${src}" title="${w.label}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  const out=document.getElementById('pOut');out.href=w.kind==='vimeo'?`https://vimeo.com/${w.id}`:`https://www.youtube.com/watch?v=${w.id}`;
+  out.textContent=`Open on ${w.kind==='vimeo'?'Vimeo':'YouTube'} ↗`;
+  playerEl.classList.remove('hidden');document.body.classList.add('lock');document.getElementById('pClose').focus()}
+function closePlayer(){if(playerEl.classList.contains('hidden'))return;playerEl.classList.add('hidden');document.getElementById('pFrame').innerHTML='';
+  document.body.classList.remove('lock');if(playerBack)playerBack.focus()}
+document.getElementById('pClose').onclick=closePlayer;
+playerEl.addEventListener('click',e=>{if(e.target===playerEl)closePlayer()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!playerEl.classList.contains('hidden')){e.stopImmediatePropagation();closePlayer()}},true);
 // lock page scroll while a file is open
 const _open=openDossier;openDossier=function(c){_open(c);document.body.classList.add('lock')};
 const _close=closeDossier;closeDossier=function(){_close();document.body.classList.remove('lock')};
