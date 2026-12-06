@@ -25,9 +25,9 @@ img{display:block;max-width:100%}
 .o{color:var(--orange)}.b{color:var(--blue)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- header: a strip of frosted glass ---------- */
+/* ---------- header ---------- */
 header{position:fixed;top:12px;left:var(--pad);right:var(--pad);z-index:60;display:flex;justify-content:space-between;align-items:center;
-  padding:10px 12px 10px 18px;border-radius:14px;background:rgba(244,243,239,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  padding:10px 12px 10px 18px;border-radius:14px;background:rgba(244,243,239,.94);
   border:1px solid rgba(255,255,255,.6);box-shadow:0 4px 30px rgba(0,0,0,.04)}
 header nav{display:flex;gap:6px}
 header nav a{padding:7px 12px;border-radius:9px;transition:background .25s,color .25s}
@@ -36,11 +36,11 @@ header nav a.hi{background:var(--orange);color:#fff}
 header nav a.hi:hover{background:var(--blue)}
 @media (max-width:560px){header nav a.opt{display:none}}
 
-/* ---------- hero: a big glass panel with your name on it ---------- */
+/* ---------- hero: your name in sand ---------- */
 .hero.panel{margin-top:84px}
-.hero .glass{min-height:max(520px,calc(100svh - 84px - var(--pad)));display:flex;flex-direction:column;justify-content:space-between;gap:30px}
-.hero .top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.hero h1{font-size:clamp(76px,16.5vw,290px);font-weight:600;letter-spacing:-.06em;line-height:.85;margin-left:-.04em}
+.hero .inner{min-height:max(520px,calc(100svh - 84px - var(--pad)));display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.hero .top{pointer-events:none;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero h1{color:transparent;user-select:none;font-size:clamp(76px,16.5vw,290px);font-weight:600;letter-spacing:-.06em;line-height:.85;margin-left:-.04em}
 .hero .bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .hero .bottom p{max-width:470px;font-size:clamp(18px,1.7vw,22px);line-height:1.4}
 .down i{display:inline-block;animation:bob 1.8s ease-in-out infinite;font-style:normal}
@@ -53,12 +53,12 @@ header nav a.hi:hover{background:var(--blue)}
 #work{padding-top:120px}
 .stack{display:grid;gap:var(--pad)}
 .proj{cursor:pointer}
-.proj .glass{display:grid;grid-template-columns:repeat(12,1fr);gap:28px var(--pad);min-height:min(82vh,760px);align-items:center}
+.proj .inner{display:grid;grid-template-columns:repeat(12,1fr);gap:28px var(--pad);min-height:min(82vh,760px);align-items:center}
 .proj .txt{grid-column:1/span 5;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
 .proj .pic{grid-column:6/-1;position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:12px;background:#e7e5df;box-shadow:0 30px 70px -30px rgba(18,18,18,.35)}
 .proj.flip .txt{grid-column:8/-1;grid-row:1}
 .proj.flip .pic{grid-column:1/span 7;grid-row:1}
-@media (max-width:860px){.proj .txt,.proj .pic,.proj.flip .txt,.proj.flip .pic{grid-column:1/-1;grid-row:auto}.proj .glass{min-height:0;grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.proj .txt,.proj .pic,.proj.flip .txt,.proj.flip .pic{grid-column:1/-1;grid-row:auto}.proj .inner{min-height:0;grid-template-columns:minmax(0,1fr)}}
 .proj .pic img,.proj .pic video{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .proj:hover .pic img,.proj:hover .pic video{transform:scale(1.03)}
 .proj .no{font:500 15px "IBM Plex Mono",monospace;color:var(--orange)}
@@ -77,11 +77,11 @@ header nav a.hi:hover{background:var(--blue)}
 .game .pic{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:12px;background:#e7e5df;box-shadow:0 24px 50px -26px rgba(18,18,18,.35)}
 .game .pic img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .game:hover .pic img{transform:scale(1.03)}
-.glassbtn{position:absolute;left:50%;bottom:18px;transform:translate(-50%,12px);opacity:0;padding:11px 20px;border-radius:99px;color:var(--ink);
-  background:rgba(255,255,255,.45);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(255,255,255,.7);
+.playbtn{position:absolute;left:50%;bottom:18px;transform:translate(-50%,12px);opacity:0;padding:11px 20px;border-radius:99px;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);
   transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
-.game:hover .glassbtn{opacity:1;transform:translate(-50%,0)}
-@media (hover:none){.glassbtn{opacity:1;transform:translate(-50%,0)}}
+.game:hover .playbtn{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.playbtn{opacity:1;transform:translate(-50%,0)}}
 .game .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px}
 .game h3{font-size:clamp(30px,3.4vw,50px);font-weight:600;letter-spacing:-.045em;line-height:1}
 .game p{margin-top:8px;max-width:520px}
@@ -98,15 +98,12 @@ header nav a.hi:hover{background:var(--blue)}
 .skills{display:flex;flex-wrap:wrap;gap:8px}
 .skills span{padding:9px 15px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8)}
 
-/* ---------- frosted-glass panels: colour moves behind the glass, the content sits sharp on top ---------- */
-.panel{position:relative;margin:0 var(--pad);border-radius:22px;overflow:hidden;background:#e9e8e3;isolation:isolate}
-.blob{position:absolute;width:46vmin;height:56vmin;border-radius:50%;filter:blur(28px);left:0;top:0;will-change:transform;pointer-events:none}
-.blob.o1{background:radial-gradient(closest-side,var(--orange),rgba(255,91,31,.65) 55%,transparent)}
-.blob.b1{background:radial-gradient(closest-side,var(--blue),rgba(47,84,255,.6) 55%,transparent);width:40vmin;height:40vmin}
-.glass{position:relative;z-index:1;padding:clamp(22px,4vw,48px);
-  background:rgba(244,243,239,.28);backdrop-filter:blur(36px) saturate(1.3);-webkit-backdrop-filter:blur(36px) saturate(1.3)}
+/* ---------- sand panels: orange and blue sand drifts behind the content; the content sits sharp on top ---------- */
+.panel{position:relative;margin:0 var(--pad);border-radius:22px;overflow:hidden;background:#eeede7;isolation:isolate}
+.panel>canvas.sand{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.inner{position:relative;z-index:1;padding:clamp(22px,4vw,48px)}
 .contact{margin-top:clamp(110px,14vw,170px)}
-.contact .glass{min-height:max(460px,min(78vh,720px));display:flex;flex-direction:column;justify-content:space-between}
+.contact .inner{min-height:max(460px,min(78vh,720px));display:flex;flex-direction:column;justify-content:space-between}
 .talk{all:unset;cursor:pointer;font-size:clamp(68px,13vw,210px);font-weight:600;letter-spacing:-.055em;line-height:.88}
 .talk:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
@@ -129,7 +126,7 @@ footer{display:flex;justify-content:space-between;padding:26px var(--pad) 34px;c
   transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
 .view.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .v-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);
-  background:rgba(244,243,239,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  background:rgba(244,243,239,.94)}
 .v-bar button{all:unset;cursor:pointer;padding:8px 14px;border-radius:9px;background:var(--ink);color:var(--paper)}
 .v-bar button:hover{background:var(--orange)}
 .v-bar button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
@@ -178,8 +175,8 @@ footer{display:flex;justify-content:space-between;padding:26px var(--pad) 34px;c
 
 <main id="top">
   <section class="hero panel" id="hero">
-    <div class="glass">
-      <div class="top mono"><span>Interaction designer</span><span class="grey">New York · MFA at SVA</span></div>
+    <div class="inner">
+      <div class="top mono"><span>Interaction designer · New York · MFA at SVA</span><span class="grey" id="hint">Click anywhere — big bang ✺</span></div>
       <h1>Yuyue Liu</h1>
       <div class="bottom">
         <p>I make <span class="o">apps, objects,</span> <span class="b">films and games</span> about how people feel.</p>
@@ -195,14 +192,14 @@ footer{display:flex;justify-content:space-between;padding:26px var(--pad) 34px;c
 
   <section id="play" style="padding-top:20px">
     <div class="head"><span class="mono">Side projects</span><span class="mono grey">Play in the browser</span></div>
-    <div class="panel"><div class="glass"><div class="games">
+    <div class="panel"><div class="inner"><div class="games">
       <a class="game" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener" data-cur="Play">
-        <div class="pic"><img src="img/game_ott.jpg" alt="Off The Table screenshot" loading="lazy"><span class="glassbtn mono">Play ↗</span></div>
+        <div class="pic"><img src="img/game_ott.jpg" alt="Off The Table screenshot" loading="lazy"><span class="playbtn mono">Play ↗</span></div>
         <div class="row"><h3>Off The Table</h3><span class="code mono grey" data-href="https://github.com/Marie-6/fun-games/tree/main/off-the-table">Code</span></div>
         <p>You are a cat. Knock the humans’ nice things off the table, but freeze before anyone opens the door.</p>
       </a>
       <a class="game" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener" data-cur="Play">
-        <div class="pic"><img src="img/game_pigeons.jpg" alt="Pigeons in New York screenshot" loading="lazy"><span class="glassbtn mono">Play ↗</span></div>
+        <div class="pic"><img src="img/game_pigeons.jpg" alt="Pigeons in New York screenshot" loading="lazy"><span class="playbtn mono">Play ↗</span></div>
         <div class="row"><h3>Pigeons in New York</h3><span class="code mono grey" data-href="https://github.com/Marie-6/fun-games/tree/main/pigeons-in-new-york">Code</span></div>
         <p>You are a city pigeon. Cross New York’s streets, from Midtown to Coney Island, without getting squashed.</p>
       </a>
@@ -211,7 +208,7 @@ footer{display:flex;justify-content:space-between;padding:26px var(--pad) 34px;c
 
   <section id="about" style="padding-top:140px">
     <div class="head"><span class="mono">About</span><span class="mono grey">New York · Shanghai</span></div>
-    <div class="panel"><div class="glass"><div class="about">
+    <div class="panel"><div class="inner"><div class="about">
       <div>
         <p>I’m Yuyue Liu, but you can call me Marie. I design for the things that are hard to say out loud: an <span class="o">itch</span> a dog can’t explain, a <span class="b">dream</span> you can’t wake up from, a lonely night, a choice about who to trust.</p>
         <p class="small">I work across digital products, physical prototypes and interactive storytelling, and start from research into how people actually feel.</p>
@@ -224,7 +221,7 @@ footer{display:flex;justify-content:space-between;padding:26px var(--pad) 34px;c
   </section>
 
   <section class="contact panel" id="contact">
-    <div class="glass">
+    <div class="inner">
       <span class="mono">Contact — got a project, a role, or a question?</span>
       <div>
         <button class="talk" id="talk" type="button" data-cur="Copy">Let’s talk</button>
@@ -284,7 +281,7 @@ const list=$('#list');
 PROJECTS.forEach((p,i)=>{
   const a=document.createElement('article');a.className='proj panel'+(i%2?' flip':'');a.tabIndex=0;a.setAttribute('role','link');a.setAttribute('aria-label',`Open ${p.title}`);a.dataset.cur='Open';
   const media=CLIP[p.id]&&!reduce?`<video src="${CLIP[p.id]}" poster="${img(p.hero)}" muted loop playsinline preload="none"></video>`:`<img src="${img(p.hero)}" alt="${p.title}" loading="lazy" style="object-position:${p.pos}">`;
-  a.innerHTML=`<div class="glass"><div class="txt"><div><span class="no">0${i+1} — ${p.kind}</span><h3>${p.title}</h3><p class="pitch">${p.pitch}</p></div>
+  a.innerHTML=`<div class="inner"><div class="txt"><div><span class="no">0${i+1} — ${p.kind}</span><h3>${p.title}</h3><p class="pitch">${p.pitch}</p></div>
     <div><dl><dt>Year</dt><dd>${p.year}</dd><dt>Role</dt><dd>${p.role}</dd><dt>Tools</dt><dd>${p.tools.join(', ')}</dd></dl>
     <div class="links mono"><a class="go" href="#${p.id}">Open project →</a>${WATCH[p.id]?`<a href="#${p.id}" data-watch>▶ ${WATCH[p.id].label}</a>`:''}</div></div></div>
     <div class="pic">${media}</div></div>`;
@@ -296,28 +293,86 @@ const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIn
 list.querySelectorAll('video').forEach(v=>vio.observe(v));
 document.querySelectorAll('.code').forEach(s=>s.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(s.dataset.href,'_blank','noopener')}));
 
-/* ---------- 4. glass panels: colour behind frosted glass; the orange follows you like a hand on the glass, the blue drifts away ---------- */
-function glassPanel(sec,hx,hy,ph){
-  sec.insertAdjacentHTML('afterbegin','<div class="blob o1"></div><div class="blob b1"></div>');
-  const bo=sec.querySelector('.o1'),bb=sec.querySelector('.b1');
-  let tx=hx,ty=hy,ox=hx,oy=hy,bx=1-hx,by=1-hy,t=ph,raf=0,on=false,hover=false;
-  sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;hover=true});
-  sec.addEventListener('pointerleave',()=>hover=false);
-  function place(){const w=sec.offsetWidth,h=sec.offsetHeight;
-    bo.style.transform=`translate(${ox*w-bo.offsetWidth/2}px,${oy*h-bo.offsetHeight/2}px)`;
-    bb.style.transform=`translate(${bx*w-bb.offsetWidth/2}px,${by*h-bb.offsetHeight/2}px)`}
-  function tick(){t+=.008;
-    if(!hover){tx=hx+Math.sin(t*1.3)*.2;ty=hy+Math.cos(t)*.18}
-    ox+=(tx-ox)*.06;oy+=(ty-oy)*.06;bx+=((1-ox)*.9+.05+Math.sin(t*2)*.05-bx)*.03;by+=((1-oy)*.8+.1-by)*.03;
-    place();raf=on?requestAnimationFrame(tick):0}
-  place();
+/* ---------- 4. sand panels.
+   Every panel is filled with grains of sand: an orange cloud that follows your mouse, a blue one that drifts away from it, and loose dust.
+   The pointer pushes grains aside. explode() sends every grain flying out like a big bang; they swirl like a galaxy, then fall back into place. ---------- */
+const INK=0xff121212,BLUE=0xffff542f,ORANGE=0xff1f5bff; // colours written straight into pixels (ABGR)
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const BOOM=170; // frames an explosion lasts
+function sandPanel(sec,{ox=.7,oy=.45,ph=0,text=null,density=1}={}){
+  const cv=document.createElement('canvas');cv.className='sand';cv.setAttribute('aria-hidden','true');sec.prepend(cv);
+  const g=cv.getContext('2d');
+  let W=0,H=0,D=1,data,px,P=[],mx=-1e4,my=-1e4,hover=false,t=ph,raf=0,on=false,boom=0,bxp=0,byp=0;
+  let tx=ox,ty=oy,cx=ox,cy=oy,bx=1-ox,by=1-oy; // cloud centres, 0..1 of the panel
+  function build(){
+    const w=sec.offsetWidth,h=sec.offsetHeight;if(!w||!h)return;
+    D=Math.min(2,devicePixelRatio||1);W=w;H=h;cv.width=W*D|0;cv.height=H*D|0;
+    data=g.createImageData(cv.width,cv.height);px=new Uint32Array(data.data.buffer);P=[];
+    const S=Math.min(W,H),n=Math.min(12000,Math.max(3000,W*H/90))*density|0;
+    for(let i=0;i<n;i++){const k=i/n,grp=k<.47?0:k<.88?1:2,p={g:grp,vx:0,vy:0};
+      if(grp===0){p.c=ORANGE;p.dx=gauss()*S*.15;p.dy=gauss()*S*.19}
+      else if(grp===1){p.c=BLUE;p.dx=gauss()*S*.14;p.dy=gauss()*S*.14}
+      else{const r=Math.random();p.c=r<.5?INK:r<.75?ORANGE:BLUE;p.hx=Math.random()*W;p.hy=Math.random()*H}
+      P.push(p)}
+    if(text)text(W,H,(x,y)=>P.push({g:3,hx:x,hy:y,c:INK,vx:0,vy:0}));
+    homes(1);for(const p of P){p.x=p.hx;p.y=p.hy}draw();
+  }
+  function homes(br){const oX=cx*W,oY=cy*H,bX=bx*W,bY=by*H,b2=2-br;
+    for(const p of P){if(p.g===0){p.hx=oX+p.dx*br;p.hy=oY+p.dy*br}else if(p.g===1){p.hx=bX+p.dx*b2;p.hy=bY+p.dy*b2}}}
+  function draw(){px.fill(0);const cw=cv.width,ch=cv.height,two=D>=2;
+    for(const p of P){const ix=p.x*D|0,iy=p.y*D|0;if(ix<0||iy<0||ix>=cw-1||iy>=ch-1)continue;const q=iy*cw+ix;px[q]=p.c;if(two){px[q+1]=p.c;px[q+cw]=p.c}}
+    g.putImageData(data,0,0)}
+  function tick(){
+    t+=.008;
+    if(!hover){tx=ox+Math.sin(t*1.3)*.2;ty=oy+Math.cos(t)*.18}
+    cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;bx+=((1-cx)*.9+.05+Math.sin(t*2)*.05-bx)*.03;by+=((1-cy)*.8+.1-by)*.03;
+    homes(1+Math.sin(t*3)*.03);
+    if(boom>0)boom--;
+    const b=boom/BOOM,k=.035*(1-b)**3,damp=.88+.1*b,R=Math.max(60,Math.min(W,H)*.14),R2=R*R;
+    for(const p of P){
+      const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;
+      if(d2<R2){const d=Math.sqrt(d2)||1,f=(1-d/R)**2*6;p.vx+=dx/d*f+(Math.random()-.5);p.vy+=dy/d*f+(Math.random()-.5)}
+      if(b>0){const ex=p.x-bxp,ey=p.y-byp,ed=Math.hypot(ex,ey)||1;p.vx+=-ey/ed*.12*b;p.vy+=ex/ed*.12*b} // galaxy swirl
+      p.vx+=(p.hx-p.x)*k;p.vy+=(p.hy-p.y)*k;p.vx*=damp;p.vy*=damp;p.x+=p.vx;p.y+=p.vy}
+    draw();raf=on?requestAnimationFrame(tick):0}
+  const api={
+    explode(x,y){if(reduce)return;bxp=x;byp=y;boom=BOOM;
+      for(const p of P){const ex=p.x-x,ey=p.y-y,ed=Math.hypot(ex,ey)||1,sp=4+Math.random()*16;
+        p.vx+=ex/ed*sp-ey/ed*sp*.5;p.vy+=ey/ed*sp+ex/ed*sp*.5}
+      if(!raf&&on)raf=requestAnimationFrame(tick)}};
+  sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;tx=mx/r.width;ty=my/r.height;hover=true});
+  sec.addEventListener('pointerleave',()=>{hover=false;mx=my=-1e4});
   new IntersectionObserver(([e])=>{on=e.isIntersecting&&!reduce;if(on&&!raf)raf=requestAnimationFrame(tick)}).observe(sec);
+  // rebuild when the panel changes size (pictures loading, window resizing)
+  let rt;new ResizeObserver(()=>{if(Math.abs(sec.offsetWidth-W)>2||Math.abs(sec.offsetHeight-H)>2){clearTimeout(rt);rt=setTimeout(build,120)}}).observe(sec);
+  build();
+  return api;
 }
-// in the work list the orange glows behind the picture
-document.querySelectorAll('.proj').forEach((s,i)=>glassPanel(s,i%2?.3:.72,.45,i*1.7));
-document.querySelectorAll('.panel:not(.proj)').forEach((s,i)=>glassPanel(s,.35,.45,i*2.3+.5));
-$('#talk').addEventListener('click',()=>{const o=$('#copied');
-  (navigator.clipboard?navigator.clipboard.writeText(EMAIL):Promise.reject()).then(()=>{o.textContent='Copied: '+EMAIL;o.classList.add('on');clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove('on'),2800)},()=>location.href='mailto:'+EMAIL)});
+// put a grain wherever the letters of an element are, by drawing its text off screen
+function textGrains(el,sec){return(W,H,add)=>{
+  const r=el.getBoundingClientRect(),sr=sec.getBoundingClientRect(),cs=getComputedStyle(el),fs=parseFloat(cs.fontSize);
+  const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d',{willReadFrequently:true});
+  x.font=`${cs.fontWeight} ${fs}px "Inter Tight", system-ui, sans-serif`;if('letterSpacing' in x)x.letterSpacing=cs.letterSpacing;
+  const m=x.measureText(el.textContent),asc=m.fontBoundingBoxAscent||fs*.9,desc=m.fontBoundingBoxDescent||fs*.25,lh=parseFloat(cs.lineHeight)||fs;
+  x.fillText(el.textContent,r.left-sr.left,r.top-sr.top+(lh-(asc+desc))/2+asc);
+  const a=x.getImageData(0,0,W,H).data;
+  for(let y=0;y<H;y+=2)for(let xx=0;xx<W;xx+=2)if(a[(y*W+xx)*4+3]>140&&Math.random()<.8){
+    const loose=Math.random()<.05; // some grains drift off the letters, like dust
+    add(xx+Math.random()*2+(loose?gauss()*fs*.12:0),y+Math.random()*2+(loose?gauss()*fs*.12-Math.random()*fs*.1:0))}}}
+
+// hero: the name in sand; click anywhere for a big bang
+let heroSand;
+document.fonts.ready.then(()=>{const hero=$('#hero');heroSand=sandPanel(hero,{ox:.45,oy:.5,text:textGrains(hero.querySelector('h1'),hero),density:.8});
+  hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=hero.getBoundingClientRect();heroSand.explode(e.clientX-r.left,e.clientY-r.top);$('#hint').style.opacity=0})});
+// work: the orange sand gathers between the words and the picture
+document.querySelectorAll('.proj').forEach((s,i)=>sandPanel(s,{ox:i%2?.45:.55,oy:.6,ph:i*1.7,density:.8}));
+// the rest; About bursts when clicked too
+document.querySelectorAll('.panel:not(.proj):not(.hero)').forEach((s,i)=>{const sp=sandPanel(s,{ox:.35,oy:.45,ph:i*2.3+.5});s._sand=sp;
+  if(!s.classList.contains('contact'))s.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=s.getBoundingClientRect();sp.explode(e.clientX-r.left,e.clientY-r.top)})});
+// Let's talk: big bang from the words, and copy the email
+$('#talk').addEventListener('click',e=>{const c=$('#contact'),r=c.getBoundingClientRect(),b=e.currentTarget.getBoundingClientRect();
+  c._sand.explode(b.left+b.width/2-r.left,b.top+b.height/2-r.top);
+  const o=$('#copied');(navigator.clipboard?navigator.clipboard.writeText(EMAIL):Promise.reject()).then(()=>{o.textContent='Copied: '+EMAIL;o.classList.add('on');clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove('on'),2800)},()=>location.href='mailto:'+EMAIL)});
 
 /* ---------- 5. cursor: an orange dot that grows into a blue dot with a word ---------- */
 (()=>{if(!fine)return;const c=$('#cur'),ct=$('#curT');let x=-100,y=-100,cx=x,cy=y;
@@ -332,7 +387,7 @@ function openProject(i){
   const p=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length],w=WATCH[p.id];cur=i;
   const media=CLIP[p.id]&&!reduce?`<video src="${CLIP[p.id]}" poster="${img(p.hero)}" autoplay muted loop playsinline></video>`:`<img src="${img(p.hero)}" alt="${p.title}">`;
   view.innerHTML=`<div class="v-bar"><span class="mono">0${i+1} / 0${PROJECTS.length} — ${p.title}</span><button class="mono" id="vclose" type="button">Close ✕</button></div>
-    <div class="v-top panel"><div class="glass"><span class="mono o">${p.kind}</span><h2 class="v-title">${p.title}</h2>
+    <div class="v-top panel"><div class="inner"><span class="mono o">${p.kind}</span><h2 class="v-title">${p.title}</h2>
       <div class="v-info"><div><p class="v-pitch">${p.pitch}</p>
         <div class="v-acts mono">${w?`<button class="pill" id="vwatch" type="button">▶ ${w.label}</button>`:''}<button class="pill ghost" id="vpages" type="button">Full case study ↓</button></div></div>
         <dl class="mono"><dt>Year</dt><dd>${p.year}</dd><dt>Role</dt><dd>${p.role}</dd><dt>Tools</dt><dd>${p.tools.join(', ')}</dd></dl></div></div></div>
@@ -341,7 +396,7 @@ function openProject(i){
       <div class="v-grid">${p.ads.map(([k,c])=>`<figure class="rise"><img src="${img(k)}" alt="${c}" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div></div>
     <div id="pageslot"></div>
     <button class="v-next" id="vnext" type="button"><span class="mono grey">Next project →</span><span class="t">${nx.title}</span></button>`;
-  view.scrollTop=0;glassPanel(view.querySelector('.v-top'),.7,.4,i);
+  view.scrollTop=0;sandPanel(view.querySelector('.v-top'),{ox:.72,oy:.4,ph:i,density:.7});
   view.querySelectorAll('.rise').forEach(el=>riser.observe(el));
   $('#vclose').onclick=closeProject;
   $('#vnext').onclick=()=>openProject((i+1)%PROJECTS.length);
