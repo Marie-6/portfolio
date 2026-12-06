@@ -48,50 +48,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .top nav a.cta:hover{background:#fff}
 @media (max-width:640px){.top nav a[href="#games"],.top nav a[href="#about"]{display:none}}
 
-/* ---------- hero: the board in the dark, your cursor is the flashlight ---------- */
-.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;cursor:crosshair}
-.hero.over-case{cursor:pointer}
-#dark{position:fixed;inset:0;z-index:1;pointer-events:none;background:rgba(3,6,6,.95);
-  -webkit-mask-image:radial-gradient(circle var(--r,220px) at var(--mx,62%) var(--my,42%),transparent 0,transparent 38%,rgba(0,0,0,.6) 72%,#000 100%);
-          mask-image:radial-gradient(circle var(--r,220px) at var(--mx,62%) var(--my,42%),transparent 0,transparent 38%,rgba(0,0,0,.6) 72%,#000 100%);
-  transition:opacity 1s ease,visibility 0s}
-#torch{position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;
-  background:radial-gradient(circle calc(var(--r,220px)*1.15) at var(--mx,62%) var(--my,42%),rgba(255,210,140,.75),rgba(255,190,120,.18) 55%,transparent 75%);
-  transition:opacity 1s ease,visibility 0s}
-body.lit #dark,body.lit #torch{opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s 1s}
-body.lit.flick #dark{animation:flick .75s steps(1,end)}
-@keyframes flick{0%{opacity:1}14%{opacity:.3}22%{opacity:.95}36%{opacity:.12}46%{opacity:.75}62%{opacity:0}}
-.hero .fade{position:absolute;inset:0;pointer-events:none}
-.hero .file{position:absolute;left:var(--pad);bottom:clamp(28px,8vh,80px);width:min(640px,calc(100% - 2 * var(--pad)));pointer-events:auto;cursor:default;
-  background:var(--paper) linear-gradient(rgba(120,90,40,.06),rgba(120,90,40,0) 40%,rgba(120,90,40,.08));color:#2a2620;font-family:var(--type);
-  padding:30px 32px 26px;box-shadow:0 22px 50px rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.2);transform:rotate(-1.6deg);
-  animation:pinIn 1s cubic-bezier(.2,.8,.25,1.15) .35s both}
-@keyframes pinIn{from{opacity:0;transform:translateY(-60px) rotate(-7deg)}to{opacity:1;transform:rotate(-1.6deg)}}
-.hero .file .tab{position:absolute;left:-1px;top:-27px;background:#d8c9a2;color:#4a3f2c;font-size:12px;letter-spacing:.22em;padding:7px 18px 6px;
-  clip-path:polygon(0 100%,0 18%,6% 0,94% 0,100% 18%,100% 100%)}
-.hero .file .pin{position:absolute;left:50%;top:-9px;width:20px;height:20px;margin-left:-10px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#ff8a7a,#b3241b 55%,#5e0f0a);box-shadow:2px 5px 6px rgba(0,0,0,.45)}
-.hero .file h1{margin:0 0 12px;font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.4vw,64px);line-height:.95;letter-spacing:-.01em;color:#1f1b16}
-.hero .file .role{margin:0 0 18px;font-size:15px;line-height:1.5}
-.hero .file dl{margin:0;display:grid;gap:6px;font-size:14px;border-top:1px dashed rgba(42,38,32,.35);padding-top:14px}
-.hero .file dl div{display:flex;gap:14px}
-.hero .file dt{width:70px;flex:none;color:#7a6c55;text-transform:uppercase;font-size:12px;letter-spacing:.14em;padding-top:2px}
-.hero .file dd{margin:0}
-.hero .file .open{position:absolute;right:22px;top:20px;font-family:var(--marker);color:var(--red);border:3px solid var(--red);
-  padding:2px 12px;font-size:22px;transform:rotate(-11deg);opacity:.8}
-.hero .hint{position:absolute;right:var(--pad);bottom:clamp(28px,8vh,80px);margin:0;text-align:right;font-family:var(--hand);
-  font-size:clamp(22px,1.9vw,30px);line-height:1.15;color:var(--ink2);animation:hintIn 1s ease 1.4s both}
-.hero .hint .k{color:#f0b483}
-@keyframes hintIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.hero .hint .t{display:none}
-@media (hover:none){.hero .hint .m{display:none}.hero .hint .t{display:inline}}
-#peek{position:fixed;left:0;top:0;z-index:25;pointer-events:none;font-family:var(--type);font-size:13px;white-space:nowrap;
-  background:var(--paper);color:#2a2620;padding:7px 11px;box-shadow:0 8px 20px rgba(0,0,0,.45);opacity:0;transition:opacity .2s}
-#peek.on{opacity:1}
-#peek b{font-family:var(--marker);font-weight:400;color:var(--red);margin-right:6px}
-@media (max-width:900px){.hero .hint{left:var(--pad);right:auto;bottom:auto;top:96px;text-align:left}
-  .hero .file{padding:24px 22px 20px}.hero .file .open{font-size:18px}}
-@media (prefers-reduced-motion:reduce){.hero .file,.hero .hint{animation:none}body.lit.flick #dark{animation:none}}
+/* ---------- hero: four clues tied to the name with red string ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 var(--pad);background:radial-gradient(ellipse at 50% 45%,#2e3c37,#141d1b 78%)}
+#rope{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero .name{position:relative;z-index:1;margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(58px,10.5vw,180px);line-height:.88;letter-spacing:-.02em;color:var(--ink)}
+.hero .who{display:block;font-family:var(--type);font-weight:400;font-size:clamp(13px,1.3vw,19px);letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
+.hero .knot{display:block;width:22px;height:22px;margin:14px auto 10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff8a7a,#b3241b 55%,#5e0f0a);box-shadow:2px 5px 6px rgba(0,0,0,.5)}
+.hero .q{color:#d9433a}
+.hero .sub{position:relative;z-index:1;margin:26px 0 0;font-size:clamp(14px,1.15vw,17px);color:var(--ink2)}
+.hero .caseno{position:absolute;left:var(--pad);top:calc(30px + env(safe-area-inset-top,0px));z-index:1;margin:0;font-family:var(--type);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hero .hint{position:absolute;left:0;right:0;bottom:clamp(20px,4vh,40px);z-index:1;margin:0;font-family:var(--hand);font-size:clamp(20px,1.7vw,26px);color:var(--ink2)}
+.hero .hint span{color:#f0b483}
+.clue{position:absolute;left:0;top:0;z-index:3;width:clamp(116px,12.5vw,200px);padding:9px 9px 12px;margin:0;border:0;background:#f4efe2;color:#2a2620;
+  font:inherit;text-align:left;cursor:grab;touch-action:none;transform-origin:50% 0;box-shadow:0 14px 30px rgba(0,0,0,.5);transition:box-shadow .25s;
+  animation:clueIn .8s ease both}
+@keyframes clueIn{from{opacity:0}to{opacity:1}}
+.clue:hover,.clue:focus-visible{box-shadow:0 22px 44px rgba(0,0,0,.6)}
+.clue.drag{cursor:grabbing;box-shadow:0 30px 60px rgba(0,0,0,.65)}
+.clue .ph{display:block;aspect-ratio:4/3;overflow:hidden;background:#222}
+.clue img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.clue b{display:block;margin-top:9px;font-family:var(--marker);font-weight:400;font-size:12px;letter-spacing:.05em;color:var(--red)}
+.clue .t{display:block;font-family:var(--hand);font-weight:700;font-size:clamp(20px,1.8vw,27px);line-height:1}
+.clue .tag{position:absolute;right:-12px;bottom:14px;padding:2px 10px;background:var(--sticky);font-family:var(--hand);font-size:17px;transform:rotate(7deg);box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.clue .pin{position:absolute;left:50%;top:-8px;z-index:2;width:18px;height:18px;margin-left:-9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff8a7a,#b3241b 55%,#5e0f0a);box-shadow:2px 4px 5px rgba(0,0,0,.45)}
+@media (max-width:700px){.clue .tag{display:none}.clue b{font-size:10px}.hero .caseno{display:none}}
+@media (prefers-reduced-motion:reduce){.clue{animation:none}}
 
 /* ---------- statement ---------- */
 .statement{padding:22vh var(--pad) 18vh}
@@ -279,7 +263,6 @@ main>section:not(#work):not(.hero){background:var(--bg)}
 <body>
 <div id="stage" aria-hidden="true"><div id="wall"><svg id="strings" viewBox="0 0 4100 2850"></svg></div></div>
 <div class="grade"></div><div class="grain"></div>
-<div id="dark" aria-hidden="true"></div><div id="torch" aria-hidden="true"></div><div id="peek" aria-hidden="true"></div>
 <header class="top" id="top">
   <a class="mark" href="#home">Yuyue Liu</a>
   <nav aria-label="Main"><a href="#work">Work</a><a href="#games">Games</a><a href="#about">About</a><a data-resume hidden target="_blank" rel="noopener">Résumé</a><a class="cta" href="#contact">Contact</a></nav>
@@ -287,19 +270,11 @@ main>section:not(#work):not(.hero){background:var(--bg)}
 
 <main>
 <section class="hero" id="home" aria-label="Intro">
-  <div class="fade" id="heroFade">
-    <div class="file">
-      <span class="pin" aria-hidden="true"></span><div class="tab" aria-hidden="true">CASE FILES OF</div>
-      <span class="open" aria-hidden="true">OPEN</span>
-      <h1>Yuyue (Marie) Liu</h1>
-      <p class="role">Interaction designer · MFA Interaction Design, SVA · New York</p>
-      <dl>
-        <div><dt>Cases</dt><dd>04: care, dreams, loneliness, trust</dd></div>
-        <div><dt>Status</dt><dd>Open to work</dd></div>
-      </dl>
-    </div>
-    <p class="hint" aria-hidden="true"><span class="m">Move your light across the board.</span><span class="t">Drag to move your light.</span><br><span class="k">Scroll to turn the lights on ↓</span></p>
-  </div>
+  <canvas id="rope" aria-hidden="true"></canvas>
+  <p class="caseno" aria-hidden="true">Case no. 2026-NYC · 4 exhibits · unsolved</p>
+  <h1 class="name"><span class="who">Who is</span><span class="knot" id="knot" aria-hidden="true"></span>Yuyue Liu<span class="q">?</span></h1>
+  <p class="sub">Interaction designer · MFA, SVA · New York · open to work</p>
+  <p class="hint" aria-hidden="true">Four clues, one designer. Drag a clue, pluck the string, or <span>follow it down ↓</span></p>
 </section>
 
 <section id="work" aria-label="Selected work"></section>
@@ -356,7 +331,7 @@ main>section:not(#work):not(.hero){background:var(--bg)}
 <aside class="ui hidden" id="panel" aria-live="polite"></aside>
 <section class="ui hidden" id="closed" aria-label="Case closed">
   <div class="cc-stamp">CASE CLOSED</div>
-  <p class="cc-sub">Four cases, four finished projects. Pick one to look again.</p>
+  <p class="cc-sub">Solved: one interaction designer behind all four. Pick a case to look again, or <a href="#contact">get in touch</a>.</p>
   <div class="cc-row" id="ccRow"></div>
   <div class="cc-next">Keep scrolling for side projects ↓</div>
 </section>
@@ -596,7 +571,6 @@ function moveTo(x,y,s){
   const dx=x-cam.x,dy=y-cam.y,d=Math.hypot(dx,dy)||1;
   bump.vx+=-dx/d*260+R(-60,60); bump.vy+=-dy/d*260+R(-60,60); bump.vr+=R(-14,14);
 }
-const vc={x:innerWidth/2,y:innerHeight/2},view={tx:0,ty:0,s:1};
 let last=performance.now();
 function frame(now){
   const dt=Math.min(.033,(now-last)/1000);last=now;
@@ -611,8 +585,7 @@ function frame(now){
   const s=Math.exp(cam.z)*(1-Math.min(.07,speed*.00004));
   let ox=bump.x,oy=bump.y,rot=bump.r*.06;
   if(!reduce){ox+=Math.sin(now/1700)*5+Math.sin(now/3100)*4;oy+=Math.cos(now/2100)*4+Math.sin(now/3700)*3;rot+=Math.sin(now/2900)*.12}
-  const hm=mode==='before',k=Math.min(1,dt*5);vc.x+=((hm?innerWidth/2:vcx())-vc.x)*k;vc.y+=((hm?innerHeight/2:vcy())-vc.y)*k;
-  const tx=vc.x-cam.x*s+ox, ty=vc.y-cam.y*s+oy;view.tx=tx;view.ty=ty;view.s=s;
+  const tx=vcx()-cam.x*s+ox, ty=vcy()-cam.y*s+oy;
   wall.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) rotate(${rot.toFixed(3)}deg) scale(${s.toFixed(4)})`;
   requestAnimationFrame(frame);
 }
@@ -672,45 +645,65 @@ function overview(){current=-1;activeClip=null;syncClips();
 addEventListener('resize',()=>{tgt.z=Math.log(current>=0?fitCase():fitAll())});
 cam.z=tgt.z=Math.log(fitAll());cam.x=tgt.x=W/2;cam.y=tgt.y=H/2;
 
-/* ---------- hero: the board in the dark, the cursor is a flashlight ---------- */
-const hero=$('.hero'),heroFade=$('#heroFade'),peek=$('#peek'),root=document.documentElement;
-const look={x:0,y:0};                       // where the visitor is looking, -1..1
-const light={x:innerWidth*.62,y:innerHeight*.42,tx:innerWidth*.62,ty:innerHeight*.42,idle:0,user:false};
-function fitHero(){return Math.min(innerWidth/W,innerHeight/H)*(isNarrow()?2.3:1.55)}
-function heroPan(){tgt.x=W/2+look.x*520;tgt.y=H/2+look.y*380;tgt.z=Math.log(fitHero())}
-function heroView(){current=-1;activeClip=null;syncClips();
-  Object.values(shades).forEach(s=>s.classList.remove('on'));Object.values(groups).forEach(g=>g.classList.remove('active'));heroPan()}
-// which case is under a point on screen (the wall is only ever rotated a fraction of a degree)
-function caseAt(sx,sy){const wx=(sx-view.tx)/view.s,wy=(sy-view.ty)/view.s;
-  return CASES.findIndex(c=>wx>c.ox-40&&wx<c.ox+1660&&wy>c.oy-40&&wy<c.oy+1090)}
-function aim(x,y){light.tx=x;light.ty=y;light.user=true;light.idle=performance.now();
-  look.x=x/innerWidth*2-1;look.y=y/innerHeight*2-1;if(mode==='before'&&!reduce)heroPan()}
-let hoverCase=-1;
-function updatePeek(x,y){const i=mode==='before'&&!document.body.classList.contains('lit')?caseAt(x,y):-1;
-  if(i!==hoverCase){hoverCase=i;hero.classList.toggle('over-case',i>=0);
-    if(i>=0){const p=PROJECTS[i];peek.innerHTML=`<b>Case ${p.no}</b>${p.title} · open →`}}
-  peek.classList.toggle('on',i>=0);if(i>=0)peek.style.transform=`translate(${x+18}px,${y+20}px)`}
-hero.addEventListener('pointermove',e=>{aim(e.clientX,e.clientY);updatePeek(e.clientX,e.clientY)});
-hero.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')aim(e.clientX,e.clientY)});
-hero.addEventListener('pointerleave',()=>{hoverCase=-1;peek.classList.remove('on');hero.classList.remove('over-case')});
-hero.addEventListener('click',e=>{if(e.target.closest('a,button,.file'))return;const i=caseAt(e.clientX,e.clientY);if(i>=0)go(segY(i))});
-// lights on / off with a fluorescent flicker
-let lit=false;
-function setLit(on){if(on===lit)return;lit=on;document.body.classList.toggle('lit',on);document.body.classList.toggle('flick',on&&!reduce);
-  if(on){peek.classList.remove('on');hoverCase=-1;hero.classList.remove('over-case')}}
-function heroScroll(){const y=scrollY,vh=innerHeight;setLit(y>vh*.28);
-  const f=Math.max(0,1-y/(vh*.5));heroFade.style.opacity=f;heroFade.style.transform=`translateY(${(-y*.25).toFixed(1)}px)`;
-  heroFade.style.visibility=f<=0?'hidden':''}
-addEventListener('scroll',heroScroll,{passive:true});
-// the light follows with a little lag; when nobody moves it, it wanders across the cases
-(function torch(now){
-  if(!lit){const r=Math.max(150,Math.min(innerWidth,innerHeight)*.27);
-    if(!reduce&&(!light.user||now-light.idle>3500)){const t=now/1000;
-      light.tx=innerWidth*(.55+.3*Math.sin(t*.37))+innerWidth*.05*Math.sin(t*1.3);light.ty=innerHeight*(.42+.26*Math.sin(t*.53+1))}
-    const k=reduce?1:.16;light.x+=(light.tx-light.x)*k;light.y+=(light.ty-light.y)*k;
-    root.style.setProperty('--mx',light.x.toFixed(1)+'px');root.style.setProperty('--my',light.y.toFixed(1)+'px');root.style.setProperty('--r',r.toFixed(0)+'px')}
-  requestAnimationFrame(torch)})(performance.now());
-heroScroll();
+/* ---------- hero: four clues tied to the name with red string ---------- */
+(()=>{const hero=$('.hero'),cv=$('#rope'),ctx=cv.getContext('2d'),knot=$('#knot');
+  const TAG=['care','dreams','loneliness','trust'],LET='ABCD';
+  const SPOT=n=>n?[[.22,.16,-6],[.78,.16,5],[.22,.8,4],[.78,.8,-4]]:[[.13,.2,-6],[.87,.18,5],[.15,.64,4],[.85,.62,-4]];
+  const cards=PROJECTS.map((p,i)=>{const c=CASES[i],src=IMG[c.items.find(x=>x[0]==='o')[1]];
+    const el=document.createElement('button');el.className='clue';el.style.animationDelay=(.3+i*.12)+'s';
+    el.setAttribute('aria-label',`Exhibit ${LET[i]}: ${p.title}. Go to the case`);
+    el.innerHTML=`<span class="pin"></span><span class="ph"><img src="${src}" alt="" draggable="false"></span><b>Exhibit ${LET[i]}</b><span class="t">${p.title}</span><span class="tag">${TAG[i]}</span>`;
+    hero.append(el);return {el,i,x:0,y:0,rot:0,vr:0,base:0,placed:false,rope:[]}});
+  let Wd=0,Ht=0,K={x:0,y:0};
+  const narrow=()=>innerWidth<=700;
+  function layout(){const r=hero.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);Wd=r.width;Ht=r.height;
+    cv.width=Wd*dpr;cv.height=Ht*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const k=knot.getBoundingClientRect();K={x:k.left-r.left+k.width/2,y:k.top-r.top+k.height/2};
+    cards.forEach(c=>{const [fx,fy,rr]=SPOT(narrow())[c.i];c.base=rr;if(!c.placed){c.x=fx*Wd;c.y=fy*Ht;c.rot=rr}
+      c.x=Math.min(Wd-30,Math.max(30,c.x));c.y=Math.min(Ht-60,Math.max(20,c.y));if(!c.rope.length)c.rope=makeRope(c.x,c.y,K.x,K.y)})}
+  // a rope is a chain of points; verlet keeps it simple and stable
+  function makeRope(ax,ay,bx,by){const n=24,pts=[];for(let k=0;k<n;k++){const t=k/(n-1),x=ax+(bx-ax)*t,y=ay+(by-ay)*t;pts.push({x,y,px:x,py:y})}return pts}
+  const ptr={x:-999,y:-999,vx:0,vy:0};
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    ptr.vx=x-ptr.x;ptr.vy=y-ptr.y;ptr.x=x;ptr.y=y});
+  hero.addEventListener('pointerleave',()=>{ptr.x=ptr.y=-999});
+  function step(){cards.forEach(c=>{const P=c.rope,n=P.length,ax=c.x,ay=c.y+1;
+      const len=Math.hypot(K.x-ax,K.y-ay)*1.07/(n-1);
+      for(let k=1;k<n-1;k++){const p=P[k],vx=(p.x-p.px)*.982,vy=(p.y-p.py)*.982;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+.32;
+        const dx=p.x-ptr.x,dy=p.y-ptr.y;if(dx*dx+dy*dy<900&&Math.abs(ptr.vx)+Math.abs(ptr.vy)<200){p.x+=ptr.vx*.4;p.y+=ptr.vy*.4}}
+      for(let it=0;it<14;it++){P[0].x=ax;P[0].y=ay;P[n-1].x=K.x;P[n-1].y=K.y;
+        for(let k=0;k<n-1;k++){const a=P[k],b=P[k+1],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-len)/d*.5;
+          if(k>0){a.x+=dx*f;a.y+=dy*f}if(k<n-2){b.x-=dx*f;b.y-=dy*f}}}
+      P[0].x=ax;P[0].y=ay;P[n-1].x=K.x;P[n-1].y=K.y;
+      // the card swings a little on its pin
+      c.vr+=(c.base-c.rot)*.06;c.vr*=.86;c.rot+=c.vr});
+    ptr.vx*=.5;ptr.vy*=.5}
+  function line(P,ox,oy){ctx.beginPath();ctx.moveTo(P[0].x+ox,P[0].y+oy);
+    for(let k=1;k<P.length-1;k++){const mx=(P[k].x+P[k+1].x)/2,my=(P[k].y+P[k+1].y)/2;ctx.quadraticCurveTo(P[k].x+ox,P[k].y+oy,mx+ox,my+oy)}
+    const L=P[P.length-1];ctx.lineTo(L.x+ox,L.y+oy);ctx.stroke()}
+  function draw(){ctx.clearRect(0,0,Wd,Ht);ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=2.4;cards.forEach(c=>line(c.rope,3,6));
+    ctx.strokeStyle='#b8281f';ctx.lineWidth=2.2;cards.forEach(c=>line(c.rope,0,0));
+    ctx.strokeStyle='rgba(255,140,120,.35)';ctx.lineWidth=.8;cards.forEach(c=>line(c.rope,-.6,-.6));
+    cards.forEach(c=>{const w=c.el.offsetWidth;c.el.style.transform=`translate(${(c.x-w/2).toFixed(1)}px,${(c.y-8).toFixed(1)}px) rotate(${c.rot.toFixed(2)}deg)`})}
+  // drag a clue; a click without dragging opens its case
+  cards.forEach(c=>{let sx=0,sy=0,ox=0,oy=0,moved=false,down=false,lx=0;
+    c.el.addEventListener('pointerdown',e=>{down=true;moved=false;sx=e.clientX;sy=e.clientY;ox=c.x;oy=c.y;lx=e.clientX;c.el.setPointerCapture(e.pointerId)});
+    c.el.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+      if(!moved&&Math.hypot(dx,dy)>6){moved=true;c.el.classList.add('drag')}
+      if(moved){c.x=Math.min(Wd-30,Math.max(30,ox+dx));c.y=Math.min(Ht-60,Math.max(20,oy+dy));c.placed=true;c.vr-=(e.clientX-lx)*.08;lx=e.clientX;if(reduce)tick()}});
+    const end=()=>{if(!down)return;down=false;c.el.classList.remove('drag')};
+    c.el.addEventListener('pointerup',end);c.el.addEventListener('pointercancel',end);
+    c.el.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;return}go(segY(c.i))})});
+  let on=true;
+  function tick(){step();draw()}
+  function loop(){tick();if(on)requestAnimationFrame(loop)}
+  layout();
+  addEventListener('resize',()=>{layout();if(reduce)tick()});
+  if(document.fonts)document.fonts.ready.then(()=>{layout();if(reduce)tick()});
+  if(reduce){for(let i=0;i<240;i++)step();draw()}
+  else{new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was)requestAnimationFrame(loop)}).observe(hero);requestAnimationFrame(loop)}
+})();
 
 /* ---------- scroll drives the camera ---------- */
 const work=$('#work');
@@ -730,7 +723,7 @@ function onScroll(){
   const y=scrollY,top=work.offsetTop,h=work.offsetHeight,vh=innerHeight;
   const m=y<top-vh*.5?'before':(y>top+h-vh*.97?'after':'work');
   if(m!==mode){mode=m;seg=-9;
-    if(m!=='work'){panel.classList.add('hidden');showClosed(false);activeClip=null;syncClips();if(m==='before')heroView()}}
+    if(m!=='work'){panel.classList.add('hidden');showClosed(false);activeClip=null;syncClips();if(m==='before')overview()}}
   if(m==='work'){const p=Math.min(.9999,Math.max(0,(y-top)/(h-vh)));const s=Math.floor(p*(N+2))-1;
     if(s!==seg){seg=s;const fin=s>=N;s<0||fin?overview():select(s);showClosed(fin);panel.classList.toggle('hidden',fin)}}
 }

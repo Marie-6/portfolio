@@ -10,7 +10,7 @@ Live site: https://marie-6.github.io/portfolio/
 - `video/` — short silent outcome loops, one per project
 
 ## Sections
-1. Hero — the evidence board in the dark. The cursor is a flashlight (it wanders by itself until you move it); pointing it at a case shows its name, and clicking flies the camera there. Your name is on a pinned case-file label. Scrolling flickers the lights on and the camera moves into the board
+1. Hero — "Who is Yuyue Liu?": the four projects pinned as clues (Exhibits A–D), each tied to the name with red string. The string sags and swings when you brush it; drag a clue and the string follows; click a clue to fly to its case. The Case Closed screen gives the answer
 2. Selected work — the evidence board. As you scroll, the camera glides to each project; a clean panel beside it shows the title, one line on what it does, tags, "Watch" (full video with sound) and "See the process" (the portfolio pages). Each project's big frame on the board plays its outcome clip. After the fourth project, a "Case closed" screen lines up all four
 3. Statement — one line about the work, after the board; the words light up as you scroll
 4. Recent games — Off The Table and Pigeons in New York (from [fun-games](https://github.com/Marie-6/fun-games))
