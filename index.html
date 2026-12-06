@@ -57,6 +57,7 @@ main,footer{position:relative;z-index:1}
 #dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero{touch-action:pan-y}
 
+body.spinning{user-select:none;-webkit-user-select:none;cursor:grabbing}
 /* statement */
 .statement p{max-width:1180px;font-size:clamp(28px,3.8vw,58px);line-height:1.12;letter-spacing:-.025em;font-weight:400}
 .statement p .w{opacity:.12;transition:opacity .25s linear}
@@ -282,7 +283,8 @@ if(location.hash==='#work')requestAnimationFrame(()=>work.scrollIntoView());
 const Sky=(()=>{
   const cv=$('#sky'),g=cv.getContext('2d');
   const EDGE=0xff55555a,FAINT=0xff2e2e32,STAR=0xff8e8e8e,STAR2=0xffd6d6d6; // greys (ABGR)
-  let W=0,H=0,D=1,data,px,mx=-1e4,my=-1e4,lx=0,ly=0,t=0,boom=0,raf=0;
+  let W=0,H=0,D=1,data,px,mx=-1e4,my=-1e4,t=0,boom=0,raf=0;
+  let hoverP=null,shownP=null,yaw=0,pitch=0,vyaw=0,vpitch=0,drag=null,idle=0; // mouse x sets the phase; click-and-drag spins it
   const M=[],S=[],BOOM=200;
   // the near side of the real moon (it always shows us the same face): dark seas (maria) and bright craters with rays.
   // positions are [latitude, longitude, radius] in degrees, as seen from Earth
@@ -299,8 +301,8 @@ const Sky=(()=>{
     for(const [c,r] of SMALL){const d=ang(p,c);if(d<r)a*=.72;else if(d<r*1.35)a*=1.18}
     for(const R of RAYS){const d=ang(p,R.c);if(d<.03)a=1.5;else if(d<R.len){const q=Math.atan2(p[1]-R.c[1],p[0]-R.c[0]);if(Math.cos((q+R.ph)*R.n)>.9)a=Math.max(a,.55+.7*(1-d/R.len))}}
     return a*(.86+Math.random()*.28)}
-  const nM=fine?26000:12000;
-  for(let i=0;i<nM;i++){let x,y,z;do{const u=Math.random()*2-1,a=Math.random()*6.283,r=Math.sqrt(1-u*u);x=r*Math.cos(a);y=u;z=r*Math.sin(a)}while(z<-.25);
+  const nM=fine?44000:20000; // the whole sphere, so spinning it shows the far side too
+  for(let i=0;i<nM;i++){let x,y,z;{const u=Math.random()*2-1,a=Math.random()*6.283,r=Math.sqrt(1-u*u);x=r*Math.cos(a);y=u;z=r*Math.sin(a)}
     M.push({x,y,z,alb:albedo([x,y,z]),r:Math.random(),ox:0,oy:0,vx:0,vy:0})}
   // greys from shadowed rock to bright highland, slightly warm
   const SH=[];for(let i=0;i<7;i++){const v=78+i*27;SH.push((0xff<<24|Math.max(0,v-8)<<16|(v-3)<<8|v)>>>0)}
@@ -327,15 +329,19 @@ const Sky=(()=>{
     const sm=reduce?1:.07;for(const k in cur)cur[k]=lerp(cur[k],tgt[k],sm);
     if(!reduce)t+=.0012;if(boom>0)boom--;
     const cw=cv.width,ch=cv.height,two=D>=1.3,R=cur.r*Math.min(W,H),CX=cur.x*W,CY=cur.y*H;
-    // light: the phase sets the angle; the cursor tilts it a little
-    const th=Math.PI*(1-cur.p);let L=[Math.sin(th)+lx*.5,-ly*.5,Math.cos(th)];const ln=Math.hypot(...L);L=L.map(v=>v/ln);
-    const lib=Math.sin(t*2)*.08,ca=Math.cos(lib),sa=Math.sin(lib),b=boom/BOOM,kk=.06*(1-b)**3,damp=.86+.12*b,PR=Math.max(50,R*.35),PR2=PR*PR;
+    // light: the phase sets where the sun is. Before the mouse moves it follows the scroll; after, the mouse:
+    // far left = new moon (all dark), far right = full moon
+    const wantP=hoverP??cur.p;shownP=shownP===null?wantP:lerp(shownP,wantP,reduce?1:.08);
+    const th=Math.PI*(1-shownP),L=[Math.sin(th),0,Math.cos(th)];
+    // spin: dragging turns it; let go and it keeps turning, slows down, then drifts back to its real face
+    if(!drag){yaw+=vyaw;pitch+=vpitch;vyaw*=.95;vpitch*=.95;if(Math.abs(vyaw)+Math.abs(vpitch)<.002&&++idle>90){yaw=angLerp(yaw,0,.02);pitch=angLerp(pitch,0,.02)}}
+    const A=Math.sin(t*2)*.08+yaw,ca=Math.cos(A),sa=Math.sin(A),cp=Math.cos(pitch),sp=Math.sin(pitch),b=boom/BOOM,kk=.06*(1-b)**3,damp=.86+.12*b,PR=Math.max(50,R*.35),PR2=PR*PR;
     px.fill(0);
     // stars drift slowly with the scroll
     for(const s of S){const sx=s.x*W,sy=((s.y*H-scrollY*s.d*.12)%H+H)%H;if(!reduce&&((s.tw+t*40*s.d)%1)<.04)continue;
       const ix=sx*D|0,iy=sy*D|0;if(ix>=0&&iy>=0&&ix<cw&&iy<ch)px[iy*cw+ix]=s.c}
     for(const m of M){
-      const x=m.x*ca+m.z*sa,z=-m.x*sa+m.z*ca,y=m.y;
+      const x=m.x*ca+m.z*sa,z1=-m.x*sa+m.z*ca,y=m.y*cp-z1*sp,z=m.y*sp+z1*cp;
       // physics only on the grain's offset from its place on the moon
       const hx=CX+x*R,hy=CY-y*R;
       if(z>0||m.ox||m.oy){
@@ -350,7 +356,7 @@ const Sky=(()=>{
       let c;
       if(z<=0){if(m.r>.35)continue;c=STAR}                                   // far side, only seen mid-explosion
       else if(lum>.1){if(m.r>Math.pow(lum/.85,2.2)+.03)continue;c=SH[Math.min(6,lum*7.2|0)]} // lit rock: brighter places get more, lighter grains (so the seas show)
-      else if(lum>.03){if(m.r>.4)continue;c=EDGE}                            // the soft edge of the shadow
+      else if(lum>.02){if(m.r>lum*3.2)continue;c=EDGE}                       // the soft edge of the shadow, fading out evenly
       else if(m.r<.045)c=FAINT;else continue;                                // faint earthshine
       const ix=(hx+m.ox)*D|0,iy=(hy+m.oy)*D|0;if(ix<0||iy<0||ix>=cw-1||iy>=ch-1)continue;
       const q=iy*cw+ix;px[q]=c;if(two){px[q+1]=c;px[q+cw]=c;px[q+cw+1]=c}}
@@ -359,19 +365,29 @@ const Sky=(()=>{
   const loop=()=>{frame();raf=requestAnimationFrame(loop)};
   function start(){size();measure();aim();Object.assign(cur,tgt);
     if(reduce){frame();addEventListener('scroll',()=>{aim();frame()},{passive:true})}else{addEventListener('scroll',aim,{passive:true});loop()}}
-  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;lx=e.clientX/innerWidth-.5;ly=e.clientY/innerHeight-.5},{passive:true});
+  const angLerp=(a,b,k)=>{const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*k};
+  const spinK=()=>1/Math.max(60,cur.r*Math.min(W,H)); // radians per pixel: the surface follows the cursor
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;
+    if(e.pointerType==='mouse')hoverP=Math.min(1,Math.max(0,e.clientX/innerWidth));
+    if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.moved+=Math.abs(dx)+Math.abs(dy);
+      vyaw=dx*spinK();vpitch=dy*spinK();yaw+=vyaw;pitch+=vpitch;idle=0}},{passive:true});
+  addEventListener('pointerdown',e=>{if(e.button!==0||e.pointerType!=='mouse'||e.target.closest('a,button,input,[data-open],.view,#name'))return;
+    drag={x:e.clientX,y:e.clientY,moved:0};vyaw=vpitch=0;document.body.classList.add('spinning')});
+  addEventListener('pointerup',()=>{if(!drag)return;spun=drag.moved>6;drag=null;idle=0;document.body.classList.remove('spinning')});
   document.addEventListener('pointerleave',()=>{mx=my=-1e4});
   let rt,lw=0;addEventListener('resize',()=>{if(!fine&&innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{size();measure();aim();if(reduce)frame()},150)});
   addEventListener('load',()=>{measure();aim()});
-  return{start,measure,
+  let spun=false;
+  return{start,measure,get spun(){const s=spun;spun=false;return s},
     explode(x,y){if(reduce)return;boom=BOOM;const R=cur.r*Math.min(W,H),CX=cur.x*W,CY=cur.y*H;
-      for(const m of M){const lib=Math.sin(t*2)*.08,x0=CX+(m.x*Math.cos(lib)+m.z*Math.sin(lib))*R+m.ox,y0=CY-m.y*R+m.oy,ex=x0-x,ey=y0-y,ed=Math.hypot(ex,ey)||1,sp=6+Math.random()*22;
+      const A=Math.sin(t*2)*.08+yaw,ca=Math.cos(A),sa=Math.sin(A),cp=Math.cos(pitch),sp=Math.sin(pitch);
+      for(const m of M){const z1=-m.x*sa+m.z*ca,x0=CX+(m.x*ca+m.z*sa)*R+m.ox,y0=CY-(m.y*cp-z1*sp)*R+m.oy,ex=x0-x,ey=y0-y,ed=Math.hypot(ex,ey)||1,sp=6+Math.random()*22;
         m.vx+=ex/ed*sp-ey/ed*sp*.45;m.vy+=ey/ed*sp+ex/ed*sp*.45}}};
 })();
 document.fonts.ready.then(Sky.start);
 
 // a click on empty space anywhere: big bang
-document.addEventListener('click',e=>{if(e.target.closest('a,button,[data-open],.view,#name'))return;Sky.explode(e.clientX,e.clientY)});
+document.addEventListener('click',e=>{if(Sky.spun||e.target.closest('a,button,[data-open],.view,#name'))return;Sky.explode(e.clientX,e.clientY)}); // not after a drag-to-spin
 
 /* ---------- 2b. your name, made of moondust you can stir (like stirring ink):
    moving over it drags the grains along with the cursor and curls them; a click on it drops a puff of dust;
