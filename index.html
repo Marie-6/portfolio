@@ -49,7 +49,6 @@ main,footer{position:relative;z-index:1}
 
 /* hero */
 .hero{justify-content:flex-end;align-items:center;text-align:center;padding-bottom:9vh}
-.hero .sub{margin-top:26px;color:var(--grey);font-size:clamp(16px,1.3vw,19px)}
 .hero .meta{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:22px}
 .hero h1{color:transparent;user-select:none;position:relative;z-index:1;font-size:clamp(72px,14vw,240px);font-weight:600;letter-spacing:-.035em;line-height:.84}
 .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:34px}
@@ -111,13 +110,16 @@ body.spinning{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .contact .links{justify-content:center}
 footer{display:flex;justify-content:space-between;padding:0 var(--pad) 60px;color:var(--dim)}
 
-/* cursor: an orange grain that grows into a blue circle with a word */
+/* cursor: a little moon in place of the arrow (only with a mouse) */
 .cur{position:fixed;left:0;top:0;z-index:99;pointer-events:none;display:none}
-.cur b{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--ice);border:1px solid transparent;transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s}
-.cur.big b{width:72px;height:72px;margin:-36px;background:transparent;border-color:rgba(236,235,230,.75)}
-.cur span{position:absolute;transform:translate(-50%,-50%);color:var(--ice);font-size:10.5px;white-space:nowrap;opacity:0;transition:opacity .2s}
-.cur.big span{opacity:1}
-@media (hover:hover) and (pointer:fine){.cur{display:block}}
+/* the cursor is a little moon: its phase follows the mouse like the big one (dark on the left, full on the right);
+   over anything you can click it grows into a full moon */
+.cur b{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;overflow:hidden;background:var(--ice);box-shadow:0 0 0 1px rgba(236,235,230,.4);transition:width .35s,height .35s,margin .35s}
+.cur b::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--night);transform:translateX(calc(var(--p,.5) * -104%));transition:transform .35s}
+.cur.big b{width:30px;height:30px;margin:-15px}
+.cur.big b::after{transform:translateX(-104%)}
+body.spinning .cur b{width:22px;height:22px;margin:-11px}
+@media (hover:hover) and (pointer:fine){.cur{display:block}html,html *{cursor:none!important}}
 
 /* project view: a full screen of its own */
 .view{position:fixed;inset:0;z-index:80;background:var(--night);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(24px);
@@ -160,7 +162,7 @@ footer{display:flex;justify-content:space-between;padding:0 var(--pad) 60px;colo
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<div class="cur" id="cur" aria-hidden="true"><b></b><span class="mono up" id="curT"></span></div>
+<div class="cur" id="cur" aria-hidden="true"><b></b></div>
 
 <header class="nav mono up">
   <a class="me" href="#top" style="text-transform:none;font-family:'Geist',sans-serif">Yuyue Liu ✺</a>
@@ -171,7 +173,6 @@ footer{display:flex;justify-content:space-between;padding:0 var(--pad) 60px;colo
   <section class="screen hero" data-moon="0.5 0.36 0.3 0.62" data-moon-sm="0.5 0.34 0.38 0.62">
     <canvas id="dust" aria-hidden="true"></canvas>
     <h1 id="name" data-cur="Stir">Yuyue Liu</h1>
-    <p class="sub">Interaction designer in New York</p>
   </section>
 
   <section class="screen statement" data-moon="0.84 0.24 0.12 0.06" data-moon-sm="0.8 0.18 0.16 0.06">
@@ -449,8 +450,8 @@ $('#talk').addEventListener('click',e=>{const b=e.currentTarget.getBoundingClien
     const n=t*W.length;W.forEach((w,i)=>w.style.opacity=(.12+.88*Math.min(1,Math.max(0,n-i))).toFixed(2))}
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
 /* ---------- 3. cursor ---------- */
-(()=>{if(!fine)return;const c=$('#cur'),ct=$('#curT');let x=-100,y=-100,cx=x,cy=y;
-  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const h=e.target.closest('[data-cur]');c.classList.toggle('big',!!h);ct.textContent=h?h.dataset.cur:''},{passive:true});
+(()=>{if(!fine)return;const c=$('#cur');let x=-100,y=-100,cx=x,cy=y;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const h=e.target.closest('[data-cur],a,button');c.classList.toggle('big',!!h);c.style.setProperty('--p',(x/innerWidth).toFixed(3))},{passive:true});
   const f=()=>{cx+=(x-cx)*.25;cy+=(y-cy)*.25;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(f)};f()})();
 
 /* ---------- 4. project view ---------- */

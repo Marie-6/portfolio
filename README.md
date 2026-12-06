@@ -17,7 +17,7 @@ Full screen, night sky, no boxes or bars, and as few words as possible. One canv
 - **Click, hold and drag** to spin the moon (the far side is there too). Let go and it keeps turning, slows down, then drifts back to its real face.
 - **Click the sky** (anywhere empty) or "Let's talk." for a big bang: the moon explodes into a swirling galaxy of grains, then pulls itself back together.
 
-1. Hero — the moon, **Yuyue Liu** in moondust under it, and one line. The name is solid; move over it to stir its grains loose (like stirring ink); click it to drop a puff of dust; it slowly settles back
+1. Hero — the moon, **Yuyue Liu** under it. The name is solid; move over it to stir its grains loose (like stirring ink); click it to drop a puff of dust; it slowly settles back
 2. Statement — "I make things to share how I see the world…"; each word fades in as you scroll past it
 3. Work — one full screen per project: number, title, one line, "View project"; the picture (or outcome clip) beside it
 4. Project view — kind and year, title, pitch, role and tools, the main picture or clip, Watch (embedded), process images, the full case study pages, Next project. Arrow keys flip, Esc closes
@@ -25,7 +25,7 @@ Full screen, night sky, no boxes or bars, and as few words as possible. One canv
 6. About — two short paragraphs and where I studied
 7. Contact — huge "Let's talk." (click: big bang, and the email is copied) and links
 
-The cursor is a small white dot that opens into a thin white ring with a word (Stir, Open, Play, Copy). With "reduce motion" the moon still follows the scroll, but nothing animates or explodes.
+The cursor is a little moon (in place of the arrow, mouse only). Its phase follows the mouse like the big moon: dark on the left, full on the right. Over anything clickable it grows into a full moon.
 
 ## Style
 Night `#06070b`, ice `#ecebe6`, greys; orange `#ff5b1f` and blue `#6280ff` only on hover. Fonts: Geist (titles, semi-bold) and Geist Mono for small labels.
