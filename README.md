@@ -9,26 +9,26 @@ Live site: https://marie-6.github.io/portfolio/
 - `img/` — project images, the full portfolio pages (`pg01`–`pg31`) and game screenshots
 - `video/` — short silent outcome loops, one per project
 
-## Sections (v3: "fogged glass")
-Cinematic and quiet: night blue to ice white, everything slightly out of focus until you look at it. Fine film grain over the page.
+## Sections (v3: "grain")
+Light paper background; the work is always shown clear and sharp. The texture lives around it: stippled grain (thousands of dots) and frosted glass, in orange and blue.
 
-1. Hero — the rainy window from The Dream behind frosted glass. Wipe it with the mouse (or a finger) to see through; it slowly fogs back up. **Yuyue Liu** in thin type; each letter sharpens as the cursor comes near
-2. Statement — one sentence whose words come into focus one by one as you scroll
-3. Work — a gapless two-column grid of film stills, two per project, blurred and tinted cold blue. Hovering opens a clear lens around the cursor that shows the real picture; on phones the tile in the middle of the screen comes into focus. Click to open
-4. Project view — full screen; the picture (or clip) focuses in from a blur. Pitch, year/role/tools, Watch (embedded), process stills that sharpen as you scroll, the full case study pages, and a blurred "Next project". Arrow keys flip, Esc closes
-5. Side projects — the two games as tiles, click to play
-6. About, then a huge blurred "Let's talk" that comes into focus on hover; clicking copies the email
+1. Hero — **Yuyue Liu** drawn in black grain, with a flowing blue-and-orange grain wave under it. Move the mouse (or a finger) through it and the grains scatter, then drift back
+2. Work — the four projects as big rows: a sharp picture (or the outcome clip, playing while on screen) next to the title, pitch, type, year and role. A frosted-glass "Open project" button appears on hover
+3. Project view — slides up: title, pitch, year/role/tools, the main picture or clip, Watch (embedded), the process images (shown whole, not cropped), the full case study pages, and Next project. Arrow keys flip, Esc closes
+4. Side projects — the two games, with Play and Code
+5. About — bio and skills next to a breathing cloud of orange and blue grain that scatters when you touch it
+6. Contact — a frosted-glass panel with an orange glow that follows your mouse behind the glass (and a blue one that drifts away from it); clicking "Let's talk" copies the email
 
-The cursor is a thin ring that grows into a lens with a word (Open, Play, Copy…) over clickable things.
+The cursor is a small orange dot that grows into a blue circle with a word (Open, Play, Copy) over clickable things.
 
 ## Style
-Night `#05080d`, deep blue `#0b1622`, mist `#9fb5c8`, ice `#e4edf3`. Font: Inter Tight, very light (200–300) for big type, small spaced capitals for labels.
+Paper `#f4f3ef`, ink `#121212`, orange `#ff5b1f`, blue `#2f54ff`. Fonts: Inter Tight (big titles, semi-bold and tight) and IBM Plex Mono for small labels.
 
 ## Editing
 Everything you would change is at the top of the script in `index.html`:
 - `PROJECTS` — title, one-line pitch, year, role, tools, which portfolio pages belong to each project, the main picture (`hero`) and the four process images (`ads`, with captions)
 - `CLIP` — the outcome loop for each project (plays when the project is opened); add `paw`/`soft` here once those files exist
-- `still` in each project — the second picture beside it in the grid
+- `pos` in each project — which part of the main picture to keep when it's cropped in the list
 - `WATCH` — the full videos with sound (The Dream on Vimeo, the Last Stop demo on YouTube)
 - `RESUME` — the résumé PDF
 
