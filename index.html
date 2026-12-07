@@ -202,21 +202,6 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .quotes figcaption b{display:block;font-weight:500}
 .quotes figure:nth-child(2){margin-top:70px}.quotes figure:nth-child(3){margin-top:140px}
 @media (max-width:860px){.quotes figure:nth-child(n){margin-top:0}}
-/* storyline: a sideways strip; the page scrolls straight past it, drag or swipe to move through the sketches */
-.sb-stick{display:flex;flex-direction:column;gap:34px}
-.sb-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:0 var(--pad)}
-.sb-act{font-size:clamp(28px,3.4vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1}
-.sb-track{display:flex;gap:clamp(16px,2vw,30px);padding:0 var(--pad);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 var(--pad);scrollbar-width:none;cursor:grab}
-.sb-track::-webkit-scrollbar{display:none}
-.sb-track.grab{cursor:grabbing;scroll-snap-type:none;user-select:none;-webkit-user-select:none}
-.sb-track img{-webkit-user-drag:none;pointer-events:none}
-.sb-card{flex:0 0 clamp(270px,36vw,560px);margin:0;scroll-snap-align:start}
-.sb-card img{width:100%;aspect-ratio:386/155;object-fit:cover;border-radius:4px;background:#f6f5f1}
-.sb-card figcaption{margin-top:16px;display:grid;grid-template-columns:34px 1fr;gap:8px;color:var(--grey);max-width:470px}
-.sb-card figcaption span{color:var(--dim)}
-.sb-line{height:1px;background:rgba(236,235,230,.12);margin:0 var(--pad)}
-.sb-line i{display:block;height:100%;background:var(--ice);transform-origin:left;transform:scaleX(0)}
-@media (max-width:820px){.sb-card{flex-basis:78vw}}
 /* modeling */
 .space+.space{margin-top:150px}
 .space .d-two{margin-bottom:40px}
@@ -580,30 +565,12 @@ const DREAM={
   quotes:[['Jessie','3 dreams a week · being chased, flying','I’ve never really had a recurring dream, but sometimes I swear it picks up right where it left off, like a weird sequel.'],
           ['Tong Wang','4 dreams a week · dying, being chased','Sometimes I feel like my dreams might be trying to tell me something, but then I just shrug it off.'],
           ['Acherie','2 dreams a week · flying, teeth falling','Lucid dreaming? Never. I wake up and forget everything. No control, no awareness. It’s like my brain just resets.']],
-  acts:[[1,'Entering the dream'],[4,'Trying to get out'],[9,'Waking up']],
-  board:['There is an elevator in front of me. I step in, the doors close, and it goes up.',
-    'The doors open on a normal hallway. At the end, another elevator is waiting.',
-    'This time the corridor outside twists into a spiral, coloured like a nightmare.',
-    'I reach the room marked “up” and open the door: an endless staircase.',
-    'The elevator doors open and close once again.',
-    'I press the button to go up, and the elevator arrives.',
-    'Outside the door now: a long corridor of shallow water, rippling around my feet.',
-    'On the right, one door is half open. I push it. There is water everywhere.',
-    'I jolt awake, back in my room.',
-    '“Ding.” My laptop glows and chimes beside me.',
-    'I sit in front of the TV. The screen is black. Staring at my reflection, my eyes slowly close.',
-    'The TV is gone. I am in front of the same elevator, as if it had all been the start of another loop.'],
   keyframes:[
-    ['0:00 – 0:22','The start',[['k_shadow','Shadow of an elevator door'],['k_door','The old elevator'],['k_title','Title card']],
-      'A faint projection flickers on the wall: the shadow of an old elevator door. A bell chimes softly and the title appears.'],
-    ['0:23 – 0:50','Level 1',[['k_buttons','Elevator buttons'],['k_spiraldoor','Doors open on the spiral'],['k_spiral','Spiral corridor']],
-      'First person. You step in and the doors close. Reality starts to bend. The elevator rises in silence, stops hard, and opens on a spiral corridor.'],
-    ['0:51 – 1:22','Level 2',[['k_cctv','Security camera view'],['k_321','One button lights up'],['k_dark','Dark corridor'],['k_flood','Flooded corridor'],['k_reddoor','Red door'],['k_sea','Sea under the stars']],
-      'The doors close, seen from a distant security camera. One button lights up again. Then underwater: the corridor is flooded, and a half-open door glows red. Behind it, an endless sea runs into a sky full of stars.'],
-    ['1:23 – 2:05','Awake',[['k_bed','The room'],['k_desk','The desk'],['k_window','Rain on the window'],['k_sofa','The sofa'],['k_tv','The black TV']],
-      '“Ding.” A sudden fall, from water to bed. At the desk a screen flashes, another “ding.” Rain outside. Down the stairs and onto the sofa; the TV is dark, holding only a little light. Staring into it, the eyes close.'],
-    ['2:06 – 2:30','Looping',[['k_black','The spiral returns'],['k_white','In daylight'],['k_gate','The elevator again'],['k_gate2','The doors']],
-      'The spiral corridor comes back, now in daylight, calm and almost tender. The camera glides into the elevator once more, and the loop starts again.']]
+    ['0:00 – 0:22','The start',[['k_shadow','Shadow of an elevator door'],['k_door','The old elevator'],['k_title','Title card']]],
+    ['0:23 – 0:50','Level 1',[['k_buttons','Elevator buttons'],['k_spiraldoor','Doors open on the spiral'],['k_spiral','Spiral corridor']]],
+    ['0:51 – 1:22','Level 2',[['k_cctv','Security camera view'],['k_321','One button lights up'],['k_dark','Dark corridor'],['k_flood','Flooded corridor'],['k_reddoor','Red door'],['k_sea','Sea under the stars']]],
+    ['1:23 – 2:05','Awake',[['k_bed','The room'],['k_desk','The desk'],['k_window','Rain on the window'],['k_sofa','The sofa'],['k_tv','The black TV']]],
+    ['2:06 – 2:30','Looping',[['k_black','The spiral returns'],['k_white','In daylight'],['k_gate','The elevator again'],['k_gate2','The doors']]]]
 };
 function dreamBody(p,w){const D=DREAM;
   return `<div class="v-sec"><p class="d-say" data-say>Dreams have an irresistible pull on me. I often write them down when I wake up, trying to rebuild them from fragments that are already fading.</p>
@@ -619,10 +586,6 @@ function dreamBody(p,w){const D=DREAM;
   <div class="v-sec"><div class="lab mono grey">Interviews</div>
     <div class="quotes">${D.quotes.map(([n,f,q])=>`<figure class="rise"><blockquote>“${q}”</blockquote><figcaption class="mono"><b>${n}</b><span class="grey">${f}</span></figcaption></figure>`).join('')}</div></div>
   <div class="v-sec"><p class="d-say" data-say>I wanted to explore how lost we are in dreams, how unsure we are of who we are, and how the mind fights, breaks through or gives in when the same dream keeps coming back.</p></div>
-  <div class="v-sec" style="padding-left:0;padding-right:0"><div class="sb" id="sb"><div class="sb-stick">
-    <div class="sb-head"><span class="lab mono grey" style="margin:0">Storyline</span><span class="sb-act" id="sbact">${D.acts[0][1]}</span></div>
-    <div class="sb-track" id="sbtrack">${D.board.map((c,k)=>`<figure class="sb-card">${di('sb'+String(k+1).padStart(2,'0'),'Storyboard sketch '+(k+1))}<figcaption class="mono"><span>${String(k+1).padStart(2,'0')}</span>${c}</figcaption></figure>`).join('')}</div>
-    <div class="sb-line"><i id="sbline"></i></div></div></div></div>
   <div class="v-sec"><div class="lab mono grey">Modeling, in Blender</div>
     <div class="space"><div class="d-two"><h3 class="d-h rise">The room</h3><p class="d-p g rise">A cyber room where the protagonist wakes up: the step from inner chaos to a built, solid reality. Next to the soft, surreal dream, this closed room asks how we find our way after waking.</p></div>
       <div class="zoom">${di('room_render','The living room: rain on the window, the city outside, the sofa and the round table')}</div>
@@ -635,27 +598,14 @@ function dreamBody(p,w){const D=DREAM;
       <div class="cors">${[['cor_twist','Twisted'],['cor_water','Flooded'],['cor_white','In daylight']].map(([k,t])=>`<figure class="rise">${di(k,t+' corridor')}</figure>`).join('')}</div>
       <figure class="mat"><div class="mats">${[1,2,3,4,5,6].map(n=>`<div class="rise">${di('mat'+n,'Material sphere '+n)}</div>`).join('')}</div><figcaption class="mono">Materials, built from nodes</figcaption></figure></div></div>
   <div class="v-sec"><div class="lab mono grey">Keyframes</div>
-    <div class="kf" id="kf"><i class="kf-fill" id="kffill"></i>${D.keyframes.map(([t,h,shots,c])=>`<div class="ch"><div><span class="t mono">${t}</span><h4>${h}</h4><p class="d-p">${c}</p></div><div class="shots">${shots.map(([k,a])=>di(k,a)).join('')}</div></div>`).join('')}</div>
+    <div class="kf" id="kf"><i class="kf-fill" id="kffill"></i>${D.keyframes.map(([t,h,shots])=>`<div class="ch"><div><span class="t mono">${t}</span><h4>${h}</h4></div><div class="shots">${shots.map(([k,a])=>di(k,a)).join('')}</div></div>`).join('')}</div>
     <p class="mono grey" style="margin-top:90px">Music made with Suno.</p></div>`;
 }
 // scroll-driven motion inside an open project (only what the page has)
-// storyline strip: its own sideways scroll (wheel/trackpad sideways, swipe, or click-and-drag); the line and act title follow it
-function sbWire(tr){
-  const upd=()=>{const m=Math.max(1,tr.scrollWidth-tr.clientWidth),k=Math.min(1,tr.scrollLeft/m);$('#sbline').style.transform=`scaleX(${k.toFixed(3)})`;
-    const mid=tr.getBoundingClientRect().left+tr.clientWidth/2;let n=1,best=1e9;
-    tr.querySelectorAll('.sb-card').forEach((c,j)=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<best){best=d;n=j+1}});
-    if(tr.scrollLeft<4)n=1;let a=DREAM.acts[0][1];for(const [s,t] of DREAM.acts)if(n>=s)a=t;$('#sbact').textContent=a};
-  tr.addEventListener('scroll',upd,{passive:true});upd();
-  let d=null;
-  tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;d={x:e.clientX,l:tr.scrollLeft};tr.classList.add('grab');tr.setPointerCapture(e.pointerId)});
-  tr.addEventListener('pointermove',e=>{if(d)tr.scrollLeft=d.l-(e.clientX-d.x)});
-  const end=()=>{if(!d)return;d=null;tr.classList.remove('grab')};
-  tr.addEventListener('pointerup',end);tr.addEventListener('pointercancel',end)}
 function story(remeasure){if(cur<0)return;const h=innerHeight,vr=view.getBoundingClientRect();
   view.querySelectorAll('[data-say]').forEach(p=>{if(!p._w){p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');p._w=[...p.querySelectorAll('.w')]}
     const r=p.getBoundingClientRect(),t=reduce?1:Math.min(1,Math.max(0,(h*.85-r.top)/(r.height+h*.35))),n=t*p._w.length;
     p._w.forEach((w,i)=>w.style.opacity=(.12+.88*Math.min(1,Math.max(0,n-i))).toFixed(2))});
-  const tr=$('#sbtrack');if(tr&&!tr._on){tr._on=1;sbWire(tr)}
   if(!reduce){view.querySelectorAll('.zoom img').forEach(im=>{const r=im.parentNode.getBoundingClientRect(),t=Math.min(1,Math.max(0,(h-r.top)/(h+r.height)));im.style.transform=`scale(${(1.14-.14*t).toFixed(4)})`});}
   const kf=$('#kf');if(kf){const r=kf.getBoundingClientRect();$('#kffill').style.transform=`scaleY(${Math.min(1,Math.max(0,(h*.6-r.top)/r.height)).toFixed(3)})`;
     kf.querySelectorAll('.ch').forEach(c=>{if(c.getBoundingClientRect().top<h*.78)c.classList.add('in')})}
