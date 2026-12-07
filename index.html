@@ -146,6 +146,8 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .v-sec{padding:110px var(--pad) 0}
 .v-sec .lab{margin-bottom:22px}
+.v-demo+.v-demo{margin-top:90px}
+.v-demo video{width:100%;display:block;border-radius:4px;background:#0e0f14}
 .v-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media (max-width:720px){.v-grid{grid-template-columns:1fr}}
 .v-grid img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#0e0f14;border-radius:4px}
@@ -167,7 +169,7 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 
 <header class="nav mono up">
   <a class="me" href="#top">Yuyue Liu</a>
-  <nav><a href="#play">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main id="top">
@@ -229,11 +231,18 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 const EMAIL='liuyuyue73@gmail.com';
 const RESUME=''; // e.g. 'resume.pdf'
 // Silent outcome loops, shown in the list and at the top of the project. Add paw/soft once those files exist.
-const CLIP={dream:'video/dream.mp4',last:'video/laststop.mp4'};
+const CLIP={dream:'video/dream.mp4',last:'video/laststop.mp4',twinyl:'video/twinyl.mp4'};
+// Silent demo clips shown inside the project, under the cover.
+const DEMOS={twinyl:[['video/twinyl-interaction.mp4','Interaction'],['video/twinyl-motion.mp4','Motion']]};
 // Full videos with sound.
 const WATCH={dream:{label:'Watch the film',kind:'vimeo',id:'1135977814'},last:{label:'Watch the game demo',kind:'youtube',id:'-rif0l59gDg'}};
 // pos = which part of the main picture to keep when it is cropped; moon = how full the moon is behind it (0 new … 1 full)
-const PROJECTS=[]; // only the two games are shown now (see #play)
+const PROJECTS=[
+ {id:'twinyl',title:'Twinyl',kind:'Record shop website',year:'2026',role:'UI/UX, motion, prototype',pos:'50% 50%',moon:.5,
+  tools:['HTML','CSS','JavaScript'],
+  pitch:'An online record shop where new and used copies sit side by side, and every used copy is graded in plain words.',
+  hero:'twinyl_hero',ads:[['twinyl_used','Used copies'],['twinyl_versions','Compare versions'],['twinyl_cart','Cart'],['twinyl_checkout','Checkout']]}
+];
 /* ================================= */
 
 const $=s=>document.querySelector(s);
@@ -444,25 +453,28 @@ $('#talk').addEventListener('click',e=>{const b=e.currentTarget.getBoundingClien
 const view=$('#view');let cur=-1,lastFocus=null;
 const embed=w=>w.kind==='vimeo'?`https://player.vimeo.com/video/${w.id}?autoplay=1&dnt=1`:`https://www.youtube-nocookie.com/embed/${w.id}?autoplay=1&rel=0`;
 const riser=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');riser.unobserve(e.target)}}),{root:view,threshold:.1});
+const demo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{root:view,threshold:.35});
 function openProject(i){
   const p=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length],w=WATCH[p.id];cur=i;
   const media=CLIP[p.id]&&!reduce?`<video src="${CLIP[p.id]}" poster="${img(p.hero)}" autoplay muted loop playsinline></video>`:`<img src="${img(p.hero)}" alt="${p.title}">`;
   view.innerHTML=`<div class="v-bar mono up"><span class="grey">0${i+1} / 0${PROJECTS.length}</span><button id="vclose" type="button">Close ✕</button></div>
     <div class="v-top"><span class="mono up grey">${p.kind} · ${p.year}</span><h2 class="v-title">${p.title}</h2>
       <div class="v-info"><div><p class="v-pitch">${p.pitch}</p>
-        <div class="v-acts links mono up">${w?`<button id="vwatch" type="button">▶ ${w.label}</button>`:''}<button id="vpages" type="button">Full case study ↓</button></div></div>
+        <div class="v-acts links mono up">${w?`<button id="vwatch" type="button">▶ ${w.label}</button>`:''}${p.pages?'<button id="vpages" type="button">Full case study ↓</button>':''}</div></div>
         <dl class="mono"><dt>Role</dt><dd>${p.role}</dd><dt>Tools</dt><dd>${p.tools.join(', ')}</dd></dl></div></div>
     <div class="v-media">${media}</div><div id="vidslot"></div>
+    ${DEMOS[p.id]&&!reduce?`<div class="v-sec">${DEMOS[p.id].map(([u,c])=>`<figure class="v-demo rise"><figcaption class="lab mono up grey">${c}</figcaption><video src="${u}" muted loop playsinline preload="none"></video></figure>`).join('')}</div>`:''}
     <div class="v-sec"><div class="lab mono up grey">Process</div>
       <div class="v-grid">${p.ads.map(([k,c])=>`<figure class="rise"><img src="${img(k)}" alt="${c}" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div></div>
     <div id="pageslot"></div>
-    <button class="v-next" id="vnext" type="button"><span class="mono up grey">Next project →</span><span class="t">${nx.title}</span></button>`;
+    ${PROJECTS.length>1?`<button class="v-next" id="vnext" type="button"><span class="mono up grey">Next project →</span><span class="t">${nx.title}</span></button>`:''}`;
   view.scrollTop=0;
   view.querySelectorAll('.rise').forEach(el=>riser.observe(el));
+  view.querySelectorAll('.v-demo video').forEach(v=>demo.observe(v));
   $('#vclose').onclick=closeProject;
-  $('#vnext').onclick=()=>openProject((i+1)%PROJECTS.length);
+  if($('#vnext'))$('#vnext').onclick=()=>openProject((i+1)%PROJECTS.length);
   if(w)$('#vwatch').onclick=()=>{$('#vidslot').innerHTML=`<div class="vid"><iframe src="${embed(w)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${w.label}"></iframe></div>`;$('#vwatch').remove();$('#vidslot').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
-  $('#vpages').onclick=()=>{const s=$('#pageslot');
+  if($('#vpages'))$('#vpages').onclick=()=>{const s=$('#pageslot');
     if(!s.innerHTML){const pg=[];for(let n=p.pages[0];n<=p.pages[1];n++)pg.push(`img/pg${String(n).padStart(2,'0')}.webp`);
       s.className='v-sec';s.innerHTML=`<div class="lab mono up grey">Case study</div><div class="pages">${pg.map((u,k)=>`<img src="${u}" alt="${p.title}, page ${k+1}" loading="lazy">`).join('')}</div>`}
     s.scrollIntoView({behavior:reduce?'auto':'smooth'})};
@@ -473,6 +485,7 @@ function closeProject(){view.classList.remove('on');document.body.style.overflow
   setTimeout(()=>{if(cur<0)view.innerHTML=''},600);if(lastFocus)lastFocus.focus({preventScroll:true})}
 addEventListener('keydown',e=>{if(cur<0)return;
   if(e.key==='Escape')closeProject();
+  if(PROJECTS.length<2)return;
   if(e.key==='ArrowRight')openProject((cur+1)%PROJECTS.length);
   if(e.key==='ArrowLeft')openProject((cur+PROJECTS.length-1)%PROJECTS.length)});
 </script>
