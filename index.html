@@ -232,8 +232,6 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .cors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
 @media (max-width:820px){.cors{grid-template-columns:1fr}}
 .cors img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
-.cors figcaption{margin-top:12px;color:var(--grey)}
-.cors figcaption b{display:block;color:var(--ice);font-weight:500}
 .cwire{display:grid;grid-template-columns:309fr 177fr;gap:18px}
 .cwire img{width:100%;height:100%;object-fit:cover;border-radius:4px}
 .mat{margin-top:80px}
@@ -633,7 +631,7 @@ function dreamBody(p,w){const D=DREAM;
       <div class="elev r rise">${di('elev_r1','Inside the elevator')}${di('elev_r2','The elevator in the hall')}${di('elev_r3','The elevator from above')}</div></div>
     <div class="space"><div class="d-two"><h3 class="d-h rise">The corridor</h3><p class="d-p g rise">A corridor of identical doors: repetition, doubt, being stuck. Every door could be a way out, or another you, and because they are all the same you keep going round, the way dreams cycle through memories and things left unsaid.</p></div>
       <div class="cwire rise">${di('cor_wire1','Corridor model, wireframe')}${di('cor_wire2','Twisted corridor model, wireframe')}</div>
-      <div class="cors">${[['cor_twist','Twisted','Space stops making sense. Who you are and what you remember fold in on themselves.'],['cor_water','Flooded','Still water, and the fear of what lies under it.'],['cor_white','In daylight','Strange but calm: a moment of peace, a fragile clarity inside a bent world.']].map(([k,t,c])=>`<figure class="rise">${di(k,t+' corridor')}<figcaption><b>${t}</b>${c}</figcaption></figure>`).join('')}</div>
+      <div class="cors">${[['cor_twist','Twisted'],['cor_water','Flooded'],['cor_white','In daylight']].map(([k,t])=>`<figure class="rise">${di(k,t+' corridor')}</figure>`).join('')}</div>
       <figure class="mat"><div class="mats">${[1,2,3,4,5,6].map(n=>`<div class="rise">${di('mat'+n,'Material sphere '+n)}</div>`).join('')}</div><figcaption class="mono">Materials, built from nodes</figcaption></figure></div></div>
   <div class="v-sec"><div class="lab mono grey">Keyframes</div>
     <div class="kf" id="kf"><i class="kf-fill" id="kffill"></i>${D.keyframes.map(([t,h,shots,c])=>`<div class="ch"><div><span class="t mono">${t}</span><h4>${h}</h4><p class="d-p">${c}</p></div><div class="shots">${shots.map(([k,a])=>di(k,a)).join('')}</div></div>`).join('')}</div>
