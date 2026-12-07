@@ -404,8 +404,11 @@ const Sky=(()=>{
     const sm=innerWidth<760;anchors=[...document.querySelectorAll('[data-moon]')].map(sec=>{
       const top=sec.getBoundingClientRect().top+scrollY,h=sec.offsetHeight,c=top+h/2;
       if(sec.dataset.moon==='pic'){ // behind the picture, like an eclipse
-        const pr=sec.querySelector('.pic').getBoundingClientRect(),py=pr.top+scrollY+pr.height/2;
-        return{c,x:(pr.left+pr.width/2)/innerWidth,y:.5+(py-c)/innerHeight,r:Math.hypot(pr.width,pr.height)*.52/Math.min(innerWidth,innerHeight),p:+sec.dataset.phase,sec}}
+        const pr=sec.querySelector('.pic').getBoundingClientRect(),tr=sec.querySelector('.txt').getBoundingClientRect(),py=pr.top+scrollY+pr.height/2,rp=Math.hypot(pr.width,pr.height)*.52;
+        // slide it away from the words, just enough that its rim stops short of them
+        let cx=pr.left+pr.width/2;
+        if(tr.left>=pr.right)cx-=Math.max(0,cx+rp-(tr.left-16));else if(tr.right<=pr.left)cx+=Math.max(0,tr.right+16-(cx-rp));
+        return{c,x:cx/innerWidth,y:.5+(py-c)/innerHeight,r:rp/Math.min(innerWidth,innerHeight),p:+sec.dataset.phase,sec}}
       const v=(sm&&sec.dataset.moonSm||sec.dataset.moon).split(' ').map(Number);return{c,x:v[0],y:v[1],r:v[2],p:v[3],sec}});
   }
   function aim(){ // pick the moon's target from the scroll position
