@@ -148,6 +148,18 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .v-sec .lab{margin-bottom:22px}
 .v-demo+.v-demo{margin-top:90px}
 .v-demo video{width:100%;display:block;border-radius:4px;background:#0e0f14}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:start}
+.wcol{display:flex;flex-direction:column;gap:24px;will-change:transform}
+.wcol:nth-child(even){margin-top:110px}
+.wall figure,.phones figure{margin:0}
+.wall img,.phones img{width:100%;height:auto;display:block;border-radius:6px;background:#f3eee5}
+.wall figcaption,.phones figcaption{margin-top:10px;color:var(--grey)}
+.phones{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:120px;align-items:start}
+.phones img{border-radius:16px}
+.phones figure:nth-child(even){margin-top:80px}
+@media (max-width:820px){.wall{display:block;columns:2;column-gap:14px}.wcol{display:contents}.wall figure{break-inside:avoid;margin-bottom:22px}
+  .phones{grid-template-columns:repeat(5,62vw);overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:80px calc(-1*var(--pad)) 0;padding:0 var(--pad)}
+  .phones figure{scroll-snap-align:center}.phones figure:nth-child(even){margin-top:0}}
 .v-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media (max-width:720px){.v-grid{grid-template-columns:1fr}}
 .v-grid img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#0e0f14;border-radius:4px}
@@ -241,7 +253,13 @@ const PROJECTS=[
  {id:'twinyl',title:'Twinyl',kind:'Record shop website',year:'2026',role:'UI/UX, motion, prototype',pos:'50% 50%',moon:.5,
   tools:['HTML','CSS','JavaScript'],
   pitch:'An online record shop where new and used copies sit side by side, and every used copy is graded in plain words.',
-  hero:'twinyl_hero',ads:[['twinyl_used','Used copies'],['twinyl_versions','Compare versions'],['twinyl_cart','Cart'],['twinyl_checkout','Checkout']]}
+  hero:'twinyl_hero',ads:[],
+  // hi-fi pages: desktop wall in four columns [file, caption, height at 1200 wide], then phones
+  screens:{desk:[[['tw_home','Home',3276],['tw_track','Order tracking',734]],
+                 [['tw_cart','Cart',1230],['tw_checkout','Checkout',1416],['tw_saved','Saved',1190]],
+                 [['tw_results','Results',1336],['tw_product','Product',2144],['tw_signin','Sign in',750]],
+                 [['tw_grading','Grading guide',2028],['tw_help','Help',1932]]],
+           phone:[['tw_m_home','Home'],['tw_m_results','Results'],['tw_m_product','Product'],['tw_m_cart','Cart'],['tw_m_checkout','Checkout']]}}
 ];
 /* ================================= */
 
@@ -454,6 +472,14 @@ const view=$('#view');let cur=-1,lastFocus=null;
 const embed=w=>w.kind==='vimeo'?`https://player.vimeo.com/video/${w.id}?autoplay=1&dnt=1`:`https://www.youtube-nocookie.com/embed/${w.id}?autoplay=1&rel=0`;
 const riser=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');riser.unobserve(e.target)}}),{root:view,threshold:.1});
 const demo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{root:view,threshold:.35});
+// hi-fi pages: a wall of full desktop pages (middle column drifts against the others) and a row of phones
+const showcase=p=>`<div class="v-sec"><div class="lab mono up grey">Hi-fi pages</div>
+  <div class="wall">${p.screens.desk.map((col,ci)=>`<div class="wcol" data-k="${ci%2?-1:.5}">${col.map(([k,c,h])=>`<figure><img src="img/${k}.webp" width="1200" height="${h}" alt="${p.title}: ${c} page" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div>`).join('')}</div>
+  <div class="phones">${p.screens.phone.map(([k,c])=>`<figure class="rise"><img src="img/${k}.webp" width="780" height="1688" alt="${p.title}: ${c} on a phone" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div></div>`;
+function drift(){const w=view.querySelector('.wall');if(!w||reduce)return;const r=w.getBoundingClientRect(),
+  t=(innerHeight/2-(r.top+r.height/2))/(r.height/2+innerHeight/2); // -1 below … 1 above
+  w.querySelectorAll('.wcol').forEach(c=>c.style.transform=`translateY(${(t*+c.dataset.k*90).toFixed(1)}px)`)}
+view.addEventListener('scroll',drift,{passive:true});addEventListener('resize',()=>{if(cur>=0)drift()});
 function openProject(i){
   const p=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length],w=WATCH[p.id];cur=i;
   const media=CLIP[p.id]&&!reduce?`<video src="${CLIP[p.id]}" poster="${img(p.hero)}" autoplay muted loop playsinline></video>`:`<img src="${img(p.hero)}" alt="${p.title}">`;
@@ -464,13 +490,15 @@ function openProject(i){
         <dl class="mono"><dt>Role</dt><dd>${p.role}</dd><dt>Tools</dt><dd>${p.tools.join(', ')}</dd></dl></div></div>
     <div class="v-media">${media}</div><div id="vidslot"></div>
     ${DEMOS[p.id]&&!reduce?`<div class="v-sec">${DEMOS[p.id].map(([u,c])=>`<figure class="v-demo rise"><figcaption class="lab mono up grey">${c}</figcaption><video src="${u}" muted loop playsinline preload="none"></video></figure>`).join('')}</div>`:''}
-    <div class="v-sec"><div class="lab mono up grey">Process</div>
-      <div class="v-grid">${p.ads.map(([k,c])=>`<figure class="rise"><img src="${img(k)}" alt="${c}" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div></div>
+    ${p.screens?showcase(p):''}
+    ${p.ads.length?`<div class="v-sec"><div class="lab mono up grey">Process</div>
+      <div class="v-grid">${p.ads.map(([k,c])=>`<figure class="rise"><img src="${img(k)}" alt="${c}" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div></div>`:''}
     <div id="pageslot"></div>
     ${PROJECTS.length>1?`<button class="v-next" id="vnext" type="button"><span class="mono up grey">Next project →</span><span class="t">${nx.title}</span></button>`:''}`;
   view.scrollTop=0;
   view.querySelectorAll('.rise').forEach(el=>riser.observe(el));
   view.querySelectorAll('.v-demo video').forEach(v=>demo.observe(v));
+  drift();
   $('#vclose').onclick=closeProject;
   if($('#vnext'))$('#vnext').onclick=()=>openProject((i+1)%PROJECTS.length);
   if(w)$('#vwatch').onclick=()=>{$('#vidslot').innerHTML=`<div class="vid"><iframe src="${embed(w)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${w.label}"></iframe></div>`;$('#vwatch').remove();$('#vidslot').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
