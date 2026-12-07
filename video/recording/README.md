@@ -7,7 +7,18 @@ Method: [How to make a project video](https://course-production-b83a.up.railway.
 | `../offthetable.mp4` | live game, mouse mode, 1280×800 viewport | 22–37 s, cropped to the game canvas (960×600 → 1280×800) |
 | `../pigeons.mp4` | live game, Medium mode, Space key only, 1280×800 viewport | 57.5–71.5 s (streets 6 → 10, no hits) |
 
-Both clips are H.264, 30 fps, no audio, `+faststart`.
+| `../twinyl.mp4` | Twinyl prototype, shopper flow, 1440×900 viewport | 0.9–42.4 s, scaled to 1280×800 |
+| `../twinyl-interaction.mp4` | same flow, pauses halved (`twinyl-interaction.mjs`) | 0.9–20.9 s, scaled to 1280×800 |
+| `../twinyl-motion.mp4` | motion tour (`twinyl-motion.mjs`) | 1.0–36.3 s, scaled to 1280×800 |
+
+All clips are H.264, 30 fps, no audio, `+faststart`.
+
+## Twinyl
+- Interaction demo: search "kind of blue" → product → Used tab → open the 2015 reissue → add the "Plays great (VG+)" copy → cart → check out → demo address. 7/7 checks pass (`twinyl-interaction-report.json`).
+- Motion demo: hero parallax and scroll reveals, mega menu on hover, needle button hover, sleeve → record on cover hover with the tonearm cursor and a scratch, save heart, New/Used tab slide, add-to-cart loader, toast and cart bump, tracklist needle-drop scrub. 6/6 checks pass (`twinyl-motion-report.json`). Played at real speed, so the motion timings match the spec.
+- Real controls only (mouse, wheel, typing). The prototype's code is not changed. The cart starts with its 3 sample records, and the address comes from its own "Fill a demo address" link.
+- The dot and tonearm are the prototype's own custom cursor (headless Chromium draws no system pointer).
+- The prototype is not in this repo. Its full documentation and raw takes are in its own folder, under `documentation/`.
 
 ## Inputs, honestly
 - Both games are played by a script through their real controls (mouse hold/sweep/release and M for Off The Table; tap and hold Space for Pigeons). The script reads game state only to decide *when* to press.
@@ -22,4 +33,8 @@ node cat.mjs "" 60       # writes out/cat-…/capture.webm, stills, report.json
 node pigeons.mjs "" 90   # writes out/pigeons-…/capture.webm, stills, report.json
 ffmpeg -n -ss 22 -i capture.webm -t 15 -vf "crop=960:600:160:78,scale=1280:-2,fps=30" -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -an -movflags +faststart offthetable.mp4
 ffmpeg -n -ss 57.5 -i capture.webm -t 14 -vf "scale=1280:-2,fps=30" -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -an -movflags +faststart pigeons.mp4
+node twinyl-interaction.mjs "file:///path/to/Twinyl — prototype/index.html"   # writes documentation/interaction-…/
+node twinyl-motion.mjs "file:///path/to/Twinyl — prototype/index.html"        # writes documentation/motion-…/
+ffmpeg -n -ss 0.9 -i capture.webm -t 20 -vf "scale=1280:-2,fps=30" -c:v libx264 -crf 22 -preset slow -pix_fmt yuv420p -an -movflags +faststart twinyl-interaction.mp4
+ffmpeg -n -ss 1.0 -i capture.webm -t 35.3 -vf "scale=1280:-2,fps=30" -c:v libx264 -crf 22 -preset slow -pix_fmt yuv420p -an -movflags +faststart twinyl-motion.mp4
 ```
