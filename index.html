@@ -267,7 +267,7 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 <main id="top">
   <section class="screen hero" data-moon="0.5 0.36 0.3 0.62" data-moon-sm="0.5 0.34 0.38 0.62">
     <canvas id="dust" aria-hidden="true"></canvas>
-    <h1 id="name" data-cur="Stir" data-moon-name>Yuyue Liu</h1>
+    <h1 id="name" data-cur="Stir">Yuyue Liu</h1>
   </section>
 
   <section class="screen statement" data-moon="0.84 0.24 0.12 0.06" data-moon-sm="0.8 0.18 0.16 0.06">
@@ -295,7 +295,7 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
   <section class="screen" id="about" data-moon="0.24 0.42 0.3 0.4" data-moon-sm="0.5 0.25 0.3 0.4">
     <div class="about">
       <div class="right">
-        <p>Hi, I’m <span data-moon-name>Yuyue Liu</span>. I go by Marie.</p>
+        <p>Hi, <span data-moon-name>I’m Yuyue Liu.</span> I go by Marie.</p>
         <p class="small">I design apps, build physical prototypes, and make games. My favorite part is getting an idea to the point where I can actually try it out. Sometimes that means tapping through a few screens, seeing how an object responds when I pick it up, or walking through a place I’ve built.</p>
         <p class="small">Away from my desk, I like taking dance classes, digging through record shops, and finding a quiet spot in the park.</p>
       </div>
@@ -563,13 +563,17 @@ $('#talk').addEventListener('click',e=>{const b=e.currentTarget.getBoundingClien
 (()=>{if(!fine)return;const c=$('#cur');let x=-100,y=-100,cx=x,cy=y;
   const hint=$('#hint'),hp=hint.querySelector('p');hp.innerHTML=hp.textContent.split(' ').map((w,i)=>`<s style="--i:${i}">${w}</s>`).join(' ');
   let moon=null;
-  function over(el){if(el===moon)return;moon=el;Sky.link(!!el);hint.classList.toggle('on',!!el);if(!el)return;
-    // float the line in the empty sky above the name, starting at its left edge
+  // near counts too: a margin around my name, so the cursor just above or below it still sets it off
+  const near=(px,py)=>{for(const el of document.querySelectorAll('[data-moon-name]')){const r=el.getBoundingClientRect(),m=Math.min(48,r.height*.8);
+    if(px>r.left-m&&px<r.right+m&&py>r.top-m&&py<r.bottom+m)return el}return null};
+  function over(el){if(el!==moon){moon=el;Sky.link(!!el);hint.classList.toggle('on',!!el)}if(!el)return;
+    // float the line in the empty sky above the name, starting at its left edge (again on scroll, since the name moves)
     const r=el.getBoundingClientRect(),hh=hint.offsetHeight,hw=hint.offsetWidth;
     hint.style.left=Math.max(20,Math.min(innerWidth-hw-20,r.left))+'px';hint.style.top=Math.max(80,r.top-hh-56)+'px'}
   addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const h=e.target.closest('[data-cur],a,button');c.classList.toggle('big',!!h);c.style.setProperty('--p',(x/innerWidth).toFixed(3));
-    over(e.target.closest('[data-moon-name]'))},{passive:true});
-  document.addEventListener('pointerleave',()=>over(null));addEventListener('scroll',()=>{if(moon)over(null)},{passive:true});
+    over(near(x,y))},{passive:true});
+  document.addEventListener('pointerleave',()=>over(null));  // scrolling moves the page under a cursor that stays still, so check what is under it now
+  addEventListener('scroll',()=>{if(x>=0)over(near(x,y))},{passive:true});
   const f=()=>{cx+=(x-cx)*.25;cy+=(y-cy)*.25;c.style.transform=`translate(${cx}px,${cy}px)`;
     requestAnimationFrame(f)};f()})();
 
