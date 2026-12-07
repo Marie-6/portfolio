@@ -292,7 +292,7 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
     </div>
   </section>
 
-  <section class="screen" id="about" data-moon="0.24 0.42 0.3 0.4" data-moon-sm="0.5 0.25 0.3 0.4">
+  <section class="screen" id="about" data-moon-to=".about .right" data-moon="0.24 0.42 0.3 0.4" data-moon-sm="0.5 0.25 0.3 0.4">
     <div class="about">
       <div class="right">
         <p>Hi, <span data-moon-name>I’m Yuyue Liu.</span> I go by Marie.</p>
@@ -417,7 +417,9 @@ const Sky=(()=>{
         let cx=pr.left+pr.width/2;
         if(tr.left>=pr.right)cx-=Math.max(0,cx+rp-(tr.left-16));else if(tr.right<=pr.left)cx+=Math.max(0,tr.right+16-(cx-rp));
         return{c,x:cx/innerWidth,y:.5+(py-c)/innerHeight,r:rp/Math.min(innerWidth,innerHeight),p:+sec.dataset.phase,sec}}
-      const v=(sm&&sec.dataset.moonSm||sec.dataset.moon).split(' ').map(Number);return{c,x:v[0],y:v[1],r:v[2],p:v[3],sec}});
+      const v=(sm&&sec.dataset.moonSm||sec.dataset.moon).split(' ').map(Number);
+      if(!sm&&sec.dataset.moonTo){const tr=sec.querySelector(sec.dataset.moonTo).getBoundingClientRect();v[1]=.5+(tr.top+scrollY+tr.height/2-c)/innerHeight} // line its middle up with the text's
+      return{c,x:v[0],y:v[1],r:v[2],p:v[3],sec}});
   }
   function aim(){ // pick the moon's target from the scroll position
     if(!anchors.length)return;const y=scrollY+innerHeight/2;let i=0;while(i<anchors.length-1&&anchors[i+1].c<=y)i++;
