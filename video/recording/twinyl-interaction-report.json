@@ -1,85 +1,73 @@
 {
   "project": "file:///Users/marie/Desktop/homework/UI_UX/Twinyl%20%E2%80%94%20prototype/index.html",
   "viewport": {
-    "width": 1440,
-    "height": 900
+    "width": 960,
+    "height": 600
   },
-  "input": "Real controls only: mouse clicks, wheel scrolling and typing. No page code changed.",
+  "input": "Real controls only: mouse moves, hovers, clicks and wheel scrolling. No page code changed.",
   "checks": [
     {
-      "name": "Searching \"kind of blue\" lists the album",
+      "name": "Needle buttons in the hover lab",
       "pass": true,
-      "detail": "1 matching title(s)"
+      "detail": "2 buttons"
     },
     {
-      "name": "Card opens the product page",
-      "pass": true,
-      "detail": "#p-0"
-    },
-    {
-      "name": "Used tab switches the main offer to a used copy",
-      "pass": true,
-      "detail": "Add used copy to cart"
-    },
-    {
-      "name": "Opening a version row lists its graded copies",
+      "name": "Load results shows the loading state",
       "pass": true
     },
     {
-      "name": "Adding a graded used copy updates the cart count",
+      "name": "Hovering a cover turns it into a record",
+      "pass": true
+    },
+    {
+      "name": "Track scrub shows where the needle lands",
+      "pass": true,
+      "detail": "A2 Freddie Freeloader 6:38 of 9:46"
+    },
+    {
+      "name": "Buy button adds to cart",
       "pass": true,
       "detail": "3 → 4"
-    },
-    {
-      "name": "Cart lists the added copy (4 records)",
-      "pass": true,
-      "detail": "4 records · 1 new, 3 used copies"
-    },
-    {
-      "name": "Check out opens the guest checkout",
-      "pass": true,
-      "detail": "#checkout"
     }
   ],
   "errors": [],
   "marks": [
     [
-      "home",
-      1.04
+      "needle",
+      1.09
     ],
     [
-      "results",
-      4.3
+      "loaders",
+      3.94
     ],
     [
-      "product",
-      6.92
+      "cursor-rest",
+      6.42
     ],
     [
-      "used",
-      8.4
+      "loading",
+      8.22
     ],
     [
-      "versions",
-      9.77
+      "sleeve",
+      11.8
     ],
     [
-      "add",
-      11.95
+      "price-drop",
+      19.21
     ],
     [
-      "cart",
-      13.52
+      "track",
+      21.59
     ],
     [
-      "checkout",
-      16.34
+      "buy",
+      25.53
     ],
     [
       "end",
-      20.41
+      29.24
     ]
   ],
-  "cartBefore": "3",
-  "seconds": 21.016
+  "seconds": 29.24
 }
