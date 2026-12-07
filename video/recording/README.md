@@ -6,8 +6,7 @@ Method: [How to make a project video](https://course-production-b83a.up.railway.
 |---|---|---|
 | `../offthetable.mp4` | live game, mouse mode, 1280×800 viewport | 22–37 s, cropped to the game canvas (960×600 → 1280×800) |
 | `../pigeons.mp4` | live game, Medium mode, Space key only, 1280×800 viewport | 57.5–71.5 s (streets 6 → 10, no hits) |
-
-| `../twinyl.mp4` | Twinyl prototype, shopper flow, 1440×900 viewport | 0.9–42.4 s, scaled to 1280×800 |
+| `../twinyl.mp4` | Twinyl prototype, shopper flow, 1440×900 viewport | 2 s logo intro (Hero · ink), 0.5 s fade, then 0.9–42.4 s scaled to 1280×800 |
 | `../twinyl-interaction.mp4` | same flow, pauses halved (`twinyl-interaction.mjs`) | 0.9–20.9 s, scaled to 1280×800 |
 | `../twinyl-motion.mp4` | motion tour (`twinyl-motion.mjs`) | 1.0–36.3 s, scaled to 1280×800 |
 
@@ -36,5 +35,7 @@ ffmpeg -n -ss 57.5 -i capture.webm -t 14 -vf "scale=1280:-2,fps=30" -c:v libx264
 node twinyl-interaction.mjs "file:///path/to/Twinyl — prototype/index.html"   # writes documentation/interaction-…/
 node twinyl-motion.mjs "file:///path/to/Twinyl — prototype/index.html"        # writes documentation/motion-…/
 ffmpeg -n -ss 0.9 -i capture.webm -t 20 -vf "scale=1280:-2,fps=30" -c:v libx264 -crf 22 -preset slow -pix_fmt yuv420p -an -movflags +faststart twinyl-interaction.mp4
+# logo intro for twinyl.mp4: pop in, hold 2 s, fade into the clip
+ffmpeg -loop 1 -framerate 30 -t 2.5 -i "Hero · ink.png" -i twinyl.mp4 -/filter_complex twinyl-intro-filter.txt -map "[v]" -c:v libx264 -crf 22 -preset slow -pix_fmt yuv420p -an -movflags +faststart twinyl-with-logo.mp4
 ffmpeg -n -ss 1.0 -i capture.webm -t 35.3 -vf "scale=1280:-2,fps=30" -c:v libx264 -crf 22 -preset slow -pix_fmt yuv420p -an -movflags +faststart twinyl-motion.mp4
 ```
