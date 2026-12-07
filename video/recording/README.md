@@ -9,6 +9,7 @@ Method: [How to make a project video](https://course-production-b83a.up.railway.
 | `../twinyl.mp4` | Twinyl prototype, shopper flow, 1440×900 viewport | 2 s logo intro (Hero · ink), 0.5 s fade, then 0.9–42.4 s scaled to 1280×800 |
 | `../twinyl-interaction.mp4` | the prototype's motion spec page (`#spec`) plus one product page, 960×600 viewport (`twinyl-interaction.mjs`) | 0.8–29.2 s, scaled up to 1280×800 |
 | `../twinyl-motion.mp4` | motion tour (`twinyl-motion.mjs`) | 1.0–36.3 s, scaled to 1280×800 |
+| `../dream.mp4` | the film on Vimeo (1135977814), 1920×1080 60 fps, cut by `dream-edit.py` | 36.6 s: opening lobby + title 3.0–8.0 s → room wake-up 83.6–88.6 → white spiral, gate glitch, warm lobby 128.6–136.6 → the whole purple corridor shot (gate opens, spiral, dark gate) and the film's own cut to the B&W elevator 31.5–49.7 → red door to the sea 71.8–77.8. Every change fades to black and back in (1.4 s); the clip fades in and out (0.6 s) so the loop passes through black. Centre-cropped 16:10, 1280×800, CRF 32. Cover `img/dream_hero.jpg` = title card at 4.5 s |
 
 All clips are H.264, 30 fps, no audio, `+faststart`.
 
