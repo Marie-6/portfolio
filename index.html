@@ -34,9 +34,10 @@ button{font:inherit;color:inherit}
 main,footer{position:relative;z-index:1}
 
 /* top line: no bar, just words */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);mix-blend-mode:difference;color:#fff}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);color:var(--ice);text-shadow:0 0 4px var(--night),0 0 10px var(--night),0 0 18px var(--night)}
+.nav::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(6,7,11,.78),rgba(6,7,11,.4) 60%,rgba(6,7,11,0))}
 .nav nav{display:flex;gap:clamp(14px,2.6vw,34px)}
-.nav a{opacity:.55;transition:opacity .25s}
+.nav a{opacity:.82;transition:opacity .25s}
 .nav a:hover{opacity:1}
 .nav .me{font-weight:500;letter-spacing:-.01em;font-size:15px;opacity:1}
 @media (max-width:560px){.nav .opt{display:none}}
