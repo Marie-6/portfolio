@@ -294,15 +294,16 @@ html.loading{overflow:hidden}
       else if(m.r<.07)c='#322e2e';else continue; // faint earthshine, so the new moon still shows its outline
       g.fillStyle=c;g.fillRect(N/2+m.x*R|0,N/2-m.y*R|0,k,k)}
   }
-  // progress: it creeps on its own, jumps when the font is in, and fills up once everything has loaded
+  // progress: it creeps on its own and fills up once the first screen is ready: the page has been read and the fonts are in.
+  // It doesn't wait for pictures further down the page (they keep loading on their own), so it only shows when loading is really slow
   let font=0,loaded=0,want=0,shown=0,showing=false,leaving=false;
   document.fonts&&document.fonts.ready.then(()=>font=1);
-  addEventListener('load',()=>loaded=1);
-  setTimeout(()=>{font=loaded=1},9000); // never hold the page hostage
+  if(document.readyState!=='loading')loaded=1;else document.addEventListener('DOMContentLoaded',()=>loaded=1);
+  setTimeout(()=>{font=loaded=1},8000); // never hold the page hostage
   function tick(){
-    const el2=performance.now()-t0,done=font&&loaded&&document.readyState==='complete';
+    const el2=performance.now()-t0,done=font&&loaded;
     want=done?1:Math.min(.92,.25*font+.7*(1-Math.exp(-el2/2200)));
-    if(!showing&&!done&&el2>350){showing=true;el.classList.add('show')} // a quick load never sees it
+    if(!showing&&!done&&el2>700){showing=true;el.classList.add('show')} // a normal load never sees it
     shown=reduce?want:shown+(want-shown)*(done?.16:.06);if(want-shown<.002)shown=want;
     draw(shown);const n=Math.round(shown*100);num.textContent=n;el.setAttribute('aria-valuenow',n);
     if(done&&(!showing||shown>=1))return leave();
