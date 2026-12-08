@@ -17,6 +17,7 @@ Full screen, night sky, no boxes or bars, and as few words as possible. One canv
 - **Click, hold and drag** to spin the moon (the far side is there too). Let go and it keeps turning, slows down, then drifts back to its real face.
 - **Click the sky** (anywhere empty) or "Let's talk." for a big bang: the moon explodes into a swirling galaxy of grains, then pulls itself back together.
 
+0. Loading — only if the page takes a moment: a small moon of grains fills from new to full, with a counter in Instrument Serif (its digits are built into the page). When everything is in, it bursts and its grains swirl out and gather into the big moon
 1. Hero — the moon, **Yuyue Liu** under it. The name is solid; move over it to stir its grains loose (like stirring ink); click it to drop a puff of dust; it slowly settles back
 2. Statement — "I make things to share how I see the world…"; each word fades in as you scroll past it
 3. Work — one full screen per project: number, title, one line, "View project"; the picture (or outcome clip) beside it

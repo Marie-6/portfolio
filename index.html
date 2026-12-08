@@ -252,9 +252,70 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .ch.in .shots img:nth-child(4){transition-delay:.3s}.ch.in .shots img:nth-child(5){transition-delay:.4s}.ch.in .shots img:nth-child(6){transition-delay:.5s}
 @media (prefers-reduced-motion:reduce){.shots img{opacity:1;transform:none}.bar i{transform:scaleX(var(--v))}}
 .vid.film{margin:0}
+
+/* loading: the night sky with a small moon made of grains, filling from new to full as the page loads.
+   It stays invisible for the first moment, so a quick load never shows it. When done it bursts: the big moon's grains
+   fly out of the little one in a swirl and gather into the moon on the first screen, in one motion */
+/* the digits 0–9 of Instrument Serif, built into the page so the counter is in the right font before anything has downloaded */
+@font-face{font-family:"Loader Digits";font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format("woff2")}
+html.loading{overflow:hidden}
+.load{position:fixed;inset:0;z-index:97;background:var(--night);transition:opacity .7s ease-out}
+.load canvas{position:absolute;left:var(--lx,50%);top:var(--ly,36%);width:var(--ls,120px);height:var(--ls,120px);margin:calc(var(--ls,120px) / -2);
+  opacity:0;transition:opacity .6s,transform 1.1s cubic-bezier(.6,0,.2,1)}
+.load span{position:absolute;left:var(--lx,50%);top:calc(var(--ly,36%) + var(--ls,120px) / 2 + 26px);transform:translateX(-50%);
+  color:var(--grey);font-family:"Loader Digits",Georgia,serif;font-size:24px;line-height:1;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .6s}
+.load.show canvas,.load.show span{opacity:1}
+.load.out{opacity:0;pointer-events:none}
+.load.out span{opacity:0;transition-duration:.25s}
+.load.out canvas{opacity:0;transform:scale(1.35);transition:opacity .35s ease-out,transform .5s cubic-bezier(.2,.8,.2,1)}
 </style>
 </head>
 <body>
+<div class="load" id="load" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas></canvas><span class="mono">0</span></div>
+<script>
+/* ---------- loading: a little moon of grains waxes from new to full as the page loads ---------- */
+(()=>{
+  const el=document.getElementById('load'),cv=el.firstChild,num=cv.nextSibling,g=cv.getContext('2d'),root=document.documentElement;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
+  root.classList.add('loading');
+  // sit where the big moon will be on the first screen, so it can grow straight into it
+  const sm=innerWidth<760,hero=sm?[.5,.34,.38]:[.5,.36,.3],S=sm?96:120;
+  el.style.setProperty('--lx',hero[0]*100+'%');el.style.setProperty('--ly',hero[1]*100+'%');el.style.setProperty('--ls',S+'px');
+  const D=Math.min(2,devicePixelRatio||1),N=S*D|0;cv.width=cv.height=N;
+  // grains on the visible half of a sphere, each with its own brightness, like the big moon
+  const G=[];for(let i=0;i<(sm?2200:3200);i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random()),x=r*Math.cos(a),y=r*Math.sin(a);
+    G.push({x,y,z:Math.sqrt(Math.max(0,1-x*x-y*y)),alb:.8+Math.random()*.35,r:Math.random()})}
+  const SH=[];for(let i=0;i<7;i++){const v=78+i*27;SH.push(`rgb(${v},${v-3},${Math.max(0,v-8)})`)}
+  function draw(p){
+    g.clearRect(0,0,N,N);const th=Math.PI*(1-p),lx=Math.sin(th),lz=Math.cos(th),R=N/2-D,k=D>=1.5?2:1;
+    for(const m of G){const mu=m.x*lx+m.z*lz,lum=mu>0?(.96*mu/(mu+m.z)+.4*mu)*m.alb:0;let c;
+      if(lum>.1){if(m.r>Math.pow(lum/.85,2.2)+.03)continue;c=SH[Math.min(6,lum*7.2|0)]}
+      else if(lum>.02){if(m.r>lum*3.2)continue;c='#5a5555'}
+      else if(m.r<.07)c='#322e2e';else continue; // faint earthshine, so the new moon still shows its outline
+      g.fillStyle=c;g.fillRect(N/2+m.x*R|0,N/2-m.y*R|0,k,k)}
+  }
+  // progress: it creeps on its own, jumps when the font is in, and fills up once everything has loaded
+  let font=0,loaded=0,want=0,shown=0,showing=false,leaving=false;
+  document.fonts&&document.fonts.ready.then(()=>font=1);
+  addEventListener('load',()=>loaded=1);
+  setTimeout(()=>{font=loaded=1},9000); // never hold the page hostage
+  function tick(){
+    const el2=performance.now()-t0,done=font&&loaded&&document.readyState==='complete';
+    want=done?1:Math.min(.92,.25*font+.7*(1-Math.exp(-el2/2200)));
+    if(!showing&&!done&&el2>350){showing=true;el.classList.add('show')} // a quick load never sees it
+    shown=reduce?want:shown+(want-shown)*(done?.16:.06);if(want-shown<.002)shown=want;
+    draw(shown);const n=Math.round(shown*100);num.textContent=n;el.setAttribute('aria-valuenow',n);
+    if(done&&(!showing||shown>=1))return leave();
+    requestAnimationFrame(tick);
+  }
+  function leave(){if(leaving)return;leaving=true;
+    setTimeout(()=>{root.classList.remove('loading');
+      // the burst: hand the little moon over to the sky, whose grains explode out of it and gather into the big moon
+      if(showing&&!reduce&&typeof Sky!=='undefined'){const b=cv.getBoundingClientRect();Sky.assemble(b.left+b.width/2,b.top+b.height/2,b.width/2)}
+      el.classList.add('out');setTimeout(()=>el.remove(),1000)},showing?220:0)}
+  tick();
+})();
+</script>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="cur" id="cur" aria-hidden="true"><b></b></div>
 <div class="hint mono" id="hint" aria-hidden="true"><p>In Chinese, Yuyue means the moon in the universe.</p></div>
@@ -475,7 +536,8 @@ const Sky=(()=>{
     g.putImageData(data,0,0);
   }
   const loop=()=>{frame();raf=requestAnimationFrame(loop)};
-  function start(){size();measure();aim();Object.assign(cur,tgt);
+  let started=false;
+  function start(){if(started)return;started=true;size();measure();aim();Object.assign(cur,tgt);
     if(reduce){frame();addEventListener('scroll',()=>{aim();frame()},{passive:true})}else{addEventListener('scroll',aim,{passive:true});loop()}}
   const angLerp=(a,b,k)=>{const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*k};
   const spinK=()=>1/Math.max(60,cur.r*Math.min(W,H)); // radians per pixel: the surface follows the cursor
@@ -491,6 +553,12 @@ const Sky=(()=>{
   addEventListener('load',()=>{measure();aim()});
   let spun=false;
   return{start,measure,link(on){link=on&&!reduce},get spun(){const s=spun;spun=false;return s},
+    // after loading: every grain starts packed into the little loading moon (centre lx,ly, radius lr), bursts outward
+    // in a swirl, and is pulled back to its place on the big moon. It starts full, like the loader, and the light eases to the hero's phase
+    assemble(lx,ly,lr){if(reduce)return;start();boom=BOOM*.8|0;shownP=1;
+      const R=cur.r*Math.min(W,H),CX=cur.x*W,CY=cur.y*H,A=Math.sin(t*2)*.08+yaw,ca=Math.cos(A),sa=Math.sin(A),cp=Math.cos(pitch),sp=Math.sin(pitch);
+      for(const m of M){const x=m.x*ca+m.z*sa,z1=-m.x*sa+m.z*ca,y=m.y*cp-z1*sp,s=(.35+Math.random()*1.3)*Math.max(6,R*.045);
+        m.ox=lx+x*lr-(CX+x*R);m.oy=ly-y*lr-(CY-y*R);m.vx=x*s+y*s*.5+(Math.random()-.5)*s*.8;m.vy=-y*s+x*s*.5+(Math.random()-.5)*s*.8}},
     explode(x,y){if(reduce)return;boom=BOOM;const R=cur.r*Math.min(W,H),CX=cur.x*W,CY=cur.y*H;
       const A=Math.sin(t*2)*.08+yaw,ca=Math.cos(A),sa=Math.sin(A),cp=Math.cos(pitch),sp=Math.sin(pitch);
       for(const m of M){const z1=-m.x*sa+m.z*ca,x0=CX+(m.x*ca+m.z*sa)*R+m.ox,y0=CY-(m.y*cp-z1*sp)*R+m.oy,ex=x0-x,ey=y0-y,ed=Math.hypot(ex,ey)||1,sp=6+Math.random()*22;
