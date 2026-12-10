@@ -1,0 +1,105 @@
+{
+  "project": "http://127.0.0.1:8765/stage.html",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "deviceScaleFactor": 2,
+  "input": "Touch only: taps and touch scroll gestures, plus typing. No prototype code changed. Phone mockups, status bar and touch marker are drawn by the stage page.",
+  "checks": [
+    {
+      "name": "Search button opens the search field",
+      "pass": true
+    },
+    {
+      "name": "Searching \"kind of blue\" lists the album",
+      "pass": true
+    },
+    {
+      "name": "Result opens the product page",
+      "pass": true,
+      "detail": "#p-0"
+    },
+    {
+      "name": "Used tab switches the main offer to a used copy",
+      "pass": true,
+      "detail": "Add used copy to cart"
+    },
+    {
+      "name": "Opening a version row lists its graded copies",
+      "pass": true
+    },
+    {
+      "name": "Adding a graded used copy updates the cart count",
+      "pass": true,
+      "detail": "3 → 4"
+    },
+    {
+      "name": "Cart lists the added copy (4 records)",
+      "pass": true,
+      "detail": "4 records · 1 new, 3 used copies"
+    },
+    {
+      "name": "Check out opens the guest checkout",
+      "pass": true,
+      "detail": "#checkout"
+    }
+  ],
+  "errors": [],
+  "marks": [
+    [
+      "table",
+      0
+    ],
+    [
+      "lineup",
+      5.2
+    ],
+    [
+      "home",
+      6.74
+    ],
+    [
+      "search",
+      15.21
+    ],
+    [
+      "product",
+      20.27
+    ],
+    [
+      "used",
+      24.45
+    ],
+    [
+      "versions",
+      27.28
+    ],
+    [
+      "add",
+      32.17
+    ],
+    [
+      "cart",
+      35.45
+    ],
+    [
+      "checkout",
+      40.31
+    ],
+    [
+      "end",
+      45.57
+    ]
+  ],
+  "livePhone": {
+    "x": 478.8699951171875,
+    "y": 50.679996490478516,
+    "width": 322.260009765625,
+    "height": 698.639949798584
+  },
+  "cartBefore": "3",
+  "seconds": 46.772,
+  "frames": 1123,
+  "screencastStart": 1796938830.629701
+}
