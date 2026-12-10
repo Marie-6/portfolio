@@ -104,7 +104,7 @@ body.spinning{user-select:none;-webkit-user-select:none;cursor:grabbing}
 
 /* contact */
 .contact{align-items:center;text-align:center;justify-content:flex-end;padding-bottom:130px}
-.talk{all:unset;cursor:pointer;font-size:clamp(76px,15vw,250px);font-weight:600;letter-spacing:-.035em;line-height:.86;transition:color .3s}
+.talk{all:unset;cursor:pointer;font-size:min(clamp(76px,15vw,250px),19vw);white-space:nowrap;font-weight:600;letter-spacing:-.035em;line-height:.86;transition:color .3s}
 .talk:hover{color:var(--orange)}
 .talk:focus-visible{outline:2px solid var(--blue);outline-offset:8px}
 .copied{min-height:18px;margin:14px 0 26px;opacity:0;transition:opacity .4s}
@@ -123,12 +123,12 @@ footer{display:flex;justify-content:space-between;padding:0 var(--pad) 60px;colo
 body.spinning .cur b{width:22px;height:22px;margin:-11px}
 /* over my name (Yuyue means "the moon in the universe"): moondust streams from the cursor up into the big moon,
    and a line appears in the empty sky above the name, word by word, drifting slowly as if it were out in space */
-.hint{position:fixed;left:0;top:0;z-index:98;pointer-events:none;max-width:24ch;font-size:15px;line-height:1.45;color:rgba(236,235,230,.9)}
+.hint{position:fixed;left:0;top:0;z-index:98;pointer-events:none;display:none;max-width:24ch;font-size:15px;line-height:1.45;color:rgba(236,235,230,.9)}
 .hint p{animation:float 14s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(7px,-6px) rotate(.6deg)}50%{transform:translate(-3px,-11px) rotate(-.4deg)}75%{transform:translate(-8px,-3px) rotate(.3deg)}}
 .hint s{text-decoration:none;display:inline-block;opacity:0;filter:blur(4px);translate:0 4px;transition:opacity .3s,filter .3s,translate .3s}
 .hint.on s{opacity:1;filter:none;translate:0 0;transition:opacity .9s,filter .9s,translate .9s;transition-delay:calc(var(--i) * 110ms + 200ms)}
-@media (hover:hover) and (pointer:fine){.cur{display:block}html,html *{cursor:none!important}}
+@media (hover:hover) and (pointer:fine){.cur,.hint{display:block}html,html *{cursor:none!important}}
 
 /* project view: a full screen of its own */
 .view{position:fixed;inset:0;z-index:80;background:var(--night);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(24px);
@@ -481,7 +481,11 @@ const Sky=(()=>{
         if(tr.left>=pr.right)cx-=Math.max(0,cx+rp-(tr.left-16));else if(tr.right<=pr.left)cx+=Math.max(0,tr.right+16-(cx-rp));
         return{c,x:cx/innerWidth,y:.5+(py-c)/innerHeight,r:rp/Math.min(innerWidth,innerHeight),p:+sec.dataset.phase,sec}}
       const v=(sm&&sec.dataset.moonSm||sec.dataset.moon).split(' ').map(Number);
-      if(!sm&&sec.dataset.moonTo){const tr=sec.querySelector(sec.dataset.moonTo).getBoundingClientRect();v[1]=.5+(tr.top+scrollY+tr.height/2-c)/innerHeight} // line its middle up with the text's
+      if(sec.dataset.moonTo){const tr=sec.querySelector(sec.dataset.moonTo).getBoundingClientRect(),tt=tr.top+scrollY;
+        if(!sm)v[1]=.5+(tt+tr.height/2-c)/innerHeight; // line its middle up with the text's
+        else{ // phone: the text fills the width, so the moon sits in the sky above it, shrinking if that sky is short
+          const m=Math.min(innerWidth,innerHeight),top=innerHeight/2-(c-tt),R=Math.max(20,Math.min(v[2]*m,(top-24-76)/2));
+          v[2]=R/m;v[1]=(top-24-R)/innerHeight}}
       return{c,x:v[0],y:v[1],r:v[2],p:v[3],sec}});
   }
   function aim(){ // pick the moon's target from the scroll position
