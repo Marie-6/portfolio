@@ -184,6 +184,15 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .rise.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}}
 
+/* ---- Shift ---- */
+.s-head{margin-bottom:40px}
+.s-clip video{width:100%;height:auto;display:block;border-radius:4px}
+.s-pics{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.s-app{display:grid;gap:24px}
+.s-pics img,.s-app img{width:100%;height:auto;border-radius:4px}
+.s-pics figcaption,.s-app figcaption{margin-top:10px;color:var(--grey)}
+@media (max-width:720px){.s-pics{grid-template-columns:1fr}}
+
 /* ---- The Dream: a case study built from the boards ---- */
 .d-say{max-width:1180px;font-size:clamp(28px,3.8vw,58px);line-height:1.12;letter-spacing:-.025em}
 .d-say .w{opacity:.12;transition:opacity .25s linear}
@@ -388,13 +397,17 @@ html.loading{overflow:hidden}
 const EMAIL='liuyuyue73@gmail.com';
 const RESUME=''; // e.g. 'resume.pdf'
 // Silent outcome loops, shown in the list and at the top of the project. Add paw/soft once those files exist.
-const CLIP={dream:'video/dream.mp4',last:'video/laststop.mp4',twinyl:'video/twinyl.mp4'};
+const CLIP={shift:'video/shift.mp4',dream:'video/dream.mp4',last:'video/laststop.mp4',twinyl:'video/twinyl.mp4'};
 // Silent demo clips shown inside the project, under the cover.
 const DEMOS={twinyl:[['video/twinyl-interaction.mp4','Interaction'],['video/twinyl-phone.mp4','Phone']]};
 // Full videos with sound.
 const WATCH={dream:{label:'Watch the film',kind:'vimeo',id:'1135977814',h:'4d7247ff09'},last:{label:'Watch the game demo',kind:'youtube',id:'-rif0l59gDg'}};
 // pos = which part of the main picture to keep when it is cropped; moon = how full the moon is behind it (0 new … 1 full)
 const PROJECTS=[
+ {id:'shift',title:'Shift',kind:'Wearable and Mac app',year:'2026',role:'Concept, physical prototype, UX, playtesting',pos:'50% 50%',moon:.75,
+  tools:['Arduino','3D printing','Python','HTML','Chrome extension'],
+  pitch:'A ring that changes what your screen shows. One press brings your work forward. Press again and everything is back.',
+  hero:'shift_hero',ads:[],body:'shift'},
  {id:'twinyl',title:'Twinyl',kind:'Record shop website',year:'2026',role:'UI/UX, motion, prototype',pos:'50% 50%',moon:.5,
   tools:['HTML','CSS','JavaScript'],
   pitch:'An online record shop where new and used copies sit side by side, and every used copy is graded in plain words.',
@@ -712,6 +725,23 @@ function dreamBody(p,w){const D=DREAM;
     <div class="kf" id="kf"><i class="kf-fill" id="kffill"></i>${D.keyframes.map(([t,h,shots])=>`<div class="ch"><div><span class="t mono">${t}</span><h4>${h}</h4></div><div class="shots">${shots.map(([k,a])=>di(k,a)).join('')}</div></div>`).join('')}</div>
     <p class="mono grey" style="margin-top:90px">Music made with Suno.</p></div>`;
 }
+// Shift: the two scenes from the open studio demo, the ring, and the app
+const si=(k,a,w,h)=>`<img src="img/shift_${k}.webp" alt="${a}" width="${w}" height="${h}" loading="lazy">`;
+const SHIFT=[['tap','Tap','Someone leans over. Tap, and they only see your work. Tap again, and you’re back.'],
+             ['hold','Hold','Your team asks you to share your screen. Hold for a second, and only a clean window is left.']];
+function shiftBody(){
+  return `<div class="v-sec"><p class="d-say" data-say>Not everything on your screen is for everyone. But hiding it is slow and obvious: you grab the mouse, you switch windows, and the video keeps playing.</p></div>
+  ${SHIFT.map(([k,h,t])=>`<div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">${h}</h3><p class="d-p g rise">${t}</p></div>
+    <figure class="${reduce?'':'v-demo '}s-clip rise"><video src="video/shift-${k}.mp4" poster="img/shift_${k}.webp" width="1440" height="900" muted loop playsinline preload="none"${reduce?' controls':''} aria-label="${h}: demo of Shift"></video></figure></div>`).join('')}
+  <div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">The ring</h3><p class="d-p g rise">It began as a keyboard on an armrest, then a keypad, then an Apple Watch. Each one asked for a smaller move, until all that was left was one press of the thumb.</p></div>
+    <div class="s-pics"><figure class="rise">${si('hand','The working ring prototype held between two hands, with its wires',1632,918)}<figcaption class="mono">The working prototype, wired to an Arduino</figcaption></figure>
+      <figure class="rise">${si('layers','The ring taken apart in layers: button, frame and band',1920,1080)}<figcaption class="mono">The design, layer by layer</figcaption></figure></div></div>
+  <div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">The app</h3><p class="d-p g rise">You choose what counts as work. Everything else is personal.</p></div>
+    <div class="s-app"><figure class="rise">${si('app_home','Shift app, home: Personal, Work and Share',1600,1040)}<figcaption class="mono">Home</figcaption></figure>
+      <div class="s-pics"><figure class="rise">${si('app_work','Shift app, the Work list',1600,1040)}<figcaption class="mono">You choose what counts as work</figcaption></figure>
+      <figure class="rise">${si('app_share','Shift app, Share mode',1600,1040)}<figcaption class="mono">Share mode</figcaption></figure></div></div>
+    <p class="mono grey" style="margin-top:90px">Coded with help from Claude.</p></div>`;
+}
 // scroll-driven motion inside an open project (only what the page has)
 function story(remeasure){if(cur<0)return;const h=innerHeight,vr=view.getBoundingClientRect();
   view.querySelectorAll('[data-say]').forEach(p=>{if(!p._w){p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');p._w=[...p.querySelectorAll('.w')]}
@@ -735,7 +765,7 @@ function openProject(i){
     <div class="v-media">${media}</div><div id="vidslot"></div>
     ${DEMOS[p.id]&&!reduce?`<div class="v-sec">${DEMOS[p.id].map(([u,c])=>`<figure class="v-demo rise"><figcaption class="lab mono up grey">${c}</figcaption><video src="${u}" muted loop playsinline preload="none"></video></figure>`).join('')}</div>`:''}
     ${p.screens?showcase(p):''}
-    ${p.body==='dream'?dreamBody(p,w):''}
+    ${p.body==='dream'?dreamBody(p,w):p.body==='shift'?shiftBody():''}
     ${p.ads.length?`<div class="v-sec"><div class="lab mono up grey">Process</div>
       <div class="v-grid">${p.ads.map(([k,c])=>`<figure class="rise"><img src="${img(k)}" alt="${c}" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div></div>`:''}
     <div id="pageslot"></div>
