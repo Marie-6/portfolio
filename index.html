@@ -191,6 +191,9 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .s-app{display:grid;gap:24px}
 .s-pics img,.s-app img{width:100%;height:auto;border-radius:4px}
 .s-pics figcaption,.s-app figcaption{margin-top:10px;color:var(--grey)}
+.s-studio{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,90px);align-items:end;margin-top:24px}
+.s-studio img{width:100%;height:auto;border-radius:4px}
+@media (max-width:720px){.s-studio{grid-template-columns:1fr}}
 @media (max-width:720px){.s-pics{grid-template-columns:1fr}}
 
 /* ---- sound: click a video to hear it ---- */
@@ -771,6 +774,10 @@ function shiftBody(){
   <div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">The ring</h3><p class="d-p g rise">It began as a keyboard on an armrest, then a keypad, then an Apple Watch. Each one asked for a smaller move, until all that was left was one press of the thumb.</p></div>
     <div class="s-pics"><figure class="rise">${si('hand','The working ring prototype held between two hands, with its wires',1632,918)}<figcaption class="mono">The working prototype, wired to an Arduino</figcaption></figure>
       <figure class="rise">${si('layers','The ring taken apart in layers: button, frame and band',1920,1080)}<figcaption class="mono">The design, layer by layer</figcaption></figure></div></div>
+  <div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">At the open studio</h3><p class="d-p g rise">Shown at the SVA Interaction Design open studio in December 2026. Put on the ring. Tap once.</p></div>
+    <div class="s-app"><figure class="rise">${si('studio_desk','The Shift setup at the open studio: the ring, a laptop, the screen it controls and the how-to card',1920,878)}<figcaption class="mono">One ring, one button, and your whole screen changes</figcaption></figure></div>
+    <div class="s-studio"><figure class="rise">${si('studio_hand','The ring on a wooden hand next to the how-to card: tap, and hold for one second',1200,1500)}</figure>
+      <p class="d-p g rise">Tap to switch between work and personal. Hold for one second for a clean desktop, ready to share.</p></div></div>
   <div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">The app</h3><p class="d-p g rise">You choose what counts as work. Everything else is personal.</p></div>
     <div class="s-app"><figure class="rise">${si('app_home','Shift app, home: Personal, Work and Share',1600,1040)}<figcaption class="mono">Home</figcaption></figure>
       <div class="s-pics"><figure class="rise">${si('app_work','Shift app, the Work list',1600,1040)}<figcaption class="mono">You choose what counts as work</figcaption></figure>
