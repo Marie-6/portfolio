@@ -216,18 +216,25 @@ video[data-snd]{cursor:pointer}
 .l-pics img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
 .l-pics figcaption{margin-top:10px;color:var(--grey)}
 .view[data-p=lost] .s-clip .snd{margin-left:0}
-.scenes .snd{display:table;margin-top:24px}
-.scenes video{width:100%;height:auto;display:block;border-radius:4px;background:#0e0f14}
-.sc-bar{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:16px;scrollbar-width:none}
-.sc-bar::-webkit-scrollbar{display:none}
-.sc-bar button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;padding-bottom:6px;color:var(--grey);font-size:14px;line-height:1.3;transition:color .25s}
-.sc-bar button:hover,.sc-bar [aria-selected=true]{color:var(--ice)}
-.sc-bar button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:2px}
-.sc-bar button>span{display:block}.sc-bar .mono{margin-bottom:3px}
-.sc-bar i{display:block;flex:none;width:100%;height:3px;margin-bottom:12px;border-radius:2px;background:rgba(236,235,230,.18);overflow:hidden;transition:background .25s}
-.sc-bar button:hover i{background:rgba(236,235,230,.4)}
-.sc-bar b{display:block;height:100%;background:var(--ice);transform:scaleX(0);transform-origin:0}
-@media (max-width:860px){.sc-bar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:116px;overflow-x:auto;margin-right:calc(var(--pad)*-1)}}
+.clips video{width:100%;height:auto;display:block;border-radius:4px;background:#0e0f14}
+.clips .snd{display:table;margin-top:20px}
+.c-bar{position:relative;scrollbar-width:none}
+.c-bar::-webkit-scrollbar{display:none}
+.c-bar button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;color:var(--grey);transition:color .25s}
+.c-bar button:hover,.c-bar [aria-selected=true]{color:var(--ice)}
+.c-bar button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:2px}
+.c-bar i{display:block;flex:none;width:100%;height:3px;margin-bottom:12px;border-radius:2px;background:rgba(236,235,230,.18);overflow:hidden;transition:background .25s}
+.c-bar button:hover i{background:rgba(236,235,230,.4)}
+.c-bar b{display:block;height:100%;background:var(--ice);transform:scaleX(0);transform-origin:0}
+.c-demo .c-bar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:16px}
+.c-demo button{padding-bottom:6px;font-size:14px;line-height:1.3}.c-demo .mono{margin-bottom:3px}
+.c-moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px var(--pad);align-items:start}
+.c-moments .c-v{order:1;grid-column:span 2}
+.c-moments .c-bar{display:grid;gap:30px}
+.c-moments .c-h{font-size:clamp(23px,2vw,32px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.c-moments .c-p{margin-top:8px;font-size:16px;line-height:1.45;color:var(--grey);text-wrap:pretty}
+@media (max-width:860px){.c-demo .c-bar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:116px;overflow-x:auto;margin-right:calc(var(--pad)*-1)}
+  .c-moments{grid-template-columns:minmax(0,1fr)}.c-moments .c-v{order:0;grid-column:auto}.c-moments .c-bar{gap:20px}}
 @media (max-width:860px){.l-row,.l-pics{grid-template-columns:minmax(0,1fr)}
   .l-row{gap:16px}.l-row+*{margin-top:32px}.l-row>:nth-child(2){grid-column:auto}
   .l-list{grid-template-columns:minmax(0,1fr);gap:2px}.l-list dd+dt{margin-top:14px}}
@@ -802,7 +809,7 @@ function shiftBody(){
 // Only one plays aloud at a time, and it goes quiet when it leaves the screen.
 const SNDTXT=fine?'Click for sound':'Tap for sound',SND=`<button class="snd mono" type="button" aria-pressed="false">${SNDTXT}</button>`,snd=reduce?'':' data-snd data-cur="Sound"';
 let loud=null;
-const sndBtn=v=>v.closest('.scenes,.s-clip')?.querySelector('.snd');
+const sndBtn=v=>v.closest('.clips,.s-clip')?.querySelector('.snd');
 function label(v){const b=sndBtn(v);if(!b)return;const on=loud===v;b.setAttribute('aria-pressed',on);b.textContent=on?'Sound on':SNDTXT}
 function hush(v=loud){if(!v||loud!==v)return;loud=null;v.muted=true;label(v)}
 function hear(v){hush();loud=v;v.volume=1;v.muted=false;label(v);
@@ -820,25 +827,25 @@ const lrow=(h,lead,sub='',more='')=>`<div class="l-row"><h3 class="l-h rise">${h
 const llist=a=>`<dl class="l-list">${a.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
 // the ten demo scenes from the final presentation
 const SCENES=['Arrival','Asking the way','The first lesson','Ordering at the café','Talking to a customer','Listening for the price','Buying a ramen ticket','Writing the diary','Turning the help down','Small everyday moments'];
-// one player for all ten; the bar under it picks the scene and fills as the clip plays
-const sceneNo=i=>String(i+1).padStart(2,'0');
-const scenes=()=>`<div class="scenes rise"><figure class="${reduce?'':'v-demo'}"><video id="sc-v" src="video/lost-demo-01.mp4" poster="img/lost_demo_01.webp" width="1920" height="1080" muted loop playsinline preload="none"${reduce?' controls':''}${snd} aria-label="Demo scene 1: ${SCENES[0]}"></video></figure>
-    <div class="sc-bar" role="tablist" aria-label="Demo scenes">${SCENES.map((h,i)=>`<button type="button" role="tab" id="sc-${i}" aria-controls="sc-v" aria-selected="${!i}" tabindex="${i?-1:0}"><i><b></b></i><span class="mono">${sceneNo(i)}</span><span>${h}</span></button>`).join('')}</div>${reduce?'':SND}</div>`;
-function wireScenes(){const v=$('#sc-v');if(!v)return;const tabs=[...view.querySelectorAll('.sc-bar button')],bar=tabs[0].parentNode;let at=0;
+// one video, several clips: the buttons beside it pick the clip, and the line on the current one fills as it plays
+const CLIPS={demo:SCENES.map((h,i)=>{const n=String(i+1).padStart(2,'0');return{h,n,src:`video/lost-demo-${n}.mp4`,poster:`img/lost_demo_${n}.webp`}}),
+             moments:LOST.map(([k,h,t,u])=>({h,t:`${t} ${u}`,src:`video/lost-${k}.mp4`,poster:`img/lost_${k}.webp`}))};
+const player=(id,label)=>{const L=CLIPS[id];return `<div class="clips c-${id} rise" data-clips="${id}"><div class="c-v"><figure class="${reduce?'':'v-demo'}"><video id="${id}-v" src="${L[0].src}" poster="${L[0].poster}" width="1920" height="1080" muted loop playsinline preload="none"${reduce?' controls':''}${snd} aria-label="${L[0].h}"></video></figure>${id==='moments'&&!reduce?SND:''}</div>
+    <div class="c-bar" role="tablist" aria-label="${label}">${L.map(({h,n,t},i)=>`<button type="button" role="tab" aria-controls="${id}-v" aria-selected="${!i}" tabindex="${i?-1:0}"><i><b></b></i>${n?`<span class="mono">${n}</span>`:''}<span class="c-h">${h}</span>${t?`<span class="c-p">${t}</span>`:''}</button>`).join('')}</div>${id==='demo'&&!reduce?SND:''}</div>`};
+function wireClips(){view.querySelectorAll('.clips').forEach(root=>{const L=CLIPS[root.dataset.clips],v=root.querySelector('video'),bar=root.querySelector('.c-bar'),tabs=[...bar.children];let at=0;
   const go=(i,focus)=>{i=(i+tabs.length)%tabs.length;if(focus)tabs[i].focus({preventScroll:true});if(i===at)return;
     tabs[at].querySelector('b').style.transform='';tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});at=i;
-    const n=sceneNo(i);delete v.dataset.src;v.dataset.t=0;v.poster=`img/lost_demo_${n}.webp`;v.src=`video/lost-demo-${n}.mp4`;v.setAttribute('aria-label',`Demo scene ${i+1}: ${SCENES[i]}`);
+    delete v.dataset.src;v.dataset.t=0;v.poster=L[i].poster;v.src=L[i].src;v.setAttribute('aria-label',L[i].h);
     bar.scrollTo({left:tabs[i].offsetLeft-(bar.clientWidth-tabs[i].offsetWidth)/2,behavior:reduce?'auto':'smooth'});
     if(!reduce){v.preload='auto';v.play().catch(()=>{})}};
   tabs.forEach((b,i)=>b.onclick=()=>go(i));
-  bar.addEventListener('keydown',e=>{const k={ArrowRight:at+1,ArrowLeft:at-1,Home:0,End:tabs.length-1}[e.key];if(k===undefined)return;e.preventDefault();e.stopPropagation();go(k,true)});
-  v.addEventListener('timeupdate',()=>{if(v.duration)tabs[at].querySelector('b').style.transform=`scaleX(${v.currentTime/v.duration})`})}
+  bar.addEventListener('keydown',e=>{const k={ArrowRight:at+1,ArrowDown:at+1,ArrowLeft:at-1,ArrowUp:at-1,Home:0,End:tabs.length-1}[e.key];if(k===undefined)return;e.preventDefault();e.stopPropagation();go(k,true)});
+  v.addEventListener('timeupdate',()=>{if(v.duration)tabs[at].querySelector('b').style.transform=`scaleX(${v.currentTime/v.duration})`})})}
 function lostBody(){
-  return `<div class="v-sec"><p class="d-say" data-say>People study a language for months and still can’t order a coffee. They know the words. They almost never practice saying them, and they’re scared to.</p></div>
-  ${LOST.map(([k,h,t,u])=>`<div class="v-sec">${lrow(h,t,u)}
-    <figure class="${reduce?'':'v-demo '}s-clip rise"><video src="video/lost-${k}.mp4" poster="img/lost_${k}.webp" width="1920" height="1080" muted loop playsinline preload="none"${reduce?' controls':''} ${snd} aria-label="${h}: a moment from Lost Traveler"></video>${reduce?'':SND}</figure></div>`).join('')}
-  <div class="v-sec">${lrow('The demo, scene by scene','Day 1 of the game, in ten short scenes.',reduce?'Pick a scene in the bar, press play, and unmute it to hear the voices.':`Pick a scene in the bar. ${fine?'Click':'Tap'} the video to hear the voices.`)}
-    ${scenes()}</div>
+  return `<div class="v-sec">${lrow('The demo, scene by scene','Day 1 of the game, in ten short scenes.',reduce?'Pick a scene in the bar, press play, and unmute it to hear the voices.':`Pick a scene in the bar. ${fine?'Click':'Tap'} the video to hear the voices.`)}
+    ${player('demo','Demo scenes')}</div>
+  <div class="v-sec"><p class="d-say" data-say>People study a language for months and still can’t order a coffee. They know the words. They almost never practice saying them, and they’re scared to.</p></div>
+  <div class="v-sec">${player('moments','How it teaches')}</div>
   <div class="v-sec">${lrow('Day 1','You arrive by train, find the school, take a first lesson, order a coffee, find a room, eat dinner and write your diary.','Every street, shop and room is built in code.')}
     <div class="l-pics">${li('station','The platform at Minato station, with a train on the left','Minato station')}${li('lesson','A blackboard lesson: hot, iced, for here, to go','The first lesson')}${li('konbini','Inside the convenience store, with shelves, fridges and the register','The konbini',820,1456)}
       ${li('ramen','Two people talking over ramen at night','The ramen shop at night')}${li('room','Your room, with a kitchen, a TV and a low table','Your room')}${li('diary','The diary, filled in with sentences about the day','The diary, with the words you used today')}</div></div>
@@ -878,7 +885,7 @@ function openProject(i){
   view.scrollTop=0;
   view.querySelectorAll('.rise').forEach(el=>riser.observe(el));
   if(!reduce)view.querySelectorAll('video').forEach(v=>(v.closest('.v-demo')?demo:cover).observe(v));
-  wireSound(view);wireScenes();
+  wireSound(view);wireClips();
   view.querySelectorAll('.num[data-to]').forEach(n=>counter.observe(n));
   drift();story(true);
   $('#vclose').onclick=closeProject;
