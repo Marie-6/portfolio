@@ -216,6 +216,7 @@ video[data-snd]{cursor:pointer}
 .l-pics img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
 .l-pics figcaption{margin-top:10px;color:var(--grey)}
 .view[data-p=lost] .s-clip .snd{margin-left:0}
+.scenes .snd{display:table;margin-top:24px}
 .scenes video{width:100%;height:auto;display:block;border-radius:4px;background:#0e0f14}
 .sc-bar{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:16px;scrollbar-width:none}
 .sc-bar::-webkit-scrollbar{display:none}
@@ -226,11 +227,7 @@ video[data-snd]{cursor:pointer}
 .sc-bar i{display:block;flex:none;width:100%;height:3px;margin-bottom:12px;border-radius:2px;background:rgba(236,235,230,.18);overflow:hidden;transition:background .25s}
 .sc-bar button:hover i{background:rgba(236,235,230,.4)}
 .sc-bar b{display:block;height:100%;background:var(--ice);transform:scaleX(0);transform-origin:0}
-.sc-t{display:grid;grid-template-columns:2fr 1fr;gap:16px var(--pad);margin:36px 0 18px;min-height:112px}
-.sc-t h4{font-size:clamp(26px,2.6vw,42px);font-weight:600;letter-spacing:-.025em;line-height:1.05;margin-bottom:12px}
-.sc-t .say{font-size:clamp(20px,1.7vw,26px);line-height:1.35}.sc-t .say b{font-weight:500}
-.sc-t .say span{display:block;font-size:15px;color:var(--grey);margin-top:4px}
-@media (max-width:860px){.sc-bar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:116px;overflow-x:auto;margin-right:calc(var(--pad)*-1)}.sc-t{grid-template-columns:minmax(0,1fr);min-height:176px;margin-top:28px;align-content:start}}
+@media (max-width:860px){.sc-bar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:116px;overflow-x:auto;margin-right:calc(var(--pad)*-1)}}
 @media (max-width:860px){.l-row,.l-pics{grid-template-columns:minmax(0,1fr)}
   .l-row{gap:16px}.l-row+*{margin-top:32px}.l-row>:nth-child(2){grid-column:auto}
   .l-list{grid-template-columns:minmax(0,1fr);gap:2px}.l-list dd+dt{margin-top:14px}}
@@ -821,27 +818,16 @@ const LOST=[['speak','Say it out loud','Hold a key and answer with your voice, o
             ['listen','Listen for it','At the konbini, the clerk says the price and the game doesn’t translate it.','You pick the number you heard.']];
 const lrow=(h,lead,sub='',more='')=>`<div class="l-row"><h3 class="l-h rise">${h}</h3><div class="rise">${lead?`<p class="l-lead">${lead}</p>`:''}${sub?`<p class="l-sub">${sub}</p>`:''}${more}</div></div>`;
 const llist=a=>`<dl class="l-list">${a.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
-// the ten demo scenes from the final presentation: title, what happens, key phrase, meaning
-const SCENES=[['Arrival','The game opens on a moving train. You arrive, write your name and get a stamped passport.','まもなく、みなと','Arriving at Minato'],
-  ['Asking the way','The first real conversation. You ask the station staff where the school is.','日本語学校は どこですか？','Where is the language school?'],
-  ['The first lesson','Class teaches exactly what you need next, then sends you out to use it.','コーヒーを ください','A coffee, please'],
-  ['Ordering at the café','You order, choose hot or iced, and pay from your wallet.','ホットで、店内で','Hot, for here'],
-  ['Talking to a customer','Kenta asks if it’s your first time here. A wrong reply gets a laugh and a second try.','はい、はじめてです','Yes, it’s my first time'],
-  ['Listening for the price','The konbini clerk says the price, and you have to hear the number.','220円','220 yen'],
-  ['Buying a ramen ticket','A small card walks you through the ticket machine and ticks itself off.','いただきます','Let’s eat'],
-  ['Writing the diary','Day 1 ends at your desk. You fill in the diary with the words you used today.','おやすみなさい','Good night'],
-  ['Turning the help down','Translation, readings and romaji can each be turned off as you get better.','翻訳・ふりがな・ローマ字','Translation, readings, romaji'],
-  ['Small everyday moments','Point at a drink to hear its name, buy one, and watch your wallet change.','あたたか〜い','Hot drinks']];
+// the ten demo scenes from the final presentation
+const SCENES=['Arrival','Asking the way','The first lesson','Ordering at the café','Talking to a customer','Listening for the price','Buying a ramen ticket','Writing the diary','Turning the help down','Small everyday moments'];
 // one player for all ten; the bar under it picks the scene and fills as the clip plays
-const sceneNo=i=>String(i+1).padStart(2,'0'),sceneText=([h,t,jp,en])=>`<div><h4>${h}</h4><p class="d-p g">${t}</p></div><p class="say"><b lang="ja">${jp}</b><span>${en}</span></p>`;
-const scenes=()=>`<div class="scenes rise"><figure class="${reduce?'':'v-demo'}"><video id="sc-v" src="video/lost-demo-01.mp4" poster="img/lost_demo_01.webp" width="1920" height="1080" muted loop playsinline preload="none"${reduce?' controls':''}${snd} aria-label="Demo scene 1: ${SCENES[0][0]}"></video></figure>
-    <div class="sc-bar" role="tablist" aria-label="Demo scenes">${SCENES.map(([h],i)=>`<button type="button" role="tab" id="sc-${i}" aria-controls="sc-t" aria-selected="${!i}" tabindex="${i?-1:0}"><i><b></b></i><span class="mono">${sceneNo(i)}</span><span>${h}</span></button>`).join('')}</div>
-    <div class="sc-t" id="sc-t" role="tabpanel" aria-labelledby="sc-0">${sceneText(SCENES[0])}</div>${reduce?'':SND}</div>`;
+const sceneNo=i=>String(i+1).padStart(2,'0');
+const scenes=()=>`<div class="scenes rise"><figure class="${reduce?'':'v-demo'}"><video id="sc-v" src="video/lost-demo-01.mp4" poster="img/lost_demo_01.webp" width="1920" height="1080" muted loop playsinline preload="none"${reduce?' controls':''}${snd} aria-label="Demo scene 1: ${SCENES[0]}"></video></figure>
+    <div class="sc-bar" role="tablist" aria-label="Demo scenes">${SCENES.map((h,i)=>`<button type="button" role="tab" id="sc-${i}" aria-controls="sc-v" aria-selected="${!i}" tabindex="${i?-1:0}"><i><b></b></i><span class="mono">${sceneNo(i)}</span><span>${h}</span></button>`).join('')}</div>${reduce?'':SND}</div>`;
 function wireScenes(){const v=$('#sc-v');if(!v)return;const tabs=[...view.querySelectorAll('.sc-bar button')],bar=tabs[0].parentNode;let at=0;
   const go=(i,focus)=>{i=(i+tabs.length)%tabs.length;if(focus)tabs[i].focus({preventScroll:true});if(i===at)return;
     tabs[at].querySelector('b').style.transform='';tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});at=i;
-    const n=sceneNo(i);delete v.dataset.src;v.dataset.t=0;v.poster=`img/lost_demo_${n}.webp`;v.src=`video/lost-demo-${n}.mp4`;v.setAttribute('aria-label',`Demo scene ${i+1}: ${SCENES[i][0]}`);
-    const t=$('#sc-t');t.innerHTML=sceneText(SCENES[i]);t.setAttribute('aria-labelledby','sc-'+i);
+    const n=sceneNo(i);delete v.dataset.src;v.dataset.t=0;v.poster=`img/lost_demo_${n}.webp`;v.src=`video/lost-demo-${n}.mp4`;v.setAttribute('aria-label',`Demo scene ${i+1}: ${SCENES[i]}`);
     bar.scrollTo({left:tabs[i].offsetLeft-(bar.clientWidth-tabs[i].offsetWidth)/2,behavior:reduce?'auto':'smooth'});
     if(!reduce){v.preload='auto';v.play().catch(()=>{})}};
   tabs.forEach((b,i)=>b.onclick=()=>go(i));
