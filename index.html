@@ -193,6 +193,21 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .s-pics figcaption,.s-app figcaption{margin-top:10px;color:var(--grey)}
 @media (max-width:720px){.s-pics{grid-template-columns:1fr}}
 
+/* ---- sound: click a video to hear it ---- */
+.snd{all:unset;cursor:pointer;color:rgba(236,235,230,.55);transition:color .25s;white-space:nowrap}
+.snd:hover,.snd[aria-pressed=true]{color:var(--ice)}
+.snd:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.s-clip .snd{display:table;margin:12px 0 0 auto}
+video[data-snd]{cursor:pointer}
+/* ---- Lost Traveler: the demo, one scene at a time ---- */
+.scene{display:grid;grid-template-columns:4fr 8fr;gap:24px var(--pad);align-items:center;margin-top:110px}
+.scene h4{font-size:clamp(26px,2.6vw,42px);font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:10px 0 16px}
+.scene .say{margin:26px 0 22px;font-size:clamp(20px,1.7vw,26px);line-height:1.35}
+.scene .say span{display:block;font-size:15px;color:var(--grey);margin-top:4px}
+.scene video{width:100%;height:auto;display:block;border-radius:4px;background:#0e0f14}
+.scene .v-demo+.v-demo{margin-top:0}
+@media (max-width:860px){.scene{grid-template-columns:minmax(0,1fr);margin-top:80px}.scene .v-demo{order:-1}}
+
 /* ---- The Dream: a case study built from the boards ---- */
 .d-say{max-width:1180px;font-size:clamp(28px,3.8vw,58px);line-height:1.12;letter-spacing:-.025em}
 .d-say .w{opacity:.12;transition:opacity .25s linear}
@@ -397,17 +412,23 @@ html.loading{overflow:hidden}
 const EMAIL='liuyuyue73@gmail.com';
 const RESUME=''; // e.g. 'resume.pdf'
 // Silent outcome loops, shown in the list and at the top of the project. Add paw/soft once those files exist.
-const CLIP={shift:'video/shift.mp4',dream:'video/dream.mp4',last:'video/laststop.mp4',twinyl:'video/twinyl.mp4'};
+const CLIP={shift:'video/shift.mp4',lost:'video/lost.mp4',dream:'video/dream.mp4',last:'video/laststop.mp4',twinyl:'video/twinyl.mp4'};
 // Silent demo clips shown inside the project, under the cover.
 const DEMOS={twinyl:[['video/twinyl-interaction.mp4','Interaction'],['video/twinyl-phone.mp4','Phone']]};
 // Full videos with sound.
 const WATCH={dream:{label:'Watch the film',kind:'vimeo',id:'1135977814',h:'4d7247ff09'},last:{label:'Watch the game demo',kind:'youtube',id:'-rif0l59gDg'}};
+// Projects you can try in the browser: adds a "Play" link next to the pitch.
+const PLAY={lost:{label:'Play in the browser ↗',url:'https://marie-6.github.io/final/lost-traveler/firstperson/'}};
 // pos = which part of the main picture to keep when it is cropped; moon = how full the moon is behind it (0 new … 1 full)
 const PROJECTS=[
  {id:'shift',title:'Shift',kind:'Wearable and Mac app',year:'2026',role:'Concept, physical prototype, UX, playtesting',pos:'50% 50%',moon:.75,
   tools:['Arduino','3D printing','Python','HTML','Chrome extension'],
   pitch:'A ring that changes what your screen shows. One press brings your work forward. Press again and everything is back.',
   hero:'shift_hero',ads:[],body:'shift'},
+ {id:'lost',title:'Lost Traveler',kind:'3D language game',year:'2026',role:'Research, game design, UX/UI, 3D world',pos:'50% 50%',moon:.62,
+  tools:['three.js','JavaScript','Web Speech API','Inworld','Fish Audio'],
+  pitch:'A first-person walk through a Tokyo-style town that teaches beginner Japanese. To get through the day, you have to talk to people.',
+  hero:'lost_hero',ads:[],body:'lost'},
  {id:'twinyl',title:'Twinyl',kind:'Record shop website',year:'2026',role:'UI/UX, motion, prototype',pos:'50% 50%',moon:.5,
   tools:['HTML','CSS','JavaScript'],
   pitch:'An online record shop where new and used copies sit side by side, and every used copy is graded in plain words.',
@@ -538,7 +559,7 @@ const Sky=(()=>{
       const x=m.x*ca+m.z*sa,z1=-m.x*sa+m.z*ca,y=m.y*cp-z1*sp,z=m.y*sp+z1*cp;
       // physics only on the grain's offset from its place on the moon
       const hx=CX+x*R,hy=CY-y*R;
-      if(z>0||m.ox||m.oy){
+      if(z>0||m.ox||m.oy||m.vx||m.vy){
         const gx=hx+m.ox,gy=hy+m.oy,dx=gx-mx,dy=gy-my,d2=dx*dx+dy*dy;
         if(d2<PR2){const d=Math.sqrt(d2)||1,f=(1-d/PR)**2*5;m.vx+=dx/d*f;m.vy+=dy/d*f}
         if(b>0){const ex=m.ox,ey=m.oy,ed=Math.hypot(ex,ey)||1;m.vx+=-ey/ed*.15*b;m.vy+=ex/ed*.15*b} // galaxy swirl
@@ -582,8 +603,8 @@ const Sky=(()=>{
         m.ox=lx+x*lr-(CX+x*R);m.oy=ly-y*lr-(CY-y*R);m.vx=x*s+y*s*.5+(Math.random()-.5)*s*.8;m.vy=-y*s+x*s*.5+(Math.random()-.5)*s*.8}},
     explode(x,y){if(reduce)return;boom=BOOM;const R=cur.r*Math.min(W,H),CX=cur.x*W,CY=cur.y*H;
       const A=Math.sin(t*2)*.08+yaw,ca=Math.cos(A),sa=Math.sin(A),cp=Math.cos(pitch),sp=Math.sin(pitch);
-      for(const m of M){const z1=-m.x*sa+m.z*ca,x0=CX+(m.x*ca+m.z*sa)*R+m.ox,y0=CY-(m.y*cp-z1*sp)*R+m.oy,ex=x0-x,ey=y0-y,ed=Math.hypot(ex,ey)||1,sp=6+Math.random()*22;
-        m.vx+=ex/ed*sp-ey/ed*sp*.45;m.vy+=ey/ed*sp+ex/ed*sp*.45}}};
+      for(const m of M){const z1=-m.x*sa+m.z*ca,x0=CX+(m.x*ca+m.z*sa)*R+m.ox,y0=CY-(m.y*cp-z1*sp)*R+m.oy,ex=x0-x,ey=y0-y,ed=Math.hypot(ex,ey)||1,v=6+Math.random()*22;
+        m.vx+=ex/ed*v-ey/ed*v*.45;m.vy+=ey/ed*v+ex/ed*v*.45}}};
 })();
 document.fonts.ready.then(Sky.start);
 
@@ -672,7 +693,7 @@ $('#talk').addEventListener('click',e=>{const b=e.currentTarget.getBoundingClien
 const view=$('#view');let cur=-1,lastFocus=null;
 const embed=(w,auto=1)=>w.kind==='vimeo'?`https://player.vimeo.com/video/${w.id}?${w.h?`h=${w.h}&`:''}autoplay=${auto}&dnt=1`:`https://www.youtube-nocookie.com/embed/${w.id}?autoplay=1&rel=0`;
 const riser=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');riser.unobserve(e.target)}}),{root:view,threshold:.1});
-const demo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{root:view,threshold:.35});
+const demo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else{hush(v);v.pause()}}),{root:view,threshold:.35});
 // hi-fi pages: a wall of full desktop pages (middle column drifts against the others) and a row of phones
 const showcase=p=>`<div class="v-sec"><div class="lab mono up grey">Hi-fi pages</div>
   <div class="phones">${p.screens.phone.map(([k,c])=>`<figure class="rise"><img src="img/${k}.webp" width="780" height="1688" alt="${p.title}: ${c} on a phone" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div>
@@ -742,6 +763,52 @@ function shiftBody(){
       <figure class="rise">${si('app_share','Shift app, Share mode',1600,1040)}<figcaption class="mono">Share mode</figcaption></figure></div></div>
     <p class="mono grey" style="margin-top:90px">Coded with help from Claude.</p></div>`;
 }
+// Sound. Videos marked data-snd start silent: click (or tap) to hear one, click again to turn it off.
+// Only one plays aloud at a time, and it goes quiet when it leaves the screen.
+const SNDTXT=fine?'Click for sound':'Tap for sound',SND=`<button class="snd mono" type="button" aria-pressed="false">${SNDTXT}</button>`,snd=reduce?'':' data-snd data-cur="Sound"';
+let loud=null;
+const sndBtn=v=>v.closest('.scene,.s-clip')?.querySelector('.snd');
+function label(v){const b=sndBtn(v);if(!b)return;const on=loud===v;b.setAttribute('aria-pressed',on);b.textContent=on?'Sound on':SNDTXT}
+function hush(v=loud){if(!v||loud!==v)return;loud=null;v.muted=true;label(v)}
+function hear(v){hush();loud=v;v.volume=1;v.muted=false;label(v);
+  v.play().catch(()=>{if(loud===v){hush(v);v.play().catch(()=>{})}})}
+const toggle=v=>loud===v?hush(v):hear(v);
+function wireSound(root){root.querySelectorAll('video[data-snd]').forEach(v=>{
+  v.addEventListener('click',()=>toggle(v));const b=sndBtn(v);if(b)b.onclick=()=>toggle(v)})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
+// Lost Traveler: three moments from Day 1, the places, and what is still missing
+const li=(k,a,c,h=900,w=1600)=>`<figure class="rise"><img src="img/lost_${k}.webp" alt="${a}" width="${w}" height="${h}" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`;
+const LOST=[['speak','Say it out loud','Hold a key and answer with your voice, or tap a reply. You learn how to order a coffee in class, then you walk to the café and order one.'],
+            ['mistake','Mistakes are safe','Say the wrong thing and he laughs, tells you why, and asks again. There’s never a red X.'],
+            ['listen','Listen for it','At the konbini, the clerk says the price and the game doesn’t translate it. You pick the number you heard.']];
+// the ten demo scenes from the final presentation: title, what happens, key phrase, meaning
+const SCENES=[['Arrival','The game opens on a moving train. You arrive, write your name and get a stamped passport.','まもなく、みなと','Arriving at Minato'],
+  ['Asking the way','The first real conversation. You ask the station staff where the school is.','日本語学校は どこですか？','Where is the language school?'],
+  ['The first lesson','Class teaches exactly what you need next, then sends you out to use it.','コーヒーを ください','A coffee, please'],
+  ['Ordering at the café','You order, choose hot or iced, and pay from your wallet.','ホットで、店内で','Hot, for here'],
+  ['Talking to a customer','Kenta asks if it’s your first time here. A wrong reply gets a laugh and a second try.','はい、はじめてです','Yes, it’s my first time'],
+  ['Listening for the price','The konbini clerk says the price, and you have to hear the number.','220円','220 yen'],
+  ['Buying a ramen ticket','A small card walks you through the ticket machine and ticks itself off.','いただきます','Let’s eat'],
+  ['Writing the diary','Day 1 ends at your desk. You fill in the diary with the words you used today.','おやすみなさい','Good night'],
+  ['Turning the help down','Translation, readings and romaji can each be turned off as you get better.','翻訳・ふりがな・ローマ字','Translation, readings, romaji'],
+  ['Small everyday moments','Point at a drink to hear its name, buy one, and watch your wallet change.','あたたか〜い','Hot drinks']];
+const scene=([h,t,jp,en],i)=>{const n=String(i+1).padStart(2,'0');return `<div class="scene"><div class="rise"><span class="mono grey">${n}</span><h4>${h}</h4><p class="d-p g">${t}</p>
+    <p class="say"><b lang="ja" style="font-weight:500">${jp}</b><span>${en}</span></p>${reduce?'':SND}</div>
+    <figure class="${reduce?'':'v-demo '}rise"><video src="video/lost-demo-${n}.mp4" poster="img/lost_demo_${n}.webp" width="1280" height="720" muted loop playsinline preload="none"${reduce?' controls':''}${snd} aria-label="Demo scene ${i+1}: ${h}"></video></figure></div>`};
+function lostBody(){
+  return `<div class="v-sec"><p class="d-say" data-say>People study a language for months and still can’t order a coffee. They know the words. They almost never practice saying them, and they’re scared to.</p></div>
+  ${LOST.map(([k,h,t])=>`<div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">${h}</h3><p class="d-p g rise">${t}</p></div>
+    <figure class="${reduce?'':'v-demo '}s-clip rise"><video src="video/lost-${k}.mp4" poster="img/lost_${k}.webp" width="1600" height="900" muted loop playsinline preload="none"${reduce?' controls':''} ${snd} aria-label="${h}: a moment from Lost Traveler"></video>${reduce?'':SND}</figure></div>`).join('')}
+  <div class="v-sec"><div class="d-two"><h3 class="d-h rise">The demo, scene by scene</h3><p class="d-p g rise">${reduce?'Press play on a scene, and unmute it to hear the voices.':fine?'Click a video to hear the voices.':'Tap a video to hear the voices.'}</p></div>
+    ${SCENES.map(scene).join('')}</div>
+  <div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">Day 1</h3><p class="d-p g rise">You arrive by train, find the school, take a first lesson, order a coffee, find a room, eat dinner and write your diary. Every street, shop and room is built in code.</p></div>
+    <div class="s-pics">${li('station','The platform at Minato station, with a train on the left','Minato station')}${li('lesson','A blackboard lesson: hot, iced, for here, to go','The first lesson')}
+      ${li('konbini','Inside the convenience store, with shelves, fridges and the register','The konbini',820,1456)}${li('ramen','Two people talking over ramen at night','The ramen shop at night')}
+      ${li('room','Your room, with a kitchen, a TV and a low table','Your room')}${li('diary','The diary, filled in with sentences about the day','The diary, with the words you used today')}</div></div>
+  <div class="v-sec"><div class="d-two"><h3 class="d-h rise">The voices</h3><div><p class="d-p g rise">The computer’s built-in voice sounded robotic, which is bad for learning how Japanese sounds. The next one was an English voice reading Japanese. Now the characters have native Japanese voices.</p></div></div></div>
+  <div class="v-sec"><div class="d-two"><h3 class="d-h rise">What it can’t do yet</h3><div><p class="d-p g rise">It’s a rehearsal. The replies are scripted, so the mic picks the closest one. It can’t judge your pronunciation. That’s what I want to work on next.</p></div></div>
+    <p class="mono grey" style="margin-top:90px">Coded with help from Claude.</p></div>`;
+}
 // scroll-driven motion inside an open project (only what the page has)
 function story(remeasure){if(cur<0)return;const h=innerHeight,vr=view.getBoundingClientRect();
   view.querySelectorAll('[data-say]').forEach(p=>{if(!p._w){p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');p._w=[...p.querySelectorAll('.w')]}
@@ -757,15 +824,16 @@ const counter=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)r
 function openProject(i){
   const p=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length],w=WATCH[p.id];cur=i;
   const media=CLIP[p.id]&&!reduce?`<video src="${CLIP[p.id]}" poster="${img(p.hero)}" autoplay muted loop playsinline></video>`:`<img src="${img(p.hero)}" alt="${p.title}">`;
+  hush();
   view.innerHTML=`<div class="v-bar mono up"><span class="grey">0${i+1} / 0${PROJECTS.length}</span><button id="vclose" type="button">Close ✕</button></div>
     <div class="v-top"><span class="mono up grey">${p.kind} · ${p.year}</span><h2 class="v-title">${p.title}</h2>
       <div class="v-info"><div><p class="v-pitch">${p.pitch}</p>
-        <div class="v-acts links mono up">${w?`<button id="vwatch" type="button">▶ ${w.label}</button>`:''}${p.pages?'<button id="vpages" type="button">Full case study ↓</button>':''}</div></div>
+        <div class="v-acts links mono up">${w?`<button id="vwatch" type="button">▶ ${w.label}</button>`:''}${PLAY[p.id]?`<a class="link" href="${PLAY[p.id].url}" target="_blank" rel="noopener">${PLAY[p.id].label}</a>`:''}${p.pages?'<button id="vpages" type="button">Full case study ↓</button>':''}</div></div>
         <dl class="mono"><dt>Role</dt><dd>${p.role}</dd><dt>Tools</dt><dd>${p.tools.join(', ')}</dd></dl></div></div>
     <div class="v-media">${media}</div><div id="vidslot"></div>
     ${DEMOS[p.id]&&!reduce?`<div class="v-sec">${DEMOS[p.id].map(([u,c])=>`<figure class="v-demo rise"><figcaption class="lab mono up grey">${c}</figcaption><video src="${u}" muted loop playsinline preload="none"></video></figure>`).join('')}</div>`:''}
     ${p.screens?showcase(p):''}
-    ${p.body==='dream'?dreamBody(p,w):p.body==='shift'?shiftBody():''}
+    ${p.body==='dream'?dreamBody(p,w):p.body==='shift'?shiftBody():p.body==='lost'?lostBody():''}
     ${p.ads.length?`<div class="v-sec"><div class="lab mono up grey">Process</div>
       <div class="v-grid">${p.ads.map(([k,c])=>`<figure class="rise"><img src="${img(k)}" alt="${c}" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div></div>`:''}
     <div id="pageslot"></div>
@@ -773,6 +841,7 @@ function openProject(i){
   view.scrollTop=0;
   view.querySelectorAll('.rise').forEach(el=>riser.observe(el));
   view.querySelectorAll('.v-demo video').forEach(v=>demo.observe(v));
+  wireSound(view);
   view.querySelectorAll('.num[data-to]').forEach(n=>counter.observe(n));
   drift();story(true);
   $('#vclose').onclick=closeProject;
@@ -786,7 +855,7 @@ function openProject(i){
   if(!view.classList.contains('on')){lastFocus=document.activeElement;view.classList.add('on');document.body.style.overflow='hidden'}
   view.setAttribute('aria-label',p.title);$('#vclose').focus({preventScroll:true});
 }
-function closeProject(){view.classList.remove('on');document.body.style.overflow='';cur=-1;
+function closeProject(){hush();view.classList.remove('on');document.body.style.overflow='';cur=-1;
   setTimeout(()=>{if(cur<0)view.innerHTML=''},600);if(lastFocus)lastFocus.focus({preventScroll:true})}
 addEventListener('keydown',e=>{if(cur<0)return;
   if(e.key==='Escape')closeProject();

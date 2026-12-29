@@ -36,12 +36,16 @@ Everything you would change is at the top of the script in `index.html`:
 - `PROJECTS` — title, how full the moon is behind it (`moon`), one-line pitch, year, role, tools, which portfolio pages belong to each project, the main picture (`hero`) and the four process images (`ads`, with captions)
 - `CLIP` — the outcome loop for each project (plays when the project is opened); add `paw`/`soft` here once those files exist
 - `pos` in each project — which part of the main picture to keep when it's cropped in the list
+- Sound — the clips inside Lost Traveler have sound (`data-snd` on the video): click to hear one, click again to turn it off. The cover loop is silent
+- `SCENES` — the ten Lost Traveler demo scenes (`video/lost-demo-01.mp4`–`10`, posters `img/lost_demo_01.webp`–`10`), from the final presentation
+- `PLAY` — projects you can try in the browser (Lost Traveler); adds a link beside the pitch
 - `WATCH` — the full videos with sound (The Dream on Vimeo, the Last Stop demo on YouTube)
 - `RESUME` — the résumé PDF
 
 ## Adding outcome clips
 | Project | File | Status |
 |---|---|---|
+| Lost Traveler | `video/lost.mp4` (plus `lost-speak`, `lost-mistake`, `lost-listen`) | done, cut from the game recordings |
 | PawSkin | `video/pawskin.mp4` | still needed (still photo until then) |
 | The Dream | `video/dream.mp4` | done, cut from the film |
 | SoftMate | `video/softmate.mp4` | still needed (still photo until then) |
