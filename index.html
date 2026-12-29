@@ -209,9 +209,8 @@ video[data-snd]{cursor:pointer}
 .l-h{font-size:clamp(30px,3.1vw,50px);font-weight:600;letter-spacing:-.03em;line-height:1.04}
 .l-lead{font-size:clamp(21px,1.9vw,28px);line-height:1.35;letter-spacing:-.012em;max-width:30em;text-wrap:pretty}
 .l-sub{margin-top:14px;font-size:clamp(17px,1.3vw,19px);line-height:1.5;color:var(--grey);max-width:36em;text-wrap:pretty}
-.l-tries{max-width:22em;font-size:clamp(26px,3.1vw,48px);line-height:1.18;letter-spacing:-.022em;color:#77767f;text-wrap:pretty}
-.l-tries b{font-weight:400;color:var(--ice)}
-.l-yet{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,84px);align-items:end}
+.l-yet{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,84px)}
+.l-yet>div{display:flex;flex-direction:column}.l-yet .l-h{margin-bottom:auto;padding-bottom:28px}
 .l-yet img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:0 50%;border-radius:4px}
 .l-yet p{max-width:27em;font-size:clamp(18px,1.5vw,21px);line-height:1.5;text-wrap:pretty}
 .l-yet p+p{margin-top:1.1em}.l-yet p.mono{margin-top:56px;font-size:14px}
@@ -847,9 +846,8 @@ function lostBody(){
   <div class="v-sec">${lrow('Day 1','You arrive by train, find the school, take a first lesson, order a coffee, find a room, eat dinner and write your diary.','Every street, shop and room is built in code.')}
     <div class="l-pics">${li('station','The platform at Minato station, with a train on the left','Minato station')}${li('lesson','A blackboard lesson: hot, iced, for here, to go','The first lesson')}${li('konbini','Inside the convenience store, with shelves, fridges and the register','The konbini',820,1456)}
       ${li('ramen','Two people talking over ramen at night','The ramen shop at night')}${li('room','Your room, with a kitchen, a TV and a low table','Your room')}${li('diary','The diary, filled in with sentences about the day','The diary, with the words you used today')}</div></div>
-  <div class="v-sec"><p class="l-tries rise">The first voice was the computer’s own, and it sounded like a robot. Then I tried ElevenLabs, which sounded like an English speaker reading Japanese. <b>The voices in the game now are native Japanese, from Inworld and Fish Audio.</b></p></div>
   <div class="v-sec l-yet"><img class="rise" src="img/lost_speak.webp" width="1920" height="1080" loading="lazy" alt="At the café counter: three replies to pick from, or hold M and speak">
-    <div class="rise"><p>It’s still a rehearsal, not a real conversation. The replies are scripted, and the mic picks the one closest to what you said.</p><p>It can’t tell you if your pronunciation is off. That’s what I want to work on next.</p>
+    <div class="rise"><h3 class="l-h">What it can’t do yet</h3><p>It’s still a rehearsal, not a real conversation. The replies are scripted, and the mic picks the one closest to what you said.</p><p>It can’t tell you if your pronunciation is off. That’s what I want to work on next.</p>
     <p class="mono grey">Coded with help from Claude.</p></div></div>`;
 }
 // scroll-driven motion inside an open project (only what the page has)
