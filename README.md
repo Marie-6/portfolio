@@ -10,7 +10,7 @@ Live site: https://marie-6.github.io/portfolio/
 - `video/` — short silent outcome loops, one per project
 
 ## Sections (v3: "moon")
-Full screen, night sky, no boxes or bars, and as few words as possible. One canvas behind the whole page draws stars and a moon made of thousands of grains, in black and white only. It's the real near side of the moon (it always faces us, and only wobbles a little): the dark seas (Oceanus Procellarum, Mare Imbrium, Serenitatis, Tranquillitatis, Crisium…) are darker and sparser, the bright craters Tycho, Copernicus, Kepler and Aristarchus throw rays, and it's lit the way the moon is (flat and even when full, not like a shiny ball).
+Full screen, night sky, no boxes or bars, and as few words as possible. One canvas behind the whole page draws a moon made of thousands of grains, in black and white only. It's the real near side of the moon (it always faces us, and only wobbles a little): the dark seas (Oceanus Procellarum, Mare Imbrium, Serenitatis, Tranquillitatis, Crisium…) are darker and sparser, the bright craters Tycho, Copernicus, Kepler and Aristarchus throw rays, and it's lit the way the moon is (flat and even when full, not like a shiny ball).
 
 - **Scroll** and the moon travels: each section says where it should be and how full it is (`data-moon="x y size phase"` on the section). Half-lit above your name, a thin sliver by the statement, then crescent → half → gibbous → full across the four projects (sitting behind each picture like an eclipse), and full above "Let's talk."
 - **Move the mouse** left and right to change the phase: far left is a new moon (all dark), far right a full moon. Until the mouse moves (and on phones) the phase follows the scroll. Grains near the cursor are pushed aside.

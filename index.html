@@ -29,7 +29,7 @@ button{font:inherit;color:inherit}
 .grey{color:var(--grey)}
 .o{color:var(--orange)}.b{color:var(--blue)}
 
-/* the sky: one canvas behind the whole page, with the moon and the stars */
+/* the sky: one canvas behind the whole page, with the moon */
 #sky{position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:0;pointer-events:none}
 main,footer{position:relative;z-index:1}
 
@@ -513,16 +513,16 @@ homeOn();
 document.querySelectorAll('.code').forEach(s=>s.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(s.dataset.href,'_blank','noopener')}));
 if(location.hash==='#work')requestAnimationFrame(()=>work.scrollIntoView());
 
-/* ---------- 2. the sky: a moon made of grains of sand, and stars.
+/* ---------- 2. the sky: a moon made of grains of sand on plain black.
    Each section says where the moon should be and how full it is (data-moon="x y size phase").
    Scrolling moves the moon between them; the light on it leans toward your cursor;
    the cursor pushes grains aside; clicking "Let's talk." is a big bang. ---------- */
 const Sky=(()=>{
   const cv=$('#sky'),g=cv.getContext('2d');
-  const EDGE=0xff55555a,FAINT=0xff2e2e32,STAR=0xff8e8e8e,STAR2=0xffd6d6d6; // greys (ABGR)
+  const EDGE=0xff55555a,FAINT=0xff2e2e32,FAR=0xff8e8e8e; // greys (ABGR)
   let W=0,H=0,D=1,data,px,mx=-1e4,my=-1e4,t=0,boom=0,raf=0;
   let hoverP=null,shownP=null,yaw=0,pitch=0,vyaw=0,vpitch=0,drag=null,idle=0; // mouse x sets the phase; click-and-drag spins it
-  const M=[],S=[],BOOM=200,F=[];let link=false; // F: moondust flowing from my name to the moon
+  const M=[],BOOM=200,F=[];let link=false; // F: moondust flowing from my name to the moon
   // the near side of the real moon (it always shows us the same face): dark seas (maria) and bright craters with rays.
   // positions are [latitude, longitude, radius] in degrees, as seen from Earth
   const P3=(lat,lon)=>{const a=lat*Math.PI/180,o=lon*Math.PI/180;return[Math.cos(a)*Math.sin(o),Math.sin(a),Math.cos(a)*Math.cos(o)]};
@@ -543,7 +543,6 @@ const Sky=(()=>{
     M.push({x,y,z,alb:albedo([x,y,z]),r:Math.random(),ox:0,oy:0,vx:0,vy:0})}
   // greys from shadowed rock to bright highland, slightly warm
   const SH=[];for(let i=0;i<7;i++){const v=78+i*27;SH.push((0xff<<24|Math.max(0,v-8)<<16|(v-3)<<8|v)>>>0)}
-  for(let i=0;i<(fine?1400:700);i++)S.push({x:Math.random(),y:Math.random(),d:.2+Math.random()*.8,c:Math.random()<.12?STAR2:STAR,tw:Math.random()});
   // where the moon is now, and where it is heading
   const cur={x:.66,y:.4,r:.36,p:.62},tgt={...cur};
   let anchors=[];
@@ -583,9 +582,6 @@ const Sky=(()=>{
     if(!drag){yaw+=vyaw;pitch+=vpitch;vyaw*=.95;vpitch*=.95;if(Math.abs(vyaw)+Math.abs(vpitch)<.002&&++idle>90){yaw=angLerp(yaw,0,.02);pitch=angLerp(pitch,0,.02)}}
     const A=Math.sin(t*2)*.08+yaw,ca=Math.cos(A),sa=Math.sin(A),cp=Math.cos(pitch),sp=Math.sin(pitch),b=boom/BOOM,kk=.06*(1-b)**3,damp=.86+.12*b,PR=Math.max(50,R*.35),PR2=PR*PR;
     px.fill(0);
-    // stars drift slowly with the scroll
-    for(const s of S){const sx=s.x*W,sy=((s.y*H-scrollY*s.d*.12)%H+H)%H;if(!reduce&&((s.tw+t*40*s.d)%1)<.04)continue;
-      const ix=sx*D|0,iy=sy*D|0;if(ix>=0&&iy>=0&&ix<cw&&iy<ch)px[iy*cw+ix]=s.c}
     // the stream: grains leave the cursor and arc up into the moon
     if(link&&mx>-1e3)for(let i=0;i<5;i++){const a=Math.random()*6.283,rr=Math.random()**.5;
       F.push({x0:mx+(Math.random()-.5)*14,y0:my+(Math.random()-.5)*14,tx:Math.cos(a)*rr*.8,ty:Math.sin(a)*rr*.8,bend:(.18+Math.random()*.22)*(Math.random()<.5?-1:1),s:0,v:.006+Math.random()*.01,c:SH[3+Math.random()*4|0]})}
@@ -609,7 +605,7 @@ const Sky=(()=>{
       if(z<=0&&!(b>.2))continue; // the far side is hidden, except while exploding
       const mu0=x*L[0]+y*L[1]+z*L[2],lum=z>0&&mu0>0?(.96*mu0/(mu0+z)+.4*mu0)*m.alb:0;
       let c;
-      if(z<=0){if(m.r>.35)continue;c=STAR}                                   // far side, only seen mid-explosion
+      if(z<=0){if(m.r>.35)continue;c=FAR}                                   // far side, only seen mid-explosion
       else if(lum>.1){if(m.r>Math.pow(lum/.85,2.2)+.03)continue;c=SH[Math.min(6,lum*7.2|0)]} // lit rock: brighter places get more, lighter grains (so the seas show)
       else if(lum>.02){if(m.r>lum*3.2)continue;c=EDGE}                       // the soft edge of the shadow, fading out evenly
       else if(m.r<.045)c=FAINT;else continue;                                // faint earthshine
