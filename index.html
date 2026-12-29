@@ -486,10 +486,16 @@ PROJECTS.forEach((p,i)=>{
     el.addEventListener('keydown',e=>{if(el.tagName!=='A'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openProject(i)}})});
   work.appendChild(s);
 });
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
-work.querySelectorAll('video').forEach(v=>vio.observe(v));
+// Big clips: a video more than a screen away gives back its download and decoder, and picks up where it was when you return.
+const freeV=v=>{const u=v.getAttribute('src');if(!u)return;v.dataset.src=u;v.dataset.t=v.currentTime;v.pause();v.removeAttribute('src');v.load()};
+const loadV=v=>{if(v.getAttribute('src')||!v.dataset.src)return;const t=+v.dataset.t;if(t)v.addEventListener('loadedmetadata',()=>{v.currentTime=t},{once:true});v.src=v.dataset.src};
+const nearV=root=>new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?loadV(e.target):freeV(e.target)),{root,rootMargin:'100% 0px'});
+const near=nearV(null),homeV=[],homeOn=()=>homeV.forEach(v=>{near.observe(v);vio.observe(v)}),homeOff=()=>homeV.forEach(v=>{near.unobserve(v);vio.unobserve(v);freeV(v)});
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadV(v);v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+homeV.push(...work.querySelectorAll('video'));
 if(!reduce)document.querySelectorAll('.game .pic[data-clip]').forEach(p=>{const i=p.querySelector('img'),v=document.createElement('video');
-  Object.assign(v,{src:p.dataset.clip,poster:i.getAttribute('src'),muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('aria-label',i.alt);i.replaceWith(v);vio.observe(v)});
+  Object.assign(v,{src:p.dataset.clip,poster:i.getAttribute('src'),muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('aria-label',i.alt);i.replaceWith(v);homeV.push(v)});
+homeOn();
 document.querySelectorAll('.code').forEach(s=>s.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(s.dataset.href,'_blank','noopener')}));
 if(location.hash==='#work')requestAnimationFrame(()=>work.scrollIntoView());
 
@@ -710,7 +716,8 @@ $('#talk').addEventListener('click',e=>{const b=e.currentTarget.getBoundingClien
 const view=$('#view');let cur=-1,lastFocus=null;
 const embed=(w,auto=1)=>w.kind==='vimeo'?`https://player.vimeo.com/video/${w.id}?${w.h?`h=${w.h}&`:''}autoplay=${auto}&dnt=1`:`https://www.youtube-nocookie.com/embed/${w.id}?autoplay=1&rel=0`;
 const riser=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');riser.unobserve(e.target)}}),{root:view,threshold:.1});
-const demo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else{hush(v);v.pause()}}),{root:view,threshold:.35});
+const vnear=nearV(view);
+const demo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadV(v);v.preload='auto';v.play().catch(()=>{})}else{hush(v);v.pause()}}),{root:view,threshold:.35});
 // hi-fi pages: a wall of full desktop pages (middle column drifts against the others) and a row of phones
 const showcase=p=>`<div class="v-sec"><div class="lab mono up grey">Hi-fi pages</div>
   <div class="phones">${p.screens.phone.map(([k,c])=>`<figure class="rise"><img src="img/${k}.webp" width="780" height="1688" alt="${p.title}: ${c} on a phone" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div>
@@ -846,7 +853,7 @@ const counter=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)r
 function openProject(i){
   const p=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length],w=WATCH[p.id];cur=i;
   const media=CLIP[p.id]&&!reduce?`<video src="${CLIP[p.id]}" poster="${img(p.hero)}" autoplay muted loop playsinline></video>`:`<img src="${img(p.hero)}" alt="${p.title}">`;
-  hush();view.dataset.p=p.id;
+  hush();view.dataset.p=p.id;view.querySelectorAll('video').forEach(freeV);
   view.innerHTML=`<div class="v-bar mono up"><span class="grey">0${i+1} / 0${PROJECTS.length}</span><button id="vclose" type="button">Close ✕</button></div>
     <div class="v-top"><span class="mono up grey">${p.kind} · ${p.year}</span><h2 class="v-title">${p.title}</h2>
       <div class="v-info"><div><p class="v-pitch">${p.pitch}</p>
@@ -862,6 +869,7 @@ function openProject(i){
     ${PROJECTS.length>1?`<button class="v-next" id="vnext" type="button"><span class="mono up grey">Next project →</span><span class="t">${nx.title}</span></button>`:''}`;
   view.scrollTop=0;
   view.querySelectorAll('.rise').forEach(el=>riser.observe(el));
+  if(!reduce)view.querySelectorAll('video').forEach(v=>vnear.observe(v));
   view.querySelectorAll('.v-demo video').forEach(v=>demo.observe(v));
   wireSound(view);
   view.querySelectorAll('.num[data-to]').forEach(n=>counter.observe(n));
@@ -874,11 +882,11 @@ function openProject(i){
     if(!s.innerHTML){const pg=[];for(let n=p.pages[0];n<=p.pages[1];n++)pg.push(`img/pg${String(n).padStart(2,'0')}.webp`);
       s.className='v-sec';s.innerHTML=`<div class="lab mono up grey">Case study</div><div class="pages">${pg.map((u,k)=>`<img src="${u}" alt="${p.title}, page ${k+1}" loading="lazy">`).join('')}</div>`}
     s.scrollIntoView({behavior:reduce?'auto':'smooth'})};
-  if(!view.classList.contains('on')){lastFocus=document.activeElement;view.classList.add('on');document.body.style.overflow='hidden'}
+  if(!view.classList.contains('on')){lastFocus=document.activeElement;view.classList.add('on');document.body.style.overflow='hidden';homeOff()}
   view.setAttribute('aria-label',p.title);$('#vclose').focus({preventScroll:true});
 }
-function closeProject(){hush();view.classList.remove('on');document.body.style.overflow='';cur=-1;
-  setTimeout(()=>{if(cur<0)view.innerHTML=''},600);if(lastFocus)lastFocus.focus({preventScroll:true})}
+function closeProject(){hush();view.classList.remove('on');document.body.style.overflow='';cur=-1;homeOn();
+  setTimeout(()=>{if(cur<0){view.querySelectorAll('video').forEach(freeV);view.innerHTML=''}},600);if(lastFocus)lastFocus.focus({preventScroll:true})}
 addEventListener('keydown',e=>{if(cur<0)return;
   if(e.key==='Escape')closeProject();
   if(PROJECTS.length<2)return;
