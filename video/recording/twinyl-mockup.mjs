@@ -14,10 +14,10 @@ const url = process.argv[2] || 'http://127.0.0.1:8765/stage.html';
 const out = path.resolve(process.argv[3] || '.', 'mockup-' + Date.now());
 fs.mkdirSync(path.join(out, 'frames'), { recursive: true });
 const viewport = { width: 1280, height: 800 };
-const report = { project: url, viewport, deviceScaleFactor: 2, input: 'Touch only: taps and touch scroll gestures, plus typing. No prototype code changed. Phone mockups, status bar and touch marker are drawn by the stage page.', checks: [], errors: [], marks: [] };
+const report = { project: url, viewport, deviceScaleFactor: 1.5, input: 'Touch only: taps and touch scroll gestures, plus typing. No prototype code changed. Phone mockups, status bar and touch marker are drawn by the stage page.', checks: [], errors: [], marks: [] };
 
-const browser = await chromium.launch();
-const context = await browser.newContext({ viewport, deviceScaleFactor: 2, hasTouch: true, colorScheme: 'light' });
+const browser = await chromium.launch({args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--enable-gpu-rasterization','--force-device-scale-factor=1.5','--hide-scrollbars']});
+const context = await browser.newContext({ viewport, deviceScaleFactor: 1.5, hasTouch: true, colorScheme: 'light' });
 const page = await context.newPage();
 page.on('pageerror', e => report.errors.push(String(e)));
 const cdp = await context.newCDPSession(page);
@@ -94,7 +94,7 @@ async function tap(loc, opts = {}) {
 const cartCount = () => app.locator('[data-cartn]').locator('visible=true').first().textContent();
 
 try {
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 2560, maxHeight: 1600, everyNthFrame: 1 });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1920, maxHeight: 1200, everyNthFrame: 1 });
   t0 = Date.now();
   mark('table');
   await page.evaluate(() => window.stage.table(5200));

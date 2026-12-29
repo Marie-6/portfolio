@@ -199,14 +199,31 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .snd:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 .s-clip .snd{display:table;margin:12px 0 0 auto}
 video[data-snd]{cursor:pointer}
-/* ---- Lost Traveler: the demo, one scene at a time ---- */
-.scene{display:grid;grid-template-columns:4fr 8fr;gap:24px var(--pad);align-items:center;margin-top:110px}
+/* ---- Lost Traveler: one grid of three columns. Headings sit in the first, words always start at the second ---- */
+.l-row,.scene,.l-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px var(--pad);align-items:start}
+.l-row>:nth-child(2),.scene>figure{grid-column:span 2}
+.l-row+*{margin-top:48px}
+.l-h{font-size:clamp(30px,3.1vw,50px);font-weight:600;letter-spacing:-.03em;line-height:1.04}
+.l-lead{font-size:clamp(21px,1.9vw,28px);line-height:1.35;letter-spacing:-.012em;max-width:30em;text-wrap:pretty}
+.l-sub{margin-top:14px;font-size:clamp(17px,1.3vw,19px);line-height:1.5;color:var(--grey);max-width:36em;text-wrap:pretty}
+.l-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px var(--pad);font-size:clamp(17px,1.3vw,19px);line-height:1.5}
+.l-lead+.l-list{margin-top:32px}
+.l-list dt{color:var(--ice)}.l-list dd{color:var(--grey)}
+.l-pics{gap:36px var(--pad)}
+.l-pics img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.l-pics figcaption{margin-top:10px;color:var(--grey)}
+.view[data-p=lost] .s-clip .snd{margin-left:0}
+@media (max-width:860px){.l-row,.scene,.l-pics{grid-template-columns:minmax(0,1fr)}
+  .l-row{gap:16px}.l-row+*{margin-top:32px}.l-row>:nth-child(2),.scene>figure{grid-column:auto}
+  .l-list{grid-template-columns:minmax(0,1fr);gap:2px}.l-list dd+dt{margin-top:14px}}
+/* the demo, one scene at a time */
+.scene{align-items:center;margin-top:110px}
 .scene h4{font-size:clamp(26px,2.6vw,42px);font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:10px 0 16px}
 .scene .say{margin:26px 0 22px;font-size:clamp(20px,1.7vw,26px);line-height:1.35}
 .scene .say span{display:block;font-size:15px;color:var(--grey);margin-top:4px}
 .scene video{width:100%;height:auto;display:block;border-radius:4px;background:#0e0f14}
 .scene .v-demo+.v-demo{margin-top:0}
-@media (max-width:860px){.scene{grid-template-columns:minmax(0,1fr);margin-top:80px}.scene .v-demo{order:-1}}
+@media (max-width:860px){.scene{margin-top:80px}.scene .v-demo{order:-1}}
 
 /* ---- The Dream: a case study built from the boards ---- */
 .d-say{max-width:1180px;font-size:clamp(28px,3.8vw,58px);line-height:1.12;letter-spacing:-.025em}
@@ -476,7 +493,7 @@ if(location.hash==='#work')requestAnimationFrame(()=>work.scrollIntoView());
 /* ---------- 2. the sky: a moon made of grains of sand, and stars.
    Each section says where the moon should be and how full it is (data-moon="x y size phase").
    Scrolling moves the moon between them; the light on it leans toward your cursor;
-   the cursor pushes grains aside; a click anywhere empty is a big bang. ---------- */
+   the cursor pushes grains aside; clicking "Let's talk." is a big bang. ---------- */
 const Sky=(()=>{
   const cv=$('#sky'),g=cv.getContext('2d');
   const EDGE=0xff55555a,FAINT=0xff2e2e32,STAR=0xff8e8e8e,STAR2=0xffd6d6d6; // greys (ABGR)
@@ -585,16 +602,15 @@ const Sky=(()=>{
   const spinK=()=>1/Math.max(60,cur.r*Math.min(W,H)); // radians per pixel: the surface follows the cursor
   addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;
     if(e.pointerType==='mouse')hoverP=Math.min(1,Math.max(0,e.clientX/innerWidth));
-    if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.moved+=Math.abs(dx)+Math.abs(dy);
+    if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
       vyaw=dx*spinK();vpitch=dy*spinK();yaw+=vyaw;pitch+=vpitch;idle=0}},{passive:true});
   addEventListener('pointerdown',e=>{if(e.button!==0||e.pointerType!=='mouse'||e.target.closest('a,button,input,[data-open],.view,#name'))return;
-    drag={x:e.clientX,y:e.clientY,moved:0};vyaw=vpitch=0;document.body.classList.add('spinning')});
-  addEventListener('pointerup',()=>{if(!drag)return;spun=drag.moved>6;drag=null;idle=0;document.body.classList.remove('spinning')});
+    drag={x:e.clientX,y:e.clientY};vyaw=vpitch=0;document.body.classList.add('spinning')});
+  addEventListener('pointerup',()=>{if(!drag)return;drag=null;idle=0;document.body.classList.remove('spinning')});
   document.addEventListener('pointerleave',()=>{mx=my=-1e4});
   let rt,lw=0;addEventListener('resize',()=>{if(!fine&&innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{size();measure();aim();if(reduce)frame()},150)});
   addEventListener('load',()=>{measure();aim()});
-  let spun=false;
-  return{start,measure,link(on){link=on&&!reduce},get spun(){const s=spun;spun=false;return s},
+  return{start,measure,link(on){link=on&&!reduce},
     // after loading: every grain starts packed into the little loading moon (centre lx,ly, radius lr), bursts outward
     // in a swirl, and is pulled back to its place on the big moon. It starts full, like the loader, and the light eases to the hero's phase
     assemble(lx,ly,lr){if(reduce)return;start();boom=BOOM*.8|0;shownP=1;
@@ -608,8 +624,6 @@ const Sky=(()=>{
 })();
 document.fonts.ready.then(Sky.start);
 
-// a click on empty space anywhere: big bang
-document.addEventListener('click',e=>{if(Sky.spun||e.target.closest('a,button,[data-open],.view,#name'))return;Sky.explode(e.clientX,e.clientY)}); // not after a drag-to-spin
 
 /* ---------- 2b. your name, made of moondust you can stir (like stirring ink):
    moving over it drags the grains along with the cursor and curls them; a click on it drops a puff of dust;
@@ -753,7 +767,7 @@ const SHIFT=[['tap','Tap','Someone leans over. Tap, and they only see your work.
 function shiftBody(){
   return `<div class="v-sec"><p class="d-say" data-say>Not everything on your screen is for everyone. But hiding it is slow and obvious: you grab the mouse, you switch windows, and the video keeps playing.</p></div>
   ${SHIFT.map(([k,h,t])=>`<div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">${h}</h3><p class="d-p g rise">${t}</p></div>
-    <figure class="${reduce?'':'v-demo '}s-clip rise"><video src="video/shift-${k}.mp4" poster="img/shift_${k}.webp" width="1440" height="900" muted loop playsinline preload="none"${reduce?' controls':''} aria-label="${h}: demo of Shift"></video></figure></div>`).join('')}
+    <figure class="${reduce?'':'v-demo '}s-clip rise"><video src="video/shift-${k}.mp4" poster="img/shift_${k}.webp" width="2560" height="1600" muted loop playsinline preload="none"${reduce?' controls':''} aria-label="${h}: demo of Shift"></video></figure></div>`).join('')}
   <div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">The ring</h3><p class="d-p g rise">It began as a keyboard on an armrest, then a keypad, then an Apple Watch. Each one asked for a smaller move, until all that was left was one press of the thumb.</p></div>
     <div class="s-pics"><figure class="rise">${si('hand','The working ring prototype held between two hands, with its wires',1632,918)}<figcaption class="mono">The working prototype, wired to an Arduino</figcaption></figure>
       <figure class="rise">${si('layers','The ring taken apart in layers: button, frame and band',1920,1080)}<figcaption class="mono">The design, layer by layer</figcaption></figure></div></div>
@@ -778,9 +792,11 @@ function wireSound(root){root.querySelectorAll('video[data-snd]').forEach(v=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
 // Lost Traveler: three moments from Day 1, the places, and what is still missing
 const li=(k,a,c,h=900,w=1600)=>`<figure class="rise"><img src="img/lost_${k}.webp" alt="${a}" width="${w}" height="${h}" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`;
-const LOST=[['speak','Say it out loud','Hold a key and answer with your voice, or tap a reply. You learn how to order a coffee in class, then you walk to the café and order one.'],
-            ['mistake','Mistakes are safe','Say the wrong thing and he laughs, tells you why, and asks again. There’s never a red X.'],
-            ['listen','Listen for it','At the konbini, the clerk says the price and the game doesn’t translate it. You pick the number you heard.']];
+const LOST=[['speak','Say it out loud','Hold a key and answer with your voice, or tap a reply.','You learn how to order a coffee in class, then you walk to the café and order one.'],
+            ['mistake','Mistakes are safe','Say the wrong thing and he laughs, tells you why, and asks again.','There’s never a red X.'],
+            ['listen','Listen for it','At the konbini, the clerk says the price and the game doesn’t translate it.','You pick the number you heard.']];
+const lrow=(h,lead,sub='',more='')=>`<div class="l-row"><h3 class="l-h rise">${h}</h3><div class="rise">${lead?`<p class="l-lead">${lead}</p>`:''}${sub?`<p class="l-sub">${sub}</p>`:''}${more}</div></div>`;
+const llist=a=>`<dl class="l-list">${a.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
 // the ten demo scenes from the final presentation: title, what happens, key phrase, meaning
 const SCENES=[['Arrival','The game opens on a moving train. You arrive, write your name and get a stamped passport.','まもなく、みなと','Arriving at Minato'],
   ['Asking the way','The first real conversation. You ask the station staff where the school is.','日本語学校は どこですか？','Where is the language school?'],
@@ -794,19 +810,18 @@ const SCENES=[['Arrival','The game opens on a moving train. You arrive, write yo
   ['Small everyday moments','Point at a drink to hear its name, buy one, and watch your wallet change.','あたたか〜い','Hot drinks']];
 const scene=([h,t,jp,en],i)=>{const n=String(i+1).padStart(2,'0');return `<div class="scene"><div class="rise"><span class="mono grey">${n}</span><h4>${h}</h4><p class="d-p g">${t}</p>
     <p class="say"><b lang="ja" style="font-weight:500">${jp}</b><span>${en}</span></p>${reduce?'':SND}</div>
-    <figure class="${reduce?'':'v-demo '}rise"><video src="video/lost-demo-${n}.mp4" poster="img/lost_demo_${n}.webp" width="1280" height="720" muted loop playsinline preload="none"${reduce?' controls':''}${snd} aria-label="Demo scene ${i+1}: ${h}"></video></figure></div>`};
+    <figure class="${reduce?'':'v-demo '}rise"><video src="video/lost-demo-${n}.mp4" poster="img/lost_demo_${n}.webp" width="1920" height="1080" muted loop playsinline preload="none"${reduce?' controls':''}${snd} aria-label="Demo scene ${i+1}: ${h}"></video></figure></div>`};
 function lostBody(){
   return `<div class="v-sec"><p class="d-say" data-say>People study a language for months and still can’t order a coffee. They know the words. They almost never practice saying them, and they’re scared to.</p></div>
-  ${LOST.map(([k,h,t])=>`<div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">${h}</h3><p class="d-p g rise">${t}</p></div>
-    <figure class="${reduce?'':'v-demo '}s-clip rise"><video src="video/lost-${k}.mp4" poster="img/lost_${k}.webp" width="1600" height="900" muted loop playsinline preload="none"${reduce?' controls':''} ${snd} aria-label="${h}: a moment from Lost Traveler"></video>${reduce?'':SND}</figure></div>`).join('')}
-  <div class="v-sec"><div class="d-two"><h3 class="d-h rise">The demo, scene by scene</h3><p class="d-p g rise">${reduce?'Press play on a scene, and unmute it to hear the voices.':fine?'Click a video to hear the voices.':'Tap a video to hear the voices.'}</p></div>
+  ${LOST.map(([k,h,t,u])=>`<div class="v-sec">${lrow(h,t,u)}
+    <figure class="${reduce?'':'v-demo '}s-clip rise"><video src="video/lost-${k}.mp4" poster="img/lost_${k}.webp" width="1920" height="1080" muted loop playsinline preload="none"${reduce?' controls':''} ${snd} aria-label="${h}: a moment from Lost Traveler"></video>${reduce?'':SND}</figure></div>`).join('')}
+  <div class="v-sec">${lrow('The demo, scene by scene','Day 1 of the game, in ten short scenes.',reduce?'Press play on a scene, and unmute it to hear the voices.':fine?'Click a video to hear the voices.':'Tap a video to hear the voices.')}
     ${SCENES.map(scene).join('')}</div>
-  <div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">Day 1</h3><p class="d-p g rise">You arrive by train, find the school, take a first lesson, order a coffee, find a room, eat dinner and write your diary. Every street, shop and room is built in code.</p></div>
-    <div class="s-pics">${li('station','The platform at Minato station, with a train on the left','Minato station')}${li('lesson','A blackboard lesson: hot, iced, for here, to go','The first lesson')}
-      ${li('konbini','Inside the convenience store, with shelves, fridges and the register','The konbini',820,1456)}${li('ramen','Two people talking over ramen at night','The ramen shop at night')}
-      ${li('room','Your room, with a kitchen, a TV and a low table','Your room')}${li('diary','The diary, filled in with sentences about the day','The diary, with the words you used today')}</div></div>
-  <div class="v-sec"><div class="d-two"><h3 class="d-h rise">The voices</h3><div><p class="d-p g rise">The computer’s built-in voice sounded robotic, which is bad for learning how Japanese sounds. The next one was an English voice reading Japanese. Now the characters have native Japanese voices.</p></div></div></div>
-  <div class="v-sec"><div class="d-two"><h3 class="d-h rise">What it can’t do yet</h3><div><p class="d-p g rise">It’s a rehearsal. The replies are scripted, so the mic picks the closest one. It can’t judge your pronunciation. That’s what I want to work on next.</p></div></div>
+  <div class="v-sec">${lrow('Day 1','You arrive by train, find the school, take a first lesson, order a coffee, find a room, eat dinner and write your diary.','Every street, shop and room is built in code.')}
+    <div class="l-pics">${li('station','The platform at Minato station, with a train on the left','Minato station')}${li('lesson','A blackboard lesson: hot, iced, for here, to go','The first lesson')}${li('konbini','Inside the convenience store, with shelves, fridges and the register','The konbini',820,1456)}
+      ${li('ramen','Two people talking over ramen at night','The ramen shop at night')}${li('room','Your room, with a kitchen, a TV and a low table','Your room')}${li('diary','The diary, filled in with sentences about the day','The diary, with the words you used today')}</div></div>
+  <div class="v-sec">${lrow('The voices','It took three tries to get voices you can learn from.','',llist([['The computer’s built-in voice','Robotic, which is bad for learning how Japanese sounds.'],['ElevenLabs','An English voice reading Japanese.'],['Inworld and Fish Audio','Native Japanese voices. These are the ones in the game.']]))}</div>
+  <div class="v-sec">${lrow('What it can’t do yet','It’s a rehearsal, not a real conversation.','',llist([['Replies are scripted','The mic picks the closest one to what you said.'],['It can’t judge your pronunciation','That’s what I want to work on next.']]))}
     <p class="mono grey" style="margin-top:90px">Coded with help from Claude.</p></div>`;
 }
 // scroll-driven motion inside an open project (only what the page has)
@@ -824,7 +839,7 @@ const counter=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)r
 function openProject(i){
   const p=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length],w=WATCH[p.id];cur=i;
   const media=CLIP[p.id]&&!reduce?`<video src="${CLIP[p.id]}" poster="${img(p.hero)}" autoplay muted loop playsinline></video>`:`<img src="${img(p.hero)}" alt="${p.title}">`;
-  hush();
+  hush();view.dataset.p=p.id;
   view.innerHTML=`<div class="v-bar mono up"><span class="grey">0${i+1} / 0${PROJECTS.length}</span><button id="vclose" type="button">Close ✕</button></div>
     <div class="v-top"><span class="mono up grey">${p.kind} · ${p.year}</span><h2 class="v-title">${p.title}</h2>
       <div class="v-info"><div><p class="v-pitch">${p.pitch}</p>

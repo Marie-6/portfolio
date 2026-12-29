@@ -11,9 +11,12 @@ fs.mkdirSync(out, { recursive: true });
 const viewport = { width: 1280, height: 800 };
 const report = { project: url, viewport, input: 'Fullscreen request stubbed (headless); mouse mode (hold, sweep, release) and M key; reads the page-level game state S to decide when to swipe or freeze', checks: [], errors: [], log: [] };
 
-const browser = await chromium.launch();
-const context = await browser.newContext({ viewport, deviceScaleFactor: 1, recordVideo: { dir: out, size: viewport } });
+const browser = await chromium.launch({args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--enable-gpu-rasterization','--force-device-scale-factor=2','--hide-scrollbars']});
+const context = await browser.newContext({ viewport, deviceScaleFactor: 2 });
 const page = await context.newPage();
+const cdp = await context.newCDPSession(page); fs.mkdirSync(path.join(out,'frames'),{recursive:true}); const frames=[]; let fn=0, cap=true;
+cdp.on('Page.screencastFrame', ({data,metadata,sessionId}) => { cdp.send('Page.screencastFrameAck',{sessionId}).catch(()=>{}); if(!cap)return; const f=String(++fn).padStart(5,'0')+'.jpg'; fs.writeFile(path.join(out,'frames',f),Buffer.from(data,'base64'),()=>{}); frames.push([f,metadata.timestamp]); });
+await cdp.send('Page.startScreencast',{format:'jpeg',quality:92,maxWidth:viewport.width*2,maxHeight:viewport.height*2,everyNthFrame:1});
 // Headless Chromium cannot show full screen; the game asks for it on "Be a cat", so let that request do nothing.
 await page.addInitScript(() => { Element.prototype.requestFullscreen = () => Promise.resolve(); Element.prototype.webkitRequestFullscreen = () => {}; });
 page.on('pageerror', e => report.errors.push(String(e)));
@@ -70,9 +73,9 @@ try {
   report.errors.push(String(e));
 } finally {
   report.seconds = (Date.now() - t0) / 1000;
-  const video = page.video();
+  cap=false; await cdp.send('Page.stopScreencast').catch(()=>{}); await new Promise(r=>setTimeout(r,500));
+  { let l='ffconcat version 1.0\n'; frames.forEach(([f,t],i)=>{l+=`file 'frames/${f}'\nduration ${(i+1<frames.length?Math.max(.001,frames[i+1][1]-t):.5).toFixed(4)}\n`}); l+=`file 'frames/${frames.at(-1)[0]}'\n`; fs.writeFileSync(path.join(out,'frames.ffconcat'),l); report.frames=frames.length; report.t0=frames[0][1]; report.span=frames.at(-1)[1]-frames[0][1]; }
   await context.close();
-  await video.saveAs(path.join(out, 'capture.webm'));
   await browser.close();
   fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2));
   console.log(out);

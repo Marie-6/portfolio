@@ -15,7 +15,7 @@ Full screen, night sky, no boxes or bars, and as few words as possible. One canv
 - **Scroll** and the moon travels: each section says where it should be and how full it is (`data-moon="x y size phase"` on the section). Half-lit above your name, a thin sliver by the statement, then crescent → half → gibbous → full across the four projects (sitting behind each picture like an eclipse), and full above "Let's talk."
 - **Move the mouse** left and right to change the phase: far left is a new moon (all dark), far right a full moon. Until the mouse moves (and on phones) the phase follows the scroll. Grains near the cursor are pushed aside.
 - **Click, hold and drag** to spin the moon (the far side is there too). Let go and it keeps turning, slows down, then drifts back to its real face.
-- **Click the sky** (anywhere empty) or "Let's talk." for a big bang: the moon explodes into a swirling galaxy of grains, then pulls itself back together.
+- **Click "Let's talk."** for a big bang: the moon explodes into a swirling galaxy of grains, then pulls itself back together.
 
 0. Loading — only if the first screen (the page and its fonts) takes more than about 0.7s, not counting pictures further down: a small moon of grains fills from new to full, with a counter in Instrument Serif (its digits are built into the page). When everything is in, it bursts and its grains swirl out and gather into the big moon
 1. Hero — the moon, **Yuyue Liu** under it. The name is solid; move over it to stir its grains loose (like stirring ink); click it to drop a puff of dust; it slowly settles back
@@ -51,7 +51,7 @@ Everything you would change is at the top of the script in `index.html`:
 | SoftMate | `video/softmate.mp4` | still needed (still photo until then) |
 | Last Stop | `video/laststop.mp4` | done, cut from the game demo |
 
-Export as MP4 (H.264), 6–15 s, 16:10 (e.g. 1440×900), no audio, ideally under 3 MB. New clips play when that project is opened.
+Export as MP4 (H.264, CRF 18–21), at least 1920 px wide, no audio, `+faststart`. Keep each file under 30 MB (GitHub refuses files over 100 MB). New clips play when that project is opened.
 
 ## Adding the résumé
 Put the PDF in the repo root (e.g. `resume.pdf`) and set `const RESUME='resume.pdf'`. Résumé links then appear in the menu and the contact section.
