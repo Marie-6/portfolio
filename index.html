@@ -871,7 +871,7 @@ function openProject(i){
       <div class="v-info"><div><p class="v-pitch">${p.pitch}</p>
         <div class="v-acts links mono up">${w?`<button id="vwatch" type="button">▶ ${w.label}</button>`:''}${PLAY[p.id]?`<a class="link" href="${PLAY[p.id].url}" target="_blank" rel="noopener">${PLAY[p.id].label}</a>`:''}${p.pages?'<button id="vpages" type="button">Full case study ↓</button>':''}</div></div>
         <dl class="mono"><dt>Role</dt><dd>${p.role}</dd><dt>Tools</dt><dd>${p.tools.join(', ')}</dd></dl></div></div>
-    <div class="v-media">${media}</div><div id="vidslot"></div>
+    ${p.body==='lost'?'':`<div class="v-media">${media}</div>`}<div id="vidslot"></div>
     ${DEMOS[p.id]&&!reduce?`<div class="v-sec">${DEMOS[p.id].map(([u,c])=>`<figure class="v-demo rise"><figcaption class="lab mono up grey">${c}</figcaption><video src="${u}" muted loop playsinline preload="none"></video></figure>`).join('')}</div>`:''}
     ${p.screens?showcase(p):''}
     ${p.body==='dream'?dreamBody(p,w):p.body==='shift'?shiftBody():p.body==='lost'?lostBody():''}
