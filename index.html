@@ -209,9 +209,12 @@ video[data-snd]{cursor:pointer}
 .l-h{font-size:clamp(30px,3.1vw,50px);font-weight:600;letter-spacing:-.03em;line-height:1.04}
 .l-lead{font-size:clamp(21px,1.9vw,28px);line-height:1.35;letter-spacing:-.012em;max-width:30em;text-wrap:pretty}
 .l-sub{margin-top:14px;font-size:clamp(17px,1.3vw,19px);line-height:1.5;color:var(--grey);max-width:36em;text-wrap:pretty}
-.l-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px var(--pad);font-size:clamp(17px,1.3vw,19px);line-height:1.5}
-.l-lead+.l-list{margin-top:32px}
-.l-list dt{color:var(--ice)}.l-list dd{color:var(--grey)}
+.l-tries{max-width:22em;font-size:clamp(26px,3.1vw,48px);line-height:1.18;letter-spacing:-.022em;color:#77767f;text-wrap:pretty}
+.l-tries b{font-weight:400;color:var(--ice)}
+.l-yet{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,84px);align-items:end}
+.l-yet img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:0 50%;border-radius:4px}
+.l-yet p{max-width:27em;font-size:clamp(18px,1.5vw,21px);line-height:1.5;text-wrap:pretty}
+.l-yet p+p{margin-top:1.1em}.l-yet p.mono{margin-top:56px;font-size:14px}
 .l-pics{gap:36px var(--pad)}
 .l-pics img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
 .l-pics figcaption{margin-top:10px;color:var(--grey)}
@@ -237,7 +240,7 @@ video[data-snd]{cursor:pointer}
   .c-moments{grid-template-columns:minmax(0,1fr)}.c-moments .c-v{order:0;grid-column:auto}.c-moments .c-bar{gap:20px}}
 @media (max-width:860px){.l-row,.l-pics{grid-template-columns:minmax(0,1fr)}
   .l-row{gap:16px}.l-row+*{margin-top:32px}.l-row>:nth-child(2){grid-column:auto}
-  .l-list{grid-template-columns:minmax(0,1fr);gap:2px}.l-list dd+dt{margin-top:14px}}
+  .l-yet{grid-template-columns:minmax(0,1fr)}.l-yet p.mono{margin-top:36px}}
 /* the demo, one scene at a time */
 
 /* ---- The Dream: a case study built from the boards ---- */
@@ -820,7 +823,6 @@ const LOST=[['speak','Say it out loud','Hold a key and answer with your voice, o
             ['mistake','Mistakes are safe','Say the wrong thing and he laughs, tells you why, and asks again.','There’s never a red X.'],
             ['listen','Listen for it','At the konbini, the clerk says the price and the game doesn’t translate it.','You pick the number you heard.']];
 const lrow=(h,lead,sub='',more='')=>`<div class="l-row"><h3 class="l-h rise">${h}</h3><div class="rise">${lead?`<p class="l-lead">${lead}</p>`:''}${sub?`<p class="l-sub">${sub}</p>`:''}${more}</div></div>`;
-const llist=a=>`<dl class="l-list">${a.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
 // the ten demo scenes from the final presentation
 const SCENES=['Arrival','Asking the way','The first lesson','Ordering at the café','Talking to a customer','Listening for the price','Buying a ramen ticket','Writing the diary','Turning the help down','Small everyday moments'];
 // one video, several clips: the buttons beside it pick the clip, and the line on the current one fills as it plays
@@ -845,9 +847,10 @@ function lostBody(){
   <div class="v-sec">${lrow('Day 1','You arrive by train, find the school, take a first lesson, order a coffee, find a room, eat dinner and write your diary.','Every street, shop and room is built in code.')}
     <div class="l-pics">${li('station','The platform at Minato station, with a train on the left','Minato station')}${li('lesson','A blackboard lesson: hot, iced, for here, to go','The first lesson')}${li('konbini','Inside the convenience store, with shelves, fridges and the register','The konbini',820,1456)}
       ${li('ramen','Two people talking over ramen at night','The ramen shop at night')}${li('room','Your room, with a kitchen, a TV and a low table','Your room')}${li('diary','The diary, filled in with sentences about the day','The diary, with the words you used today')}</div></div>
-  <div class="v-sec">${lrow('The voices','It took three tries to get voices you can learn from.','',llist([['The computer’s built-in voice','Robotic, which is bad for learning how Japanese sounds.'],['ElevenLabs','An English voice reading Japanese.'],['Inworld and Fish Audio','Native Japanese voices. These are the ones in the game.']]))}</div>
-  <div class="v-sec">${lrow('What it can’t do yet','It’s a rehearsal, not a real conversation.','',llist([['Replies are scripted','The mic picks the closest one to what you said.'],['It can’t judge your pronunciation','That’s what I want to work on next.']]))}
-    <p class="mono grey" style="margin-top:90px">Coded with help from Claude.</p></div>`;
+  <div class="v-sec"><p class="l-tries rise">The first voice was the computer’s own, and it sounded like a robot. Then I tried ElevenLabs, which sounded like an English speaker reading Japanese. <b>The voices in the game now are native Japanese, from Inworld and Fish Audio.</b></p></div>
+  <div class="v-sec l-yet"><img class="rise" src="img/lost_speak.webp" width="1920" height="1080" loading="lazy" alt="At the café counter: three replies to pick from, or hold M and speak">
+    <div class="rise"><p>It’s still a rehearsal, not a real conversation. The replies are scripted, and the mic picks the one closest to what you said.</p><p>It can’t tell you if your pronunciation is off. That’s what I want to work on next.</p>
+    <p class="mono grey">Coded with help from Claude.</p></div></div>`;
 }
 // scroll-driven motion inside an open project (only what the page has)
 function story(remeasure){if(cur<0)return;const h=innerHeight,vr=view.getBoundingClientRect();
