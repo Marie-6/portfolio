@@ -486,12 +486,14 @@ PROJECTS.forEach((p,i)=>{
     el.addEventListener('keydown',e=>{if(el.tagName!=='A'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openProject(i)}})});
   work.appendChild(s);
 });
-// Big clips: a video more than a screen away gives back its download and decoder, and picks up where it was when you return.
-const freeV=v=>{const u=v.getAttribute('src');if(!u)return;v.dataset.src=u;v.dataset.t=v.currentTime;v.pause();v.removeAttribute('src');v.load()};
+// Only clips on screen hold a download: over HTTP/2 a half-loaded, paused clip starves the one being watched.
+// A clip that leaves keeps its last frame as a still, and picks up from there when you return.
+const freeV=v=>{const u=v.getAttribute('src');if(!u)return;v.dataset.src=u;v.dataset.t=v.currentTime;v.pause();
+  if(v.readyState>1&&v.currentTime)try{const c=document.createElement('canvas');c.width=Math.min(1280,v.videoWidth);c.height=c.width*v.videoHeight/v.videoWidth;c.getContext('2d').drawImage(v,0,0,c.width,c.height);v.poster=c.toDataURL('image/jpeg',.8)}catch{}
+  v.removeAttribute('src');v.load()};
 const loadV=v=>{if(v.getAttribute('src')||!v.dataset.src)return;const t=+v.dataset.t;if(t)v.addEventListener('loadedmetadata',()=>{v.currentTime=t},{once:true});v.src=v.dataset.src};
-const nearV=root=>new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?loadV(e.target):freeV(e.target)),{root,rootMargin:'100% 0px'});
-const near=nearV(null),homeV=[],homeOn=()=>homeV.forEach(v=>{near.observe(v);vio.observe(v)}),homeOff=()=>homeV.forEach(v=>{near.unobserve(v);vio.unobserve(v);freeV(v)});
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadV(v);v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+const homeV=[],homeOn=()=>homeV.forEach(v=>vio.observe(v)),homeOff=()=>homeV.forEach(v=>{vio.unobserve(v);freeV(v)});
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadV(v);v.preload='auto';v.play().catch(()=>{})}else freeV(v)}),{threshold:.35});
 homeV.push(...work.querySelectorAll('video'));
 if(!reduce)document.querySelectorAll('.game .pic[data-clip]').forEach(p=>{const i=p.querySelector('img'),v=document.createElement('video');
   Object.assign(v,{src:p.dataset.clip,poster:i.getAttribute('src'),muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('aria-label',i.alt);i.replaceWith(v);homeV.push(v)});
@@ -716,8 +718,8 @@ $('#talk').addEventListener('click',e=>{const b=e.currentTarget.getBoundingClien
 const view=$('#view');let cur=-1,lastFocus=null;
 const embed=(w,auto=1)=>w.kind==='vimeo'?`https://player.vimeo.com/video/${w.id}?${w.h?`h=${w.h}&`:''}autoplay=${auto}&dnt=1`:`https://www.youtube-nocookie.com/embed/${w.id}?autoplay=1&rel=0`;
 const riser=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');riser.unobserve(e.target)}}),{root:view,threshold:.1});
-const vnear=nearV(view);
-const demo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadV(v);v.preload='auto';v.play().catch(()=>{})}else{hush(v);v.pause()}}),{root:view,threshold:.35});
+const playIn=threshold=>new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadV(v);v.preload='auto';v.play().catch(()=>{})}else{hush(v);freeV(v)}}),{root:view,threshold});
+const demo=playIn(.35),cover=playIn(.02);
 // hi-fi pages: a wall of full desktop pages (middle column drifts against the others) and a row of phones
 const showcase=p=>`<div class="v-sec"><div class="lab mono up grey">Hi-fi pages</div>
   <div class="phones">${p.screens.phone.map(([k,c])=>`<figure class="rise"><img src="img/${k}.webp" width="780" height="1688" alt="${p.title}: ${c} on a phone" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div>
@@ -869,8 +871,7 @@ function openProject(i){
     ${PROJECTS.length>1?`<button class="v-next" id="vnext" type="button"><span class="mono up grey">Next project →</span><span class="t">${nx.title}</span></button>`:''}`;
   view.scrollTop=0;
   view.querySelectorAll('.rise').forEach(el=>riser.observe(el));
-  if(!reduce)view.querySelectorAll('video').forEach(v=>vnear.observe(v));
-  view.querySelectorAll('.v-demo video').forEach(v=>demo.observe(v));
+  if(!reduce)view.querySelectorAll('video').forEach(v=>(v.closest('.v-demo')?demo:cover).observe(v));
   wireSound(view);
   view.querySelectorAll('.num[data-to]').forEach(n=>counter.observe(n));
   drift();story(true);

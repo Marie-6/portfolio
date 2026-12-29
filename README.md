@@ -51,7 +51,7 @@ Everything you would change is at the top of the script in `index.html`:
 | SoftMate | `video/softmate.mp4` | still needed (still photo until then) |
 | Last Stop | `video/laststop.mp4` | done, cut from the game demo |
 
-Export as MP4 (H.264, CRF 18–21), at least 1920 px wide, no audio, `+faststart`. Keep each file under 30 MB (GitHub refuses files over 100 MB). New clips play when that project is opened.
+Export as MP4 (H.264, CRF 18–23), at least 1920 px wide, no audio, `+faststart`. Keep each file under 30 MB (GitHub refuses files over 100 MB). New clips play when that project is opened.
 
 ## Adding the résumé
 Put the PDF in the repo root (e.g. `resume.pdf`) and set `const RESUME='resume.pdf'`. Résumé links then appear in the menu and the contact section.

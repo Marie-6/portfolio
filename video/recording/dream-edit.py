@@ -12,4 +12,4 @@ for i in range(len(segs)-1):
     cur=out;T=off+(segs[i+1][1]-segs[i+1][0])
 f.append(f"[{cur}]fade=t=in:st=0:d={E},fade=t=out:st={T-E:.3f}:d={E}[v]")
 print("total",T,file=sys.stderr)
-subprocess.run(["ffmpeg","-v","error","-y","-i","film.mp4","-filter_complex",";".join(f),"-map","[v]","-c:v","libx264","-crf",sys.argv[1],"-preset","medium","-maxrate","14M","-bufsize","28M","-pix_fmt","yuv420p","-an","-movflags","+faststart","dream-black.mp4"],check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-i","film.mp4","-filter_complex",";".join(f),"-map","[v]","-c:v","libx264","-crf",sys.argv[1],"-preset","slow","-maxrate","7M","-bufsize","14M","-pix_fmt","yuv420p","-an","-movflags","+faststart","dream-black.mp4"],check=True)
