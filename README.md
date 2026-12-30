@@ -38,6 +38,7 @@ Everything you would change is at the top of the script in `index.html`:
 - `pos` in each project — which part of the main picture to keep when it's cropped in the list
 - Sound — the clips inside Lost Traveler have sound (`data-snd` on the video): click to hear one, click again to turn it off. The cover loop is silent
 - `SCENES` — the ten Lost Traveler demo scenes (`video/lost-demo-01.mp4`–`10`, posters `img/lost_demo_01.webp`–`10`), from the final presentation
+- `EXTRAS` — the five extra scenes after them (`video/lost-extra-01.mp4`–`05`, posters `img/lost_extra_01.webp`–`05`): overheard conversations, a car and a bike you block
 - `PLAY` — projects you can try in the browser (Lost Traveler); adds a link beside the pitch
 - `WATCH` — the full videos with sound (The Dream on Vimeo, the Last Stop demo on YouTube)
 - `RESUME` — the résumé PDF

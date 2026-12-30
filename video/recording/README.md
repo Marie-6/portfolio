@@ -12,7 +12,7 @@ Method: [How to make a project video](https://course-production-b83a.up.railway.
 | `../dream.mp4` | the film on Vimeo (1135977814), 2560×1440 60 fps, cut by `dream-edit.py` | 36.6 s: opening lobby + title 3.0–8.0 s → room wake-up 83.6–88.6 → white spiral, gate glitch, warm lobby 128.6–136.6 → the whole purple corridor shot (gate opens, spiral, dark gate) and the film's own cut to the B&W elevator 31.5–49.7 → red door to the sea 71.8–77.8. Every change fades to black and back in (1.4 s); the clip fades in and out (0.6 s) so the loop passes through black. Centre-cropped 16:10, 2304×1440, CRF 23. Cover `img/dream_hero.jpg` = title card at 4.5 s |
 | `../shift-tap.mp4`, `../shift-hold.mp4` | the open studio demo pages on a drawn desktop (`shift.mjs`, `shift-stage.html`), 1440×900 at 2× | whole takes, 2560×1600 |
 | `../shift.mp4` | the product film, 1920×1080 | 4.19–17.98 s, CRF 14 |
-| `../lost*.mp4` | the game recordings in the `final` repo, 1920×1080 | CRF 23 (slow), up to 4 Mbit/s |
+| `../lost*.mp4` | the game, recorded again at 2560×1440 (rendered at 2×, signs drawn at 3×) with the scripts in the `final` repo's `documentation/tools` | CRF 22 (medium), up to 6 Mbit/s |
 
 All clips are H.264, 30 fps (`shift.mp4`: 24), `+faststart`. Only the Lost Traveler scenes have audio.
 

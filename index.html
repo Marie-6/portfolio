@@ -228,14 +228,15 @@ video[data-snd]{cursor:pointer}
 .c-bar i{display:block;flex:none;width:100%;height:3px;margin-bottom:12px;border-radius:2px;background:rgba(236,235,230,.18);overflow:hidden;transition:background .25s}
 .c-bar button:hover i{background:rgba(236,235,230,.4)}
 .c-bar b{display:block;height:100%;background:var(--ice);transform:scaleX(0);transform-origin:0}
-.c-demo .c-bar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:16px}
-.c-demo button{padding-bottom:6px;font-size:14px;line-height:1.3}.c-demo .mono{margin-bottom:3px}
+.c-demo .c-bar,.c-extra .c-bar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:16px}
+.c-extra .c-bar{grid-template-columns:repeat(5,minmax(0,1fr))}
+.c-demo button,.c-extra button{padding-bottom:6px;font-size:14px;line-height:1.3}.c-demo .mono,.c-extra .mono{margin-bottom:3px}
 .c-moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px var(--pad);align-items:start}
 .c-moments .c-v{order:1;grid-column:span 2}
 .c-moments .c-bar{display:grid;gap:30px}
 .c-moments .c-h{font-size:clamp(23px,2vw,32px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
 .c-moments .c-p{margin-top:8px;font-size:16px;line-height:1.45;color:var(--grey);text-wrap:pretty}
-@media (max-width:860px){.c-demo .c-bar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:116px;overflow-x:auto;margin-right:calc(var(--pad)*-1)}
+@media (max-width:860px){.c-demo .c-bar,.c-extra .c-bar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:116px;overflow-x:auto;margin-right:calc(var(--pad)*-1)}
   .c-moments{grid-template-columns:minmax(0,1fr)}.c-moments .c-v{order:0;grid-column:auto}.c-moments .c-bar{gap:20px}}
 @media (max-width:860px){.l-row,.l-pics{grid-template-columns:minmax(0,1fr)}
   .l-row{gap:16px}.l-row+*{margin-top:32px}.l-row>:nth-child(2){grid-column:auto}
@@ -824,11 +825,13 @@ const LOST=[['speak','Say it out loud','Hold a key and answer with your voice, o
 const lrow=(h,lead,sub='',more='')=>`<div class="l-row"><h3 class="l-h rise">${h}</h3><div class="rise">${lead?`<p class="l-lead">${lead}</p>`:''}${sub?`<p class="l-sub">${sub}</p>`:''}${more}</div></div>`;
 // the ten demo scenes from the final presentation
 const SCENES=['Arrival','Asking the way','The first lesson','Ordering at the café','Talking to a customer','Listening for the price','Buying a ramen ticket','Writing the diary','Turning the help down','Small everyday moments'];
+const EXTRAS=['Coffee at noon','Ramen that night','Night at the konbini','Standing in the road','In the way of a bike'];
+const numbered=(L,k)=>L.map((h,i)=>{const n=String(i+1).padStart(2,'0');return{h,n,src:`video/lost-${k}-${n}.mp4`,poster:`img/lost_${k}_${n}.webp`}});
 // one video, several clips: the buttons beside it pick the clip, and the line on the current one fills as it plays
-const CLIPS={demo:SCENES.map((h,i)=>{const n=String(i+1).padStart(2,'0');return{h,n,src:`video/lost-demo-${n}.mp4`,poster:`img/lost_demo_${n}.webp`}}),
+const CLIPS={demo:numbered(SCENES,'demo'),extra:numbered(EXTRAS,'extra'),
              moments:LOST.map(([k,h,t,u])=>({h,t:`${t} ${u}`,src:`video/lost-${k}.mp4`,poster:`img/lost_${k}.webp`}))};
-const player=(id,label)=>{const L=CLIPS[id];return `<div class="clips c-${id} rise" data-clips="${id}"><div class="c-v"><figure class="${reduce?'':'v-demo'}"><video id="${id}-v" src="${L[0].src}" poster="${L[0].poster}" width="1920" height="1080" muted loop playsinline preload="none"${reduce?' controls':''}${snd} aria-label="${L[0].h}"></video></figure>${id==='moments'&&!reduce?SND:''}</div>
-    <div class="c-bar" role="tablist" aria-label="${label}">${L.map(({h,n,t},i)=>`<button type="button" role="tab" aria-controls="${id}-v" aria-selected="${!i}" tabindex="${i?-1:0}"><i><b></b></i>${n?`<span class="mono">${n}</span>`:''}<span class="c-h">${h}</span>${t?`<span class="c-p">${t}</span>`:''}</button>`).join('')}</div>${id==='demo'&&!reduce?SND:''}</div>`};
+const player=(id,label)=>{const L=CLIPS[id];return `<div class="clips c-${id} rise" data-clips="${id}"><div class="c-v"><figure class="${reduce?'':'v-demo'}"><video id="${id}-v" src="${L[0].src}" poster="${L[0].poster}" width="2560" height="1440" muted loop playsinline preload="none"${reduce?' controls':''}${snd} aria-label="${L[0].h}"></video></figure>${id==='moments'&&!reduce?SND:''}</div>
+    <div class="c-bar" role="tablist" aria-label="${label}">${L.map(({h,n,t},i)=>`<button type="button" role="tab" aria-controls="${id}-v" aria-selected="${!i}" tabindex="${i?-1:0}"><i><b></b></i>${n?`<span class="mono">${n}</span>`:''}<span class="c-h">${h}</span>${t?`<span class="c-p">${t}</span>`:''}</button>`).join('')}</div>${id!=='moments'&&!reduce?SND:''}</div>`};
 function wireClips(){view.querySelectorAll('.clips').forEach(root=>{const L=CLIPS[root.dataset.clips],v=root.querySelector('video'),bar=root.querySelector('.c-bar'),tabs=[...bar.children];let at=0;
   const go=(i,focus)=>{i=(i+tabs.length)%tabs.length;if(focus)tabs[i].focus({preventScroll:true});if(i===at)return;
     tabs[at].querySelector('b').style.transform='';tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});at=i;
@@ -841,12 +844,14 @@ function wireClips(){view.querySelectorAll('.clips').forEach(root=>{const L=CLIP
 function lostBody(){
   return `<div class="v-sec">${lrow('The demo, scene by scene','Day 1 of the game, in ten short scenes.',reduce?'Pick a scene in the bar, press play, and unmute it to hear the voices.':`Pick a scene in the bar. ${fine?'Click':'Tap'} the video to hear the voices.`)}
     ${player('demo','Demo scenes')}</div>
+  <div class="v-sec">${lrow('Extra','Things you only find if you stop and look around.','Listen in on people’s conversations, or get in the way and see what they do.')}
+    ${player('extra','Extra scenes')}</div>
   <div class="v-sec"><p class="d-say" data-say>People study a language for months and still can’t order a coffee. They know the words. They almost never practice saying them, and they’re scared to.</p></div>
   <div class="v-sec">${player('moments','How it teaches')}</div>
   <div class="v-sec">${lrow('Day 1','You arrive by train, find the school, take a first lesson, order a coffee, find a room, eat dinner and write your diary.','Every street, shop and room is built in code.')}
     <div class="l-pics">${li('station','The platform at Minato station, with a train on the left','Minato station')}${li('lesson','A blackboard lesson: hot, iced, for here, to go','The first lesson')}${li('konbini','Inside the convenience store, with shelves, fridges and the register','The konbini',820,1456)}
       ${li('ramen','Two people talking over ramen at night','The ramen shop at night')}${li('room','Your room, with a kitchen, a TV and a low table','Your room')}${li('diary','The diary, filled in with sentences about the day','The diary, with the words you used today')}</div></div>
-  <div class="v-sec l-yet"><img class="rise" src="img/lost_speak.webp" width="1920" height="1080" loading="lazy" alt="At the café counter: three replies to pick from, or hold M and speak">
+  <div class="v-sec l-yet"><img class="rise" src="img/lost_speak.webp" width="2560" height="1440" loading="lazy" alt="At the café counter: three replies to pick from, or hold M and speak">
     <div class="rise"><h3 class="l-h">What it can’t do yet</h3><p>It’s still a rehearsal, not a real conversation. The replies are scripted, and the mic picks the one closest to what you said.</p><p>It can’t tell you if your pronunciation is off. That’s what I want to work on next.</p>
     <p class="mono grey">Coded with help from Claude.</p></div></div>`;
 }
