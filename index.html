@@ -161,12 +161,12 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .wcol:nth-child(even){margin-top:110px}
 .wall figure,.phones figure{margin:0}
 .wall img,.phones img{width:100%;height:auto;display:block;border-radius:6px;background:#f3eee5}
-.phones{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;align-items:start}
+.phones{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;align-items:start;padding-bottom:70px}
 .phones img{border-radius:16px}
-.phones figure:nth-child(even){margin-top:80px}
+.phones figure:nth-child(even){position:relative;top:70px}
 @media (max-width:820px){.wall{display:block;columns:2;column-gap:14px}.wcol{display:contents}.wall figure{break-inside:avoid;margin-bottom:22px}
-  .phones{grid-template-columns:repeat(5,62vw);overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}
-  .phones figure{scroll-snap-align:center}.phones figure:nth-child(even){margin-top:0}}
+  .phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62vw;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}
+  .phones figure{scroll-snap-align:center}.phones figure:nth-child(even){top:0}}
 .v-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media (max-width:720px){.v-grid{grid-template-columns:1fr}}
 .v-grid img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#0e0f14;border-radius:4px}
@@ -470,7 +470,11 @@ const PROJECTS=[
                  [['tw_cart','Cart',1230],['tw_checkout','Checkout',1416],['tw_saved','Saved',1190]],
                  [['tw_results','Results',1336],['tw_product','Product',2144],['tw_signin','Sign in',750]],
                  [['tw_grading','Grading guide',2028],['tw_help','Help',1932]]],
-           phone:[['tw_m_home','Home'],['tw_m_results','Results'],['tw_m_product','Product'],['tw_m_cart','Cart'],['tw_m_checkout','Checkout']]}},
+           phone:[['home','Home'],['menu','Menu'],['menu2','Menu, scrolled down'],['search','Search results'],['results','Jazz'],['filters','Filters'],
+                  ['sort','Sort'],['product','Product'],['used','Used copies'],['reviews','Reviews'],['cart','Cart'],['checkout','Checkout: contact and address'],
+                  ['summary','Checkout: order summary'],['delivery','Checkout: delivery'],['payment','Checkout: payment'],['confirmed','Order placed'],['find','Find your order'],['track','Order tracking'],
+                  ['signin','Sign in'],['create','Create account'],['account','Account: orders'],['details','Account: details'],['addresses','Account: addresses'],['accpay','Account: payment'],
+                  ['emails','Account: emails'],['saved','Saved records'],['grading','Grading guide'],['help','Help'],['contact','Contact'],['footer','Footer']]}},
  {id:'dream',title:'The Dream',kind:'3D short film',year:'2025',role:'Director, 3D artist',pos:'50% 50%',moon:.25,
   tools:['Blender','Premiere','Photoshop','Procreate','Figma','Suno'],
   pitch:'A 3D short film about a dream that loops: elevator, hallway, elevator, and no way out.',
@@ -728,9 +732,9 @@ const embed=(w,auto=1)=>w.kind==='vimeo'?`https://player.vimeo.com/video/${w.id}
 const riser=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');riser.unobserve(e.target)}}),{root:view,threshold:.1});
 const playIn=threshold=>new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadV(v);v.preload='auto';v.play().catch(()=>{})}else{hush(v);freeV(v)}}),{root:view,threshold});
 const demo=playIn(.35),cover=playIn(.02);
-// hi-fi pages: a wall of full desktop pages (middle column drifts against the others) or a row of phones; the bar under the video picks which
+// hi-fi pages: a wall of full desktop pages (middle column drifts against the others) or rows of phones; the bar under the video picks which
 const showcase=p=>`<div class="v-sec c-pages"><div class="lab mono up grey">Hi-fi pages</div>
-  <div id="pg-1" hidden><div class="phones">${p.screens.phone.map(([k,c])=>`<figure class="rise"><img src="img/${k}.webp" width="780" height="1688" alt="${p.title}: ${c} on a phone" loading="lazy"></figure>`).join('')}</div></div>
+  <div id="pg-1" hidden><div class="phones">${p.screens.phone.map(([k,c])=>`<figure class="rise"><img src="img/tw_m_${k}.webp" width="780" height="1688" alt="${p.title}: ${c} on a phone" loading="lazy"></figure>`).join('')}</div></div>
   <div id="pg-0"><div class="wall">${p.screens.desk.map((col,ci)=>`<div class="wcol" data-k="${ci%2?-1:.5}">${col.map(([k,c,h])=>`<figure><img src="img/${k}.webp" width="1200" height="${h}" alt="${p.title}: ${c} page" loading="lazy"></figure>`).join('')}</div>`).join('')}</div></div></div>`;
 function drift(){const w=view.querySelector('.wall');if(!w||reduce)return;const r=w.getBoundingClientRect(),
   t=(innerHeight/2-(r.top+r.height/2))/(r.height/2+innerHeight/2); // -1 below … 1 above
