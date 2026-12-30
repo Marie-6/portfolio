@@ -193,9 +193,14 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}}
 
 /* ---- Shift ---- */
-.s-head{margin-bottom:40px}
+.c-bar.s-tabs{position:sticky;top:56px;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:16px 0;background:var(--night);box-shadow:0 -56px 0 var(--night)}
+.s-tabs [aria-selected=true] b{transform:none}
+.s-panel{padding-top:32px}
+.s-lead{margin-bottom:40px;font-size:clamp(21px,1.9vw,28px);line-height:1.35;letter-spacing:-.012em;max-width:30em;text-wrap:pretty}
+.s-h{margin:18px 0 8px;font-size:clamp(24px,2.2vw,34px);font-weight:600;letter-spacing:-.02em;color:var(--ice)}
 .s-clip video{width:100%;height:auto;display:block;border-radius:4px}
-.s-pics{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.s-pics{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px;align-items:start}
+.s-pics .v-demo+.v-demo{margin-top:0}
 .s-app{display:grid;gap:24px}
 .s-pics img,.s-app img{width:100%;height:auto;border-radius:4px}
 .s-pics figcaption,.s-app figcaption{margin-top:10px;color:var(--grey)}
@@ -206,8 +211,7 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .s-open video{aspect-ratio:3/4;object-fit:cover}
 /* a 4:3 photo next to a 3:4 one: 16 to 9 makes them the same height */
 .s-wide{display:grid;grid-template-columns:16fr 9fr;gap:24px}
-.s-wide.flip{grid-template-columns:9fr 16fr}
-@media (max-width:720px){.s-wide,.s-wide.flip{grid-template-columns:1fr}}
+@media (max-width:720px){.s-wide{grid-template-columns:1fr}}
 @media (max-width:720px){.s-pics{grid-template-columns:1fr}}
 
 /* ---- sound: click a video to hear it ---- */
@@ -819,33 +823,41 @@ function dreamBody(p,w){const D=DREAM;
     <div class="kf" id="kf"><i class="kf-fill" id="kffill"></i>${D.keyframes.map(([t,h,shots])=>`<div class="ch"><div><span class="t mono">${t}</span><h4>${h}</h4></div><div class="shots">${shots.map(([k,a])=>di(k,a)).join('')}</div></div>`).join('')}</div>
     <p class="mono grey" style="margin-top:90px">Music made with Suno.</p></div>`;
 }
-// Shift: the two demo scenes, the ring, and the app
+// Shift: four topics behind one bar (functions, ring, open studio, app)
 const si=(k,a,w,h)=>`<img src="img/shift_${k}.webp" alt="${a}" width="${w}" height="${h}" loading="lazy">`;
 const SHIFT=[['tap','Tap','Someone leans over. Tap, and they only see your work. Tap again, and you’re back.'],
              ['hold','Hold','Your team asks you to share your screen. Hold for a second, and only a clean window is left.']];
 // the open studio: photos and one short clip (no sound)
 const so=(k,a,w,h,c)=>`<figure class="rise">${si('open_'+k,a,w,h)}<figcaption class="mono">${c}</figcaption></figure>`;
 const sv=(k,a,c)=>`<figure class="rise"><video src="video/shift-open-${k}.mp4" poster="img/shift_open_${k}.webp" width="900" height="1600" muted loop playsinline preload="none"${reduce?' controls':''} aria-label="${a}"></video><figcaption class="mono">${c}</figcaption></figure>`;
+const sfig=(k,a,w,h,c)=>`<figure class="rise">${si(k,a,w,h)}<figcaption class="mono">${c}</figcaption></figure>`;
+const STABS=[['functions','Functions','One button, two moves.'],
+             ['ring','Ring','It began as a keyboard on an armrest, then a keypad, then an Apple Watch. Each one asked for a smaller move, until all that was left was one press of the thumb.'],
+             ['studio','Open studio','Shown at the SVA Interaction Design open studio in December 2026. Put on the ring. Tap once.'],
+             ['app','App','You choose what counts as work. Everything else is personal.']];
+const SPANEL={
+  functions:()=>`<div class="s-pics">${SHIFT.map(([k,h,t])=>`<figure class="${reduce?'':'v-demo '}s-clip rise"><video src="video/shift-${k}.mp4" poster="img/shift_${k}.webp" width="2560" height="1600" muted loop playsinline preload="none"${reduce?' controls':''} aria-label="${h}: demo of Shift"></video><figcaption><h3 class="s-h">${h}</h3><p class="d-p g">${t}</p></figcaption></figure>`).join('')}</div>`,
+  ring:()=>`<div class="s-pics">${sfig('hand','The working ring prototype held between two hands, with its wires',1632,918,'The working prototype, wired to an Arduino')}
+      ${sfig('layers','The ring taken apart in layers: button, frame and band',1920,1080,'The design, layer by layer')}</div>`,
+  studio:()=>`<div class="s-open"><div class="s-wide">${so('desk','The Shift table: the big screen, a laptop showing the ring, the cards and the ring on a wooden hand',2400,1800,'The table, ready for visitors')}
+      ${sv('try','A visitor taps the ring and the bank page on the big screen turns into a work document','Tap, and the screen changes')}</div>
+      <div class="s-pics">${so('posters','Three Shift posters side by side on a black wall',1800,1350,'Three posters')}
+      ${so('votes','Two voting sheets covered in stickers, most of them under Yes',1800,1350,'8 of 8 use one computer for work and personal life. 8 of 10 have hesitated before sharing their screen.')}</div></div>`,
+  app:()=>`<div class="s-app">${sfig('app_home','Shift app, home: Personal, Work and Share',1600,1040,'Home')}
+      <div class="s-pics">${sfig('app_work','Shift app, the Work list',1600,1040,'Work list')}${sfig('app_share','Shift app, Share mode',1600,1040,'Share mode')}</div></div>`};
 function shiftBody(){
   return `<div class="v-sec"><p class="d-say" data-say>Not everything on your screen is for everyone. But hiding it is slow and obvious: you grab the mouse, you switch windows, and the video keeps playing.</p></div>
-  ${SHIFT.map(([k,h,t])=>`<div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">${h}</h3><p class="d-p g rise">${t}</p></div>
-    <figure class="${reduce?'':'v-demo '}s-clip rise"><video src="video/shift-${k}.mp4" poster="img/shift_${k}.webp" width="2560" height="1600" muted loop playsinline preload="none"${reduce?' controls':''} aria-label="${h}: demo of Shift"></video></figure></div>`).join('')}
-  <div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">The ring</h3><p class="d-p g rise">It began as a keyboard on an armrest, then a keypad, then an Apple Watch. Each one asked for a smaller move, until all that was left was one press of the thumb.</p></div>
-    <div class="s-pics"><figure class="rise">${si('hand','The working ring prototype held between two hands, with its wires',1632,918)}<figcaption class="mono">The working prototype, wired to an Arduino</figcaption></figure>
-      <figure class="rise">${si('layers','The ring taken apart in layers: button, frame and band',1920,1080)}<figcaption class="mono">The design, layer by layer</figcaption></figure></div></div>
-  <div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">At the open studio</h3><p class="d-p g rise">Shown at the SVA Interaction Design open studio in December 2026. Put on the ring. Tap once.</p></div>
-    <div class="s-open">
-      ${so('desk','The Shift table: the big screen, a laptop showing the ring, the cards and the ring on a wooden hand',2400,1800,'The table, ready for visitors')}
-      <div class="s-wide flip">${sv('try','A visitor taps the ring and the bank page on the big screen turns into a work document','Tap, and the screen changes')}
-        ${so('posters','Three Shift posters side by side on a black wall',1800,1350,'Three posters')}</div>
-      <div class="s-wide">${so('votes','Two voting sheets covered in stickers, most of them under Yes',1800,1350,'8 of 8 use one computer for work and personal life. 8 of 10 have hesitated before sharing their screen.')}
-        ${so('visitor','A visitor leaning over the table to try Shift',1200,1600,'Trying it out')}</div>
-    </div></div>
-  <div class="v-sec"><div class="d-two s-head"><h3 class="d-h rise">The app</h3><p class="d-p g rise">You choose what counts as work. Everything else is personal.</p></div>
-    <div class="s-app"><figure class="rise">${si('app_home','Shift app, home: Personal, Work and Share',1600,1040)}<figcaption class="mono">Home</figcaption></figure>
-      <div class="s-pics"><figure class="rise">${si('app_work','Shift app, the Work list',1600,1040)}<figcaption class="mono">You choose what counts as work</figcaption></figure>
-      <figure class="rise">${si('app_share','Shift app, Share mode',1600,1040)}<figcaption class="mono">Share mode</figcaption></figure></div></div>
+  <div class="v-sec s-tabbed" id="stabs"><div class="c-bar s-tabs" role="tablist" aria-label="Shift">${STABS.map(([id,h],i)=>`<button type="button" role="tab" id="st-${id}" aria-controls="sp-${id}" aria-selected="${!i}" tabindex="${i?-1:0}"><i><b></b></i><span class="c-h">${h}</span></button>`).join('')}</div>
+    ${STABS.map(([id,,t],i)=>`<div class="s-panel" id="sp-${id}" role="tabpanel" aria-labelledby="st-${id}"${i?' hidden':''}><p class="s-lead">${t}</p>${SPANEL[id]()}</div>`).join('')}
     <p class="mono grey" style="margin-top:90px">Coded with help from Claude.</p></div>`;
+}
+// one topic at a time: the bar swaps the panel under it
+function wireTabs(){const root=$('#stabs');if(!root)return;const bar=root.querySelector('.s-tabs'),tabs=[...bar.children],panels=[...root.querySelectorAll('.s-panel')];let at=0;
+  const go=(i,focus)=>{i=(i+tabs.length)%tabs.length;if(focus)tabs[i].focus({preventScroll:true});if(i===at)return;at=i;
+    tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});panels.forEach((p,k)=>p.hidden=k!==i);
+    const y=panels[i].getBoundingClientRect().top-bar.getBoundingClientRect().bottom;if(y<0)view.scrollTop+=y}; // scrolled down: start the new topic from its top
+  tabs.forEach((b,i)=>b.onclick=()=>go(i));
+  bar.addEventListener('keydown',e=>{const k={ArrowRight:at+1,ArrowLeft:at-1,Home:0,End:tabs.length-1}[e.key];if(k===undefined)return;e.preventDefault();e.stopPropagation();go(k,true)});
 }
 // Sound. Videos marked data-snd start silent: click (or tap) to hear one, click again to turn it off.
 // Only one plays aloud at a time, and it goes quiet when it leaves the screen.
@@ -933,7 +945,7 @@ function openProject(i){
   view.scrollTop=0;
   view.querySelectorAll('.rise').forEach(el=>riser.observe(el));
   if(!reduce)view.querySelectorAll('video').forEach(v=>(v.closest('.v-demo')?demo:cover).observe(v));
-  wireSound(view);wireClips();
+  wireSound(view);wireClips();wireTabs();
   view.querySelectorAll('.num[data-to]').forEach(n=>counter.observe(n));
   drift();story(true);
   $('#vclose').onclick=closeProject;
