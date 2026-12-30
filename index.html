@@ -79,8 +79,19 @@ body.spinning{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .proj .pic:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
 
 /* games */
-.games{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);margin-top:30px}
-@media (max-width:760px){.games{grid-template-columns:1fr}}
+/* a row that slides sideways, out to both edges of the page; the next card peeks in, and the bar under it drags the row */
+.games{display:flex;gap:var(--pad);margin:30px calc(-1*var(--pad)) 0;padding:0 var(--pad);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad)}
+.games::-webkit-scrollbar{display:none}
+.games.free{scroll-snap-type:none}
+.game{flex:0 0 44%;min-width:0;scroll-snap-align:start}
+@media (max-width:760px){.game{flex-basis:84%}}
+.slidebar{margin-top:26px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.slide{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;pointer-events:none;background:linear-gradient(rgba(236,235,230,.18),rgba(236,235,230,.18)) center/100% 3px no-repeat}
+.slide::-webkit-slider-runnable-track{height:28px;background:none}
+.slide::-moz-range-track{height:28px;background:none}
+.slide::-webkit-slider-thumb{-webkit-appearance:none;width:var(--w,50%);height:28px;border:0;border-radius:0;background:linear-gradient(var(--ice),var(--ice)) center/100% 3px no-repeat}
+.slide::-moz-range-thumb{width:var(--w,50%);height:28px;border:0;border-radius:0;background:linear-gradient(var(--ice),var(--ice)) center/100% 3px no-repeat}
+.slide:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 .game .pic{aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#111}
 .game .pic img,.game .pic video{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .game:hover .pic img,.game:hover .pic video{transform:scale(1.03)}
@@ -161,12 +172,12 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .wcol:nth-child(even){margin-top:110px}
 .wall figure,.phones figure{margin:0}
 .wall img,.phones img{width:100%;height:auto;display:block;border-radius:6px;background:#f3eee5}
-.phones{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;align-items:start;padding-bottom:70px}
+.phones{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;align-items:start;padding-bottom:70px}
 .phones img{border-radius:16px}
-.phones figure:nth-child(even){position:relative;top:70px}
+.phones figure:nth-child(5n+2),.phones figure:nth-child(5n+4){position:relative;top:70px}
 @media (max-width:820px){.wall{display:block;columns:2;column-gap:14px}.wcol{display:contents}.wall figure{break-inside:avoid;margin-bottom:22px}
   .phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62vw;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}
-  .phones figure{scroll-snap-align:center}.phones figure:nth-child(even){top:0}}
+  .phones figure{scroll-snap-align:center}.phones figure:nth-child(n){top:0}}
 .v-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media (max-width:720px){.v-grid{grid-template-columns:1fr}}
 .v-grid img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#0e0f14;border-radius:4px}
@@ -412,7 +423,13 @@ html.loading{overflow:hidden}
         <div class="t"><h3>Pigeons in New York</h3><span class="code mono up grey" data-href="https://github.com/Marie-6/fun-games/tree/main/pigeons-in-new-york">Code</span></div>
         <p>You are a city pigeon. Cross New York’s streets, from Midtown to Coney Island, without getting squashed.</p>
       </a>
+      <a class="game" href="https://marie-6.github.io/hello-world/week3/FirstCase/" target="_blank" rel="noopener" data-cur="Play">
+        <div class="pic" data-clip="video/firstcase.mp4"><img src="img/game_firstcase.jpg" alt="First Case screenshot" loading="lazy"></div>
+        <div class="t"><h3>First Case</h3><span class="code mono up grey" data-href="https://github.com/Marie-6/hello-world/tree/main/week3">Code</span></div>
+        <p>You are a detective. Search Harlow House on a rainy night, and work out who the victim is and who did it.</p>
+      </a>
     </div>
+    <div class="slidebar" data-cur="Slide"><input class="slide" id="slide" type="range" min="0" max="1000" step="1" value="0" aria-label="Slide through the side projects"></div>
   </section>
 
   <section class="screen" id="about" data-moon-to=".about .right" data-moon="0.24 0.42 0.3 0.4" data-moon-sm="0.5 0.25 0.3 0.4">
@@ -470,11 +487,7 @@ const PROJECTS=[
                  [['tw_cart','Cart',1230],['tw_checkout','Checkout',1416],['tw_saved','Saved',1190]],
                  [['tw_results','Results',1336],['tw_product','Product',2144],['tw_signin','Sign in',750]],
                  [['tw_grading','Grading guide',2028],['tw_help','Help',1932]]],
-           phone:[['home','Home'],['menu','Menu'],['menu2','Menu, scrolled down'],['search','Search results'],['results','Jazz'],['filters','Filters'],
-                  ['sort','Sort'],['product','Product'],['used','Used copies'],['reviews','Reviews'],['cart','Cart'],['checkout','Checkout: contact and address'],
-                  ['summary','Checkout: order summary'],['delivery','Checkout: delivery'],['payment','Checkout: payment'],['confirmed','Order placed'],['find','Find your order'],['track','Order tracking'],
-                  ['signin','Sign in'],['create','Create account'],['account','Account: orders'],['details','Account: details'],['addresses','Account: addresses'],['accpay','Account: payment'],
-                  ['emails','Account: emails'],['saved','Saved records'],['grading','Grading guide'],['help','Help'],['contact','Contact'],['footer','Footer']]}},
+           phone:[['home','Home'],['menu','Menu'],['results','Jazz'],['filters','Filters'],['product','Product'],['grading','Grading guide'],['saved','Saved records'],['cart','Cart'],['checkout','Checkout'],['track','Order tracking']]}},
  {id:'dream',title:'The Dream',kind:'3D short film',year:'2025',role:'Director, 3D artist',pos:'50% 50%',moon:.25,
   tools:['Blender','Premiere','Photoshop','Procreate','Figma','Suno'],
   pitch:'A 3D short film about a dream that loops: elevator, hallway, elevator, and no way out.',
@@ -515,6 +528,22 @@ if(!reduce)document.querySelectorAll('.game .pic[data-clip]').forEach(p=>{const 
   Object.assign(v,{src:p.dataset.clip,poster:i.getAttribute('src'),muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('aria-label',i.alt);i.replaceWith(v);homeV.push(v)});
 homeOn();
 document.querySelectorAll('.code').forEach(s=>s.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(s.dataset.href,'_blank','noopener')}));
+// side projects: the bar and the row move each other; let go of the bar and the row settles on the nearest card
+{const row=document.querySelector('.games'),bar=document.getElementById('slide'),max=()=>row.scrollWidth-row.clientWidth;let held=false,settle=0;
+  const sync=()=>{if(!held)bar.value=max()>0?row.scrollLeft/max()*1000:0};
+  const size=()=>{bar.hidden=max()<2;bar.style.setProperty('--w',bar.clientWidth*row.clientWidth/row.scrollWidth+'px');sync()};
+  const box=bar.parentElement;let grab=0;
+  // the drag is ours, not the browser's: a native slider would jump its wide handle to centre on the cursor
+  const move=e=>{const r=bar.getBoundingClientRect(),w=r.width*row.clientWidth/row.scrollWidth,k=Math.min(1,Math.max(0,(e.clientX-r.left-grab)/(r.width-w)));bar.value=k*1000;row.scrollLeft=k*max()};
+  box.addEventListener('pointerdown',e=>{if(e.button||max()<2)return;clearTimeout(settle);held=true;box.setPointerCapture(e.pointerId);row.classList.add('free');
+    const r=bar.getBoundingClientRect(),w=r.width*row.clientWidth/row.scrollWidth,x=e.clientX-r.left-row.scrollLeft/max()*(r.width-w);grab=x>=0&&x<=w?x:w/2;move(e)});
+  box.addEventListener('pointermove',e=>{if(held)move(e)});
+  const drop=()=>{if(!held)return;const x0=row.firstElementChild.offsetLeft,at=[...row.children].map(c=>Math.min(c.offsetLeft-x0,max()));
+    const to=at.reduce((a,b)=>Math.abs(b-row.scrollLeft)<Math.abs(a-row.scrollLeft)?b:a);
+    held=false;row.scrollTo({left:to,behavior:reduce?'auto':'smooth'});settle=setTimeout(()=>row.classList.remove('free'),700)};
+  box.addEventListener('pointerup',drop);box.addEventListener('pointercancel',drop);
+  bar.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();row.scrollBy({left:d*row.firstElementChild.offsetWidth,behavior:reduce?'auto':'smooth'})});
+  row.addEventListener('scroll',sync,{passive:true});new ResizeObserver(size).observe(row)}
 if(location.hash==='#work')requestAnimationFrame(()=>work.scrollIntoView());
 
 /* ---------- 2. the sky: a moon made of grains of sand on plain black.
