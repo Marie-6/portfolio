@@ -161,7 +161,6 @@ body.spinning .cur b{width:22px;height:22px;margin:-11px}
 .wcol:nth-child(even){margin-top:110px}
 .wall figure,.phones figure{margin:0}
 .wall img,.phones img{width:100%;height:auto;display:block;border-radius:6px;background:#f3eee5}
-.wall figcaption,.phones figcaption{margin-top:10px;color:var(--grey)}
 .phones{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;align-items:start}
 .phones+.wall{margin-top:140px}
 .phones img{border-radius:16px}
@@ -733,8 +732,8 @@ const playIn=threshold=>new IntersectionObserver(es=>es.forEach(e=>{const v=e.ta
 const demo=playIn(.35),cover=playIn(.02);
 // hi-fi pages: a wall of full desktop pages (middle column drifts against the others) and a row of phones
 const showcase=p=>`<div class="v-sec"><div class="lab mono up grey">Hi-fi pages</div>
-  <div class="phones">${p.screens.phone.map(([k,c])=>`<figure class="rise"><img src="img/${k}.webp" width="780" height="1688" alt="${p.title}: ${c} on a phone" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div>
-  <div class="wall">${p.screens.desk.map((col,ci)=>`<div class="wcol" data-k="${ci%2?-1:.5}">${col.map(([k,c,h])=>`<figure><img src="img/${k}.webp" width="1200" height="${h}" alt="${p.title}: ${c} page" loading="lazy"><figcaption class="mono">${c}</figcaption></figure>`).join('')}</div>`).join('')}</div></div>`;
+  <div class="phones">${p.screens.phone.map(([k,c])=>`<figure class="rise"><img src="img/${k}.webp" width="780" height="1688" alt="${p.title}: ${c} on a phone" loading="lazy"></figure>`).join('')}</div>
+  <div class="wall">${p.screens.desk.map((col,ci)=>`<div class="wcol" data-k="${ci%2?-1:.5}">${col.map(([k,c,h])=>`<figure><img src="img/${k}.webp" width="1200" height="${h}" alt="${p.title}: ${c} page" loading="lazy"></figure>`).join('')}</div>`).join('')}</div></div>`;
 function drift(){const w=view.querySelector('.wall');if(!w||reduce)return;const r=w.getBoundingClientRect(),
   t=(innerHeight/2-(r.top+r.height/2))/(r.height/2+innerHeight/2); // -1 below … 1 above
   w.querySelectorAll('.wcol').forEach(c=>c.style.transform=`translateY(${(t*+c.dataset.k*90).toFixed(1)}px)`)}
