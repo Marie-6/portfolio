@@ -227,9 +227,9 @@ video[data-snd]{cursor:pointer}
 .c-bar b{display:block;height:100%;background:var(--ice);transform:scaleX(0);transform-origin:0}
 .c-demo .c-bar,.c-extra .c-bar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:16px}
 .c-extra .c-bar{grid-template-columns:repeat(5,minmax(0,1fr))}
-.c-twinyl .c-bar,.c-pages .c-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.c-pages .c-bar{margin:0 0 72px}.c-pages [aria-selected=true] b{transform:none}
-.c-demo button,.c-extra button,.c-twinyl button,.c-pages button{padding-bottom:6px;font-size:14px;line-height:1.3}.c-demo .mono,.c-extra .mono{margin-bottom:3px}
+.c-twinyl .c-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.c-pages .lab{margin-bottom:60px}
+.c-demo button,.c-extra button,.c-twinyl button{padding-bottom:6px;font-size:14px;line-height:1.3}.c-demo .mono,.c-extra .mono{margin-bottom:3px}
 .c-moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px var(--pad);align-items:start}
 .c-moments .c-v{order:1;grid-column:span 2}
 .c-moments .c-bar{display:grid;gap:30px}
@@ -728,15 +728,10 @@ const embed=(w,auto=1)=>w.kind==='vimeo'?`https://player.vimeo.com/video/${w.id}
 const riser=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');riser.unobserve(e.target)}}),{root:view,threshold:.1});
 const playIn=threshold=>new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadV(v);v.preload='auto';v.play().catch(()=>{})}else{hush(v);freeV(v)}}),{root:view,threshold});
 const demo=playIn(.35),cover=playIn(.02);
-// hi-fi pages: a wall of full desktop pages (middle column drifts against the others) or a row of phones, picked in the bar
+// hi-fi pages: a wall of full desktop pages (middle column drifts against the others) or a row of phones; the bar under the video picks which
 const showcase=p=>`<div class="v-sec c-pages"><div class="lab mono up grey">Hi-fi pages</div>
-  <div class="c-bar" role="tablist" aria-label="Hi-fi pages">${['Website','Phone'].map((h,i)=>`<button type="button" role="tab" id="pg-t${i}" aria-controls="pg-${i}" aria-selected="${!i}" tabindex="${i?-1:0}"><i><b></b></i><span>${h}</span></button>`).join('')}</div>
-  <div id="pg-1" role="tabpanel" aria-labelledby="pg-t1" hidden><div class="phones">${p.screens.phone.map(([k,c])=>`<figure class="rise"><img src="img/${k}.webp" width="780" height="1688" alt="${p.title}: ${c} on a phone" loading="lazy"></figure>`).join('')}</div></div>
-  <div id="pg-0" role="tabpanel" aria-labelledby="pg-t0"><div class="wall">${p.screens.desk.map((col,ci)=>`<div class="wcol" data-k="${ci%2?-1:.5}">${col.map(([k,c,h])=>`<figure><img src="img/${k}.webp" width="1200" height="${h}" alt="${p.title}: ${c} page" loading="lazy"></figure>`).join('')}</div>`).join('')}</div></div></div>`;
-function wirePages(){const bar=view.querySelector('.c-pages .c-bar');if(!bar)return;const tabs=[...bar.children];let at=0;
-  const go=(i,focus)=>{at=(i+tabs.length)%tabs.length;tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===at);b.tabIndex=k===at?0:-1;$('#pg-'+k).hidden=k!==at});if(focus)tabs[at].focus({preventScroll:true});drift()};
-  tabs.forEach((b,i)=>b.onclick=()=>go(i));
-  bar.addEventListener('keydown',e=>{const k={ArrowRight:at+1,ArrowLeft:at-1,Home:0,End:tabs.length-1}[e.key];if(k===undefined)return;e.preventDefault();e.stopPropagation();go(k,true)})}
+  <div id="pg-1" hidden><div class="phones">${p.screens.phone.map(([k,c])=>`<figure class="rise"><img src="img/${k}.webp" width="780" height="1688" alt="${p.title}: ${c} on a phone" loading="lazy"></figure>`).join('')}</div></div>
+  <div id="pg-0"><div class="wall">${p.screens.desk.map((col,ci)=>`<div class="wcol" data-k="${ci%2?-1:.5}">${col.map(([k,c,h])=>`<figure><img src="img/${k}.webp" width="1200" height="${h}" alt="${p.title}: ${c} page" loading="lazy"></figure>`).join('')}</div>`).join('')}</div></div></div>`;
 function drift(){const w=view.querySelector('.wall');if(!w||reduce)return;const r=w.getBoundingClientRect(),
   t=(innerHeight/2-(r.top+r.height/2))/(r.height/2+innerHeight/2); // -1 below … 1 above
   w.querySelectorAll('.wcol').forEach(c=>c.style.transform=`translateY(${(t*+c.dataset.k*90).toFixed(1)}px)`)}
@@ -842,6 +837,8 @@ function wireClips(){view.querySelectorAll('.clips').forEach(root=>{const L=CLIP
   const go=(i,focus)=>{i=(i+tabs.length)%tabs.length;if(focus)tabs[i].focus({preventScroll:true});if(i===at)return;
     tabs[at].querySelector('b').style.transform='';tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});at=i;
     delete v.dataset.src;v.dataset.t=0;v.poster=L[i].poster;v.src=L[i].src;v.setAttribute('aria-label',L[i].h);
+    if(root.dataset.clips==='twinyl'){[0,1].forEach(k=>$('#pg-'+k).hidden=k!==i);drift()} // the hi-fi pages follow the video
+
     bar.scrollTo({left:tabs[i].offsetLeft-(bar.clientWidth-tabs[i].offsetWidth)/2,behavior:reduce?'auto':'smooth'});
     if(!reduce){v.preload='auto';v.play().catch(()=>{})}};
   tabs.forEach((b,i)=>b.onclick=()=>go(i));
@@ -892,7 +889,7 @@ function openProject(i){
   view.scrollTop=0;
   view.querySelectorAll('.rise').forEach(el=>riser.observe(el));
   if(!reduce)view.querySelectorAll('video').forEach(v=>(v.closest('.v-demo')?demo:cover).observe(v));
-  wireSound(view);wireClips();wirePages();
+  wireSound(view);wireClips();
   view.querySelectorAll('.num[data-to]').forEach(n=>counter.observe(n));
   drift();story(true);
   $('#vclose').onclick=closeProject;
