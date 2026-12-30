@@ -6,6 +6,7 @@ Method: [How to make a project video](https://course-production-b83a.up.railway.
 |---|---|---|
 | `../offthetable.mp4` | live game, mouse mode, 1280×800 viewport at 2× | 17.5–32.5 s, cropped to the game canvas, 1920×1200 |
 | `../pigeons.mp4` | live game, Medium mode, Space key only, 1280×800 viewport at 2× | 14–28 s (streets 3 → 8, no hits), 1920×1200 |
+| `../lateshow.mp4` | the live Late Show Box Office page, real controls, 1280×800 viewport at 2× (`lateshow.mjs`, 6/6 checks). The arrow cursor is drawn in for the recording | whole take, 17.5 s, CRF 19, 1920×1200 |
 | `../twinyl.mp4` | Twinyl prototype, shopper flow, 1440×900 viewport at 1.5× (`twinyl-web.mjs`, 7/7 checks) | 2 s logo intro (Hero · ink), 0.5 s fade, then 1.4–43.4 s, 2160×1350 |
 | `../twinyl-interaction.mp4` | the prototype's motion spec page (`#spec`) plus one product page, 960×600 viewport at 2× (`twinyl-interaction.mjs`, 5/5 checks) | 0.2–29.1 s, 1920×1200 |
 | `../twinyl-phone.mp4` | Twinyl phone prototype on a mockup stage: a tilted table of 20 app screens, then three phones in a row, the middle one running the live app by touch only (same shopper flow), 1280×800 at 1.5× (`twinyl-mockup.mjs`, 8/8 checks in `twinyl-phone-report.json`). Stage, screens and full notes are in the phone prototype's `documentation/` | 2 s logo intro (Hero · ink), 0.5 s fade, then 0.1–45.2 s of the screencast take, 0.7 s fade to ink at the end, CRF 18, 1920×1200 |

@@ -22,7 +22,7 @@ Full screen, night sky, no boxes or bars, and as few words as possible. One canv
 2. Statement — "I make things to share how I see the world…"; each word fades in as you scroll past it
 3. Work — one full screen per project: number, title, one line, "View project"; the picture (or outcome clip) beside it
 4. Project view — kind and year, title, pitch, role and tools, the main picture or clip, Watch (embedded), process images, the full case study pages, Next project. Arrow keys flip, Esc closes
-5. Side projects — the two games, with Play and Code
+5. Side projects — three games and one tool (Late Show Box Office), with a filter: All, Games and Tools orbit the moon; click a word or drag to spin it, and the one in front picks the cards. Each card has `data-kind="game"` or `"tool"`
 6. About — hi, what I make and what I’m building now, and what I do away from my desk
 7. Contact — huge "Let's talk." (click: big bang, and the email is copied) and links
 

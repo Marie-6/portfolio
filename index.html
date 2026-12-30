@@ -82,6 +82,19 @@ body.spinning{user-select:none;-webkit-user-select:none;cursor:grabbing}
 /* a row that slides sideways, out to both edges of the page; the next card peeks in, and the bar under it drags the row */
 .games{display:flex;gap:var(--pad);margin:30px calc(-1*var(--pad)) 0;padding:0 var(--pad);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad)}
 .games::-webkit-scrollbar{display:none}
+.game[hidden]{display:none}
+/* the filter: All, Games and Tools orbit the moon; the word in front is the one you see */
+.p-head{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.orbit{position:relative;flex:none;width:min(48vw,560px);height:230px;margin:-44px 0 -6px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.orbit ellipse{fill:none;stroke:var(--ice);stroke-opacity:.34;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:0 7}
+.orbit button{all:unset;position:absolute;left:50%;top:50%;padding:8px 12px;cursor:pointer;white-space:nowrap;font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--ice);will-change:transform;
+  text-shadow:0 0 3px var(--night),0 0 8px var(--night),0 0 14px var(--night),0 0 22px var(--night),0 0 30px var(--night)}
+.orbit button:hover{color:var(--orange)}
+.orbit button:focus-visible{outline:2px solid var(--blue);border-radius:4px}
+.orbit sup{margin-left:.2em;font-size:.4em;font-weight:500;letter-spacing:0;vertical-align:top;position:relative;top:.1em}
+.p-head+.games{margin-top:0;padding-top:24px;padding-bottom:24px}.games+.slidebar{margin-top:2px}
+@media (max-width:760px){.p-head{display:block}.orbit{width:100%;height:190px;margin:10px 0 0}.orbit button{font-size:34px}}
 .games.free{scroll-snap-type:none}
 .game{flex:0 0 44%;min-width:0;scroll-snap-align:start}
 @media (max-width:760px){.game{flex-basis:84%}}
@@ -420,23 +433,34 @@ html.loading{overflow:hidden}
 
   <div id="work"></div>
 
-  <section class="screen" id="play" data-moon="0.5 0.2 0.12 0.9" data-moon-sm="0.5 0.14 0.14 0.9">
-    <h2 class="h2">Side projects</h2>
+  <section class="screen" id="play" data-moon="orbit" data-phase="0.9">
+    <div class="p-head"><h2 class="h2">Side projects</h2>
+      <div class="orbit" id="orbit" role="group" aria-label="Filter the side projects" data-cur="Spin">
+        <svg aria-hidden="true"><ellipse cx="50%" cy="50%"/></svg>
+        <button type="button" data-show="" aria-pressed="true">All</button>
+        <button type="button" data-show="game" aria-pressed="false">Games</button>
+        <button type="button" data-show="tool" aria-pressed="false">Tools</button>
+      </div></div>
     <div class="games">
-      <a class="game" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener" data-cur="Play">
+      <a class="game" data-kind="game" href="https://marie-6.github.io/fun-games/off-the-table/" target="_blank" rel="noopener" data-cur="Play">
         <div class="pic" data-clip="video/offthetable.mp4"><img src="img/game_ott.jpg" alt="Off The Table screenshot" loading="lazy"></div>
         <div class="t"><h3>Off The Table</h3><span class="code mono up grey" data-href="https://github.com/Marie-6/fun-games/tree/main/off-the-table">Code</span></div>
         <p>You are a cat. Knock the humans’ nice things off the table, but freeze before anyone opens the door.</p>
       </a>
-      <a class="game" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener" data-cur="Play">
+      <a class="game" data-kind="game" href="https://marie-6.github.io/fun-games/pigeons-in-new-york/" target="_blank" rel="noopener" data-cur="Play">
         <div class="pic" data-clip="video/pigeons.mp4"><img src="img/game_pigeons.jpg" alt="Pigeons in New York screenshot" loading="lazy"></div>
         <div class="t"><h3>Pigeons in New York</h3><span class="code mono up grey" data-href="https://github.com/Marie-6/fun-games/tree/main/pigeons-in-new-york">Code</span></div>
         <p>You are a city pigeon. Cross New York’s streets, from Midtown to Coney Island, without getting squashed.</p>
       </a>
-      <a class="game" href="https://marie-6.github.io/hello-world/week3/FirstCase/" target="_blank" rel="noopener" data-cur="Play">
+      <a class="game" data-kind="game" href="https://marie-6.github.io/hello-world/week3/FirstCase/" target="_blank" rel="noopener" data-cur="Play">
         <div class="pic" data-clip="video/firstcase.mp4"><img src="img/game_firstcase.jpg" alt="First Case screenshot" loading="lazy"></div>
         <div class="t"><h3>First Case</h3><span class="code mono up grey" data-href="https://github.com/Marie-6/hello-world/tree/main/week3">Code</span></div>
         <p>You are a detective. Search Harlow House on a rainy night, and work out who the victim is and who did it.</p>
+      </a>
+      <a class="game" data-kind="tool" href="https://marie-6.github.io/hello-world/week8-tool/" target="_blank" rel="noopener" data-cur="Open">
+        <div class="pic" data-clip="video/lateshow.mp4"><img src="img/tool_lateshow.jpg" alt="Late Show Box Office screenshot" loading="lazy"></div>
+        <div class="t"><h3>Late Show Box Office</h3><span class="code mono up grey" data-href="https://github.com/Marie-6/hello-world/tree/main/week8-tool">Code</span></div>
+        <p>What should you watch tonight? Set your mood on a mixing desk, and it prints you one ticket: a movie or a TV series.</p>
       </a>
     </div>
     <div class="slidebar" data-cur="Slide"><input class="slide" id="slide" type="range" min="0" max="1000" step="1" value="0" aria-label="Slide through the side projects"></div>
@@ -538,22 +562,56 @@ if(!reduce)document.querySelectorAll('.game .pic[data-clip]').forEach(p=>{const 
   Object.assign(v,{src:p.dataset.clip,poster:i.getAttribute('src'),muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('aria-label',i.alt);i.replaceWith(v);homeV.push(v)});
 homeOn();
 document.querySelectorAll('.code').forEach(s=>s.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(s.dataset.href,'_blank','noopener')}));
+const ORBIT_R=.36; // the moon's radius inside the orbit, as a share of its height
 // side projects: the bar and the row move each other; let go of the bar and the row settles on the nearest card
 {const row=document.querySelector('.games'),bar=document.getElementById('slide'),max=()=>row.scrollWidth-row.clientWidth;let held=false,settle=0;
+  const box=bar.parentElement,cards=()=>[...row.children].filter(c=>!c.hidden);
   const sync=()=>{if(!held)bar.value=max()>0?row.scrollLeft/max()*1000:0};
-  const size=()=>{bar.hidden=max()<2;bar.style.setProperty('--w',bar.clientWidth*row.clientWidth/row.scrollWidth+'px');sync()};
-  const box=bar.parentElement;let grab=0;
+  const size=()=>{bar.disabled=max()<2;box.style.visibility=max()<2?'hidden':'';bar.style.setProperty('--w',bar.clientWidth*row.clientWidth/row.scrollWidth+'px');sync()};
+  let grab=0;
   // the drag is ours, not the browser's: a native slider would jump its wide handle to centre on the cursor
   const move=e=>{const r=bar.getBoundingClientRect(),w=r.width*row.clientWidth/row.scrollWidth,k=Math.min(1,Math.max(0,(e.clientX-r.left-grab)/(r.width-w)));bar.value=k*1000;row.scrollLeft=k*max()};
   box.addEventListener('pointerdown',e=>{if(e.button||max()<2)return;clearTimeout(settle);held=true;box.setPointerCapture(e.pointerId);row.classList.add('free');
     const r=bar.getBoundingClientRect(),w=r.width*row.clientWidth/row.scrollWidth,x=e.clientX-r.left-row.scrollLeft/max()*(r.width-w);grab=x>=0&&x<=w?x:w/2;move(e)});
   box.addEventListener('pointermove',e=>{if(held)move(e)});
-  const drop=()=>{if(!held)return;const x0=row.firstElementChild.offsetLeft,at=[...row.children].map(c=>Math.min(c.offsetLeft-x0,max()));
+  const drop=()=>{if(!held)return;const x0=cards()[0].offsetLeft,at=cards().map(c=>Math.min(c.offsetLeft-x0,max()));
     const to=at.reduce((a,b)=>Math.abs(b-row.scrollLeft)<Math.abs(a-row.scrollLeft)?b:a);
     held=false;row.scrollTo({left:to,behavior:reduce?'auto':'smooth'});settle=setTimeout(()=>row.classList.remove('free'),700)};
   box.addEventListener('pointerup',drop);box.addEventListener('pointercancel',drop);
-  bar.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();row.scrollBy({left:d*row.firstElementChild.offsetWidth,behavior:reduce?'auto':'smooth'})});
-  row.addEventListener('scroll',sync,{passive:true});new ResizeObserver(size).observe(row)}
+  bar.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();row.scrollBy({left:d*cards()[0].offsetWidth,behavior:reduce?'auto':'smooth'})});
+  row.addEventListener('scroll',sync,{passive:true});new ResizeObserver(size).observe(row);
+  // the filter: a ring of words around the moon. Click a word, or drag to spin the ring (the moon turns with it);
+  // let go and the nearest word comes to the front, and the row shows its cards
+  const orb=$('#orbit'),words=[...orb.querySelectorAll('button')],ring=orb.querySelector('ellipse'),STEP=Math.PI*2/words.length,kind=c=>c.dataset.kind;
+  words.forEach(b=>{const n=[...row.children].filter(c=>!b.dataset.show||kind(c)===b.dataset.show).length;b.insertAdjacentHTML('beforeend',`<sup>${n}</sup>`)});
+  let a=0,to=0,at=0,drag=null,moved=false,v=0,raf=0,seen=false;
+  const draw=()=>{const w=orb.clientWidth,R=orb.clientHeight*ORBIT_R,rx=Math.min(w*.4,R*2.7),ry=R*1.14,sway=drag||reduce?0:Math.sin(performance.now()/1400)*.05;
+    ring.setAttribute('rx',rx);ring.setAttribute('ry',ry);
+    words.forEach((b,i)=>{const q=a+sway+i*STEP,x=Math.sin(q)*rx,z=Math.cos(q),d=(z+1)/2; // z: 1 in front of the moon, -1 behind it
+      const hid=z<0?Math.min(1,Math.max(0,(R*1.25-Math.abs(x))/(R*.5))):0;
+      b.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${(z*ry).toFixed(1)}px) scale(${(.45+.55*d).toFixed(3)})`;
+      b.style.opacity=((.45+.55*d)*(1-hid)).toFixed(2);b.style.zIndex=z>0?2:1})};
+  const turn=d=>{a+=d;Sky.turn(d)};
+  const tick=()=>{if(!drag){const d=to-a;turn(reduce?d:Math.abs(d)<.0005?d:d*.09)}draw();raf=seen&&!reduce?requestAnimationFrame(tick):0};
+  const pick=i=>{i=(i%words.length+words.length)%words.length;
+    // bring word i to the front the short way round
+    const home=-i*STEP;to=home+Math.round((to-home)/(Math.PI*2))*Math.PI*2;
+    if(i!==at){const dir=(i-at+words.length)%words.length===1?1:-1;at=i;words.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+      const k=words[i].dataset.show;[...row.children].forEach(c=>c.hidden=!!k&&kind(c)!==k);row.scrollLeft=0;size();Sky.puff();
+      if(!reduce)cards().forEach((c,n)=>c.animate([{opacity:0,transform:`translate(${dir*140}px,0) rotate(${dir*4}deg)`},{opacity:1,transform:'none'}],{duration:800,delay:n*90,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
+    if(reduce)tick()};
+  words.forEach((b,i)=>b.addEventListener('click',e=>{if(!moved||!e.detail)pick(i)}));
+  orb.addEventListener('pointerdown',e=>{if(e.button)return;moved=false;v=0;drag={id:e.pointerId,x:e.clientX,x0:e.clientX}});
+  addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+    if(!moved){if(Math.abs(e.clientX-drag.x0)<6)return;moved=true;drag.x=e.clientX;orb.setPointerCapture(e.pointerId)}
+    const d=(e.clientX-drag.x)/(orb.clientHeight*ORBIT_R*1.7);drag.x=e.clientX;v=v*.6+d*.4;turn(d);if(reduce)draw()});
+  const let_go=e=>{if(!drag||e.pointerId!==drag.id)return;drag=null;if(!moved)return;to=a+Math.max(-STEP,Math.min(STEP,v*7));pick(Math.round(-to/STEP))};
+  addEventListener('pointerup',let_go);addEventListener('pointercancel',let_go);
+  new ResizeObserver(draw).observe(orb);
+  // keep the row as tall as its tallest card, shown or not, so the page doesn't jump when the filter changes
+  let rw=0;const tall=()=>{const off=[...row.children].filter(c=>c.hidden);off.forEach(c=>c.hidden=false);row.style.minHeight='';row.style.minHeight=row.offsetHeight+'px';off.forEach(c=>c.hidden=true);Sky.measure()};
+  new ResizeObserver(()=>{if(row.clientWidth!==rw){rw=row.clientWidth;tall()}}).observe(row);document.fonts.ready.then(tall);
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!raf&&!reduce)raf=requestAnimationFrame(tick)}).observe(orb)}
 if(location.hash==='#work')requestAnimationFrame(()=>work.scrollIntoView());
 
 /* ---------- 2. the sky: a moon made of grains of sand on plain black.
@@ -598,6 +656,9 @@ const Sky=(()=>{
         let cx=pr.left+pr.width/2;
         if(tr.left>=pr.right)cx-=Math.max(0,cx+rp-(tr.left-16));else if(tr.right<=pr.left)cx+=Math.max(0,tr.right+16-(cx-rp));
         return{c,x:cx/innerWidth,y:.5+(py-c)/innerHeight,r:rp/Math.min(innerWidth,innerHeight),p:+sec.dataset.phase,sec}}
+      if(sec.dataset.moon==='orbit'){ // in the middle of the ring of words, and it scrolls along with them
+        const r=sec.querySelector('.orbit').getBoundingClientRect();
+        return{c,x:(r.left+r.width/2)/innerWidth,y:.5+(r.top+scrollY+r.height/2-c)/innerHeight,r:r.height*ORBIT_R/Math.min(innerWidth,innerHeight),p:+sec.dataset.phase,sec,stick:true}}
       const v=(sm&&sec.dataset.moonSm||sec.dataset.moon).split(' ').map(Number);
       if(sec.dataset.moonTo){const tr=sec.querySelector(sec.dataset.moonTo).getBoundingClientRect(),tt=tr.top+scrollY;
         if(!sm)v[1]=.5+(tt+tr.height/2-c)/innerHeight; // line its middle up with the text's
@@ -608,8 +669,9 @@ const Sky=(()=>{
   }
   function aim(){ // pick the moon's target from the scroll position
     if(!anchors.length)return;const y=scrollY+innerHeight/2;let i=0;while(i<anchors.length-1&&anchors[i+1].c<=y)i++;
-    const a=anchors[i],b=anchors[Math.min(i+1,anchors.length-1)];let k=b.c>a.c?(y-a.c)/(b.c-a.c):0;k=Math.max(0,Math.min(1,k));k=k*k*(3-2*k);
-    tgt.x=lerp(a.x,b.x,k);tgt.y=lerp(a.y,b.y,k);tgt.r=lerp(a.r,b.r,k);tgt.p=lerp(a.p,b.p,k);
+    const a=anchors[i],b=anchors[Math.min(i+1,anchors.length-1)];let k=b.c>a.c?(y-a.c)/(b.c-a.c):0;if(a.stick||b.stick)k=(k-.25)/.5;k=Math.max(0,Math.min(1,k));k=k*k*(3-2*k);
+    const Y=o=>o.stick?o.y+(o.c-y)/innerHeight:o.y;
+    tgt.x=lerp(a.x,b.x,k);tgt.y=lerp(Y(a),Y(b),k);tgt.r=lerp(a.r,b.r,k);tgt.p=lerp(a.p,b.p,k);
   }
   function size(){D=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D|0;cv.height=H*D|0;cv.style.height=H+'px';
     data=g.createImageData(cv.width,cv.height);px=new Uint32Array(data.data.buffer)}
@@ -666,13 +728,16 @@ const Sky=(()=>{
     if(e.pointerType==='mouse')hoverP=Math.min(1,Math.max(0,e.clientX/innerWidth));
     if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
       vyaw=dx*spinK();vpitch=dy*spinK();yaw+=vyaw;pitch+=vpitch;idle=0}},{passive:true});
-  addEventListener('pointerdown',e=>{if(e.button!==0||e.pointerType!=='mouse'||e.target.closest('a,button,input,[data-open],.view,#name'))return;
+  addEventListener('pointerdown',e=>{if(e.button!==0||e.pointerType!=='mouse'||e.target.closest('a,button,input,[data-open],.view,#name,.orbit'))return;
     drag={x:e.clientX,y:e.clientY};vyaw=vpitch=0;document.body.classList.add('spinning')});
   addEventListener('pointerup',()=>{if(!drag)return;drag=null;idle=0;document.body.classList.remove('spinning')});
   document.addEventListener('pointerleave',()=>{mx=my=-1e4});
   let rt,lw=0;addEventListener('resize',()=>{if(!fine&&innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{size();measure();aim();if(reduce)frame()},150)});
   addEventListener('load',()=>{measure();aim()});
-  return{start,measure,link(on){link=on&&!reduce},
+  return{start,measure,
+    turn(d){yaw+=d;if(Math.abs(d)>.001)idle=0}, // the ring of words turns the moon with it
+    puff(){if(reduce)return;const R=cur.r*Math.min(W,H);for(const m of M){const s=R*(.03+Math.random()**3*.22),q=Math.random()*6.283;m.vx+=Math.cos(q)*s;m.vy+=Math.sin(q)*s}}, // shakes some dust loose
+    link(on){link=on&&!reduce},
     // after loading: every grain starts packed into the little loading moon (centre lx,ly, radius lr), bursts outward
     // in a swirl, and is pulled back to its place on the big moon. It starts full, like the loader, and the light eases to the hero's phase
     assemble(lx,ly,lr){if(reduce)return;start();boom=BOOM*.8|0;shownP=1;
