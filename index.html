@@ -739,7 +739,9 @@ function drift(){const w=view.querySelector('.wall');if(!w||reduce)return;const 
   w.querySelectorAll('.wcol').forEach(c=>c.style.transform=`translateY(${(t*+c.dataset.k*90).toFixed(1)}px)`)}
 view.addEventListener('scroll',()=>{drift();story()},{passive:true});addEventListener('resize',()=>{if(cur>=0){drift();story(true)}});
 // The Dream: the boards rebuilt as a page. Pictures are cut out of the boards (img/dr_*.webp); the words are set as text.
-const di=(k,a,c='')=>`<img src="img/dr_${k}.webp" alt="${a}" loading="lazy"${c?` class="${c}"`:''}>`;
+// sizes of the pictures that set their own height, so the page keeps their place before they load
+const DI={room_render:'1600/829',elev_wire1:'326/312',elev_wire2:'218/312',elev_wire3:'524/312',elev_r1:'234/268',elev_r2:'324/268',elev_r3:'464/268',cor_wire1:'614/346',cor_wire2:'350/346'};
+const di=(k,a,c='')=>`<img src="img/dr_${k}.webp" alt="${a}" loading="lazy"${DI[k]?` style="aspect-ratio:auto ${DI[k]}"`:''}${c?` class="${c}"`:''}>`;
 const DREAM={
   themes:[['Being chased',41.1,'Trying to get away from stress, fear or something unresolved.'],['Falling',20.6,'Anxiety, insecurity, losing control.'],
           ['Flying',16.3,'Freedom, release, rising above.'],['Teeth falling out',12.1,'Worry about how you look, struggling to speak, feeling powerless.']],
@@ -876,7 +878,7 @@ function openProject(i){
         <div class="v-acts links mono up">${w?`<button id="vwatch" type="button">▶ ${w.label}</button>`:''}${PLAY[p.id]?`<a class="link" href="${PLAY[p.id].url}" target="_blank" rel="noopener">${PLAY[p.id].label}</a>`:''}${p.pages?'<button id="vpages" type="button">Full case study ↓</button>':''}</div></div>
         <dl class="mono"><dt>Role</dt><dd>${p.role}</dd><dt>Tools</dt><dd>${p.tools.join(', ')}</dd></dl></div></div>
     ${p.body==='lost'?'':`<div class="v-media">${media}</div>`}<div id="vidslot"></div>
-    ${DEMOS[p.id]&&!reduce?`<div class="v-sec">${DEMOS[p.id].map(([u,c])=>`<figure class="v-demo rise"><figcaption class="lab mono up grey">${c}</figcaption><video src="${u}" muted loop playsinline preload="none"></video></figure>`).join('')}</div>`:''}
+    ${DEMOS[p.id]&&!reduce?`<div class="v-sec">${DEMOS[p.id].map(([u,c])=>`<figure class="v-demo rise"><figcaption class="lab mono up grey">${c}</figcaption><video src="${u}" style="aspect-ratio:auto 8/5" muted loop playsinline preload="none"></video></figure>`).join('')}</div>`:''}
     ${p.screens?showcase(p):''}
     ${p.body==='dream'?dreamBody(p,w):p.body==='shift'?shiftBody():p.body==='lost'?lostBody():''}
     ${p.ads.length?`<div class="v-sec"><div class="lab mono up grey">Process</div>
